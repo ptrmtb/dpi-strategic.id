@@ -15,7 +15,7 @@ For each market i can think of these problems:
 
 For Market A, these foreign entrants are familiar with the industry already but rather an unfamiliar country, so they know how things work, we can only help them by giving them regulatory advice and protocol regarding their business with taking into account the current governmental laws (DPI Strategic based on their deck)
 For Market B, they do not lack execution capability but rather a method to turn an event into an actual business result, hence further growing their business
-For Market B, companies that independently run their own events often run into mostly operational problems due to fragmented vendors, resulting in high-risk failures, missed deadlines, and too high budgets.
+For Market C, companies that independently run their own events often run into mostly operational problems due to fragmented vendors, resulting in high-risk failures, missed deadlines, and too high budgets.
 For Market D, private celebrations carry emotional value much more compared to previous events. Therefore, flawless executions are much more needed here. By lifting the mental-burden by ensuring a stressless time for them and their event (by handling each and every worry, also end-to-end execution) these customers would be willing to pay money.
 
 What benefits does each market get?
