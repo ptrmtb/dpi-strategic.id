@@ -1,0 +1,51 @@
+# Site Plan — dpi-strategic.id v1
+
+> Status: PLAN ONLY (nothing built yet). Inputs: `RESEARCH.md` (structure, copy, visual), `TARGET_MARKET.md` (market→CTA map), `PORTFOLIO_CASES.md` (6 placeholder cases).
+
+## Decisions locked
+
+- **Primary audience:** Market C — corporate event planners (Diatoer Kerja). Hero + primary CTA target them.
+- **Language:** Bilingual, **Indonesian-primary**. Default routes = Bahasa Indonesia at root; English under `/en/` (for Market A foreign entrants).
+- **Visual:** blue + yellow, playful-professional. Palette, type, motion rules in `RESEARCH.md` Part 6. Logos in `/public` (yellow wordmark for dark bg; navy-on-amber for light bg).
+- **Proof strategy:** placeholder cases + SEEK process + stat placeholders. Testimonials/Clients reserved, empty.
+
+## Locale / routing model (Astro i18n)
+
+- `astro.config.mjs`: `i18n: { defaultLocale: 'id', locales: ['id', 'en'], routing: { prefixDefaultLocale: false } }` → ID at root, EN at `/en/...`
+- Shared layouts + a translations dictionary (`src/i18n/ui.ts` pattern); copy per locale lives side-by-side so nothing drifts.
+- Language switcher in header preserves the current page (ID ↔ EN route mapping is 1:1).
+
+## Pages (7 unique templates × 2 locales)
+
+| #   | ID route (root)   | EN route               | Purpose                                                                   | Key sections                                                                                                                                                      |
+| --- | ----------------- | ---------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `/`               | `/en/`                 | THE landing page — full narrative for Market C, segmented paths for A/B/D | Hero + stat strip · About · Services (4 pillars) · SEEK process · Why Choose Us · Portfolio grid (6 cases) · Segmented CTA cards · FAQ · Final CTA + contact form |
+| 2   | `/acara-korporat` | `/en/corporate-events` | Diatoer Kerja service page (primary market deep-dive)                     | Hero · problem ("5 vendors → 1 team") · scope of work · high-performance framing · SEEK tie-in · relevant cases · CTA "Rencanakan acara Anda"                     |
+| 3   | `/market-entry`   | `/en/market-entry`     | DPI Strategic service page (Markets A + B)                                | Hero · 5 features (intelligence, G2B, stakeholder, mission mgmt, strategic event design) · entry journey timeline · Nordica case · CTA "Konsultasi market entry"  |
+| 4   | `/acara-pribadi`  | `/en/personal-events`  | Diatoer Personal (Market D)                                               | Hero (emotional tone) · single-team vs multi-vendor · journey · wedding case · CTA "Wujudkan acara impian"                                                        |
+| 5   | `/produksi`       | `/en/production`       | Diatoer Production (add-on/capability)                                    | 4 capabilities (fabrication, AV, workshop, creative studio) · "why in-house saves money" · KILAU case · CTA "Minta penawaran produksi"                            |
+| 6   | `/portofolio`     | `/en/portfolio`        | Work hub — filterable grid (All/Kerja/Strategic/Personal/Production)      | Grid of 6 placeholder cards, corporate first; cards link to `/kontak` with case prefilled                                                                         |
+| 7   | `/kontak`         | `/en/contact`          | Conversion page                                                           | Form (name, org, event type, budget range, date, message) + contact info + segmented expectations ("what happens after you send")                                 |
+
+- **About** stays inside the landing page (no separate `/tentang` in v1) — keeps the site lean.
+- Case **detail pages** are deferred until real cases are documented; `/portofolio` cards deep-link to contact meanwhile.
+
+## Component inventory (shared across pages)
+
+`Header` (nav + lang switcher + CTA) · `Footer` (nav, sub-brands, socials, legal) · `Hero` · `StatStrip` · `ServiceCard`/`ServicePillars` · `SeekTimeline` (4 steps) · `WhyUsGrid` · `PortfolioCard` + `PortfolioGrid` (client-side filter) · `SegmentedCTA` (the 4 audience cards) · `FAQAccordion` · `ContactForm` · `SectionHeading` (eyebrow + title pattern) · `Button` (yellow primary / blue secondary / ghost)
+
+## Build order (suggested phases)
+
+1. **Foundations:** design tokens (colors/type/spacing from Part 6), global CSS, fonts, AOS init, Header/Footer, i18n scaffolding.
+2. **Landing page** (all 10 sections) — the core deliverable, ID first then EN.
+3. **`/kontak` + form** (works standalone, no backend — mailto/WhatsApp fallback v1).
+4. **`/portofolio` hub** (reuses grid + filter).
+5. **4 service pages** (one template, four content sets).
+6. Polish: SEO/meta per locale, OG images, favicon, performance pass.
+
+## Open questions before build
+
+- Transparent/vector logo (both files are JPG with baked backgrounds) + sub-brand logos — do they exist?
+- Contact email / WhatsApp number / socials for footer + form destination. Answer: operation@dpi-strategic.id and 081218966916 for WhatsApp number, the IG is @diatoerproject.id
+- Real stat-band numbers (v1 ships with `+__` placeholders).
+- Form backend preference: email-only (mailto/Formspree), WhatsApp deep-link, or proper endpoint later? Answer: WhatsApp deep-link

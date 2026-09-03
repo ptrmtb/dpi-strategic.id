@@ -57,3 +57,26 @@ Structural fabrication. Physical build capability, stages, booths, structures, d
 Technical and AV systems. Sound, lighting, and technical infrastructure managed internally, reducing the coordination risk that comes with separately hired AV vendors.
 Workshop craft. Hands-on fabrication and build quality that functions as DPI's internal quality-control layer.
 Creative media studio. In-house content and creative production, meaning campaign or event media doesn't need to go through a separate production house.
+
+---
+
+## Website positioning & CTA mapping (DECISION)
+
+Primary audience: **Market C — businesses/organizations planning a corporate event (Diatoer Kerja).**
+The website hero and its primary CTA target them. Markets A/B/D are secondary and are served by segmented CTA paths further down the page (see RESEARCH.md Part 4 step 7).
+
+Language: **Bilingual, Indonesian-primary** — default routes serve Bahasa Indonesia; English lives under `/en/` (serves Market A foreign entrants).
+
+| Market           | Who they are                                              | Served by                              | Core problem (short)                                         | Promise we sell                                           | Where on the page                                         | CTA (ID / EN)                                               |
+| ---------------- | --------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------- |
+| **C (primary)**  | Corporates planning events (launch, conference, internal) | Diatoer Kerja                          | Fragmented vendors → risk, missed deadlines, budget blowouts | One accountable team, flawless end-to-end execution       | Hero + main narrative                                     | **"Rencanakan acara Anda" / "Plan your event"**             |
+| A                | Foreign organizations entering Indonesia                  | DPI Strategic (market entry)           | Knows the industry, not the country                          | Regulatory & G2B access without the learning curve        | Segmented path card                                       | "Konsultasi market entry" / "Talk to the market-entry team" |
+| B                | Growth-stage local startups                               | DPI Strategic (strategic event design) | Capable, but events don't produce business results           | Events engineered around a business objective (SEEK)      | Segmented path card                                       | "Sesi strategi bisnis" / "Book a strategy session"          |
+| D                | Couples / individuals, private celebrations               | Diatoer Personal                       | Emotional stake → flawless + stress-free is non-negotiable   | One team, zero coordination stress                        | Segmented path card                                       | "Wujudkan acara impian" / "Plan your celebration"           |
+| Overlap / add-on | Anyone needing AV, build, or creative media               | Diatoer Production                     | Extra vendor = margin stacking + coordination risk           | In-house fabrication/AV/creative = cost + quality control | Why Choose Us + services + portfolio filter; own CTA card | "Minta penawaran produksi" / "Get a production quote"       |
+
+Notes:
+
+- Diatoer Production is NOT a separate market — it is an internal capability and an upsell. Positioned in "Why Choose Us" (removes vendor margin-stacking) and as a service pillar + portfolio filter.
+- SEEK is the shared methodology across Markets A/B/C — the throughline that makes "events as business instruments" believable.
+- Benefit for Market D still reuses the Diatoer Personal phrasing: "Same end-to-end discipline, applied to your celebration."
