@@ -1,0 +1,44 @@
+---
+/**
+ * FaqAccordion — accessible, no-JS: native <details>/<summary>.
+ */
+import Icon from "./Icon.astro";
+
+interface Item {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  items: Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="mx-auto flex max-w-3xl flex-col gap-3">
+  {
+    items.map((item) => (
+      <details class="group rounded-card border border-hairline bg-white shadow-card transition-shadow open:shadow-lift">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 [&::-webkit-details-marker]:hidden">
+          <h3 class="font-display text-[1.02rem] font-semibold leading-snug text-navy">
+            {item.q}
+          </h3>
+          <span
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky text-blue transition-transform duration-300 group-open:rotate-180 group-open:bg-yellow group-open:text-navy"
+            aria-hidden="true"
+          >
+            <Icon
+              name="chevron-down"
+              size={18}
+              sw={2.2}
+            />
+          </span>
+        </summary>
+        <p class="px-6 pb-6 text-[0.95rem] leading-relaxed text-slate">
+          {item.a}
+        </p>
+      </details>
+    ))
+  }
+</div>

@@ -1,0 +1,152 @@
+---
+/**
+ * BaseLayout — shared document shell for both locales.
+ * Sets lang, meta, fonts, AOS init, Header/Footer, skip link.
+ */
+import "../../styles/global.css";
+import "aos/dist/aos.css";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import { ui, routes, type Locale, type RouteKey } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+  title: string;
+  description: string;
+  /** Page bg tone that the (light) header sits on */
+  theme?: "light" | "navy";
+  ogType?: string;
+}
+
+const {
+  locale,
+  routeKey,
+  title,
+  description,
+  theme = "light",
+  ogType = "website",
+} = Astro.props;
+const t = ui[locale];
+const canonical = new URL(routes[locale][routeKey], Astro.site).href;
+const ogLocale = locale === "id" ? "id_ID" : "en_US";
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <meta
+      name="generator"
+      content={Astro.generator}
+    />
+    <title>{title}</title>
+    <meta
+      name="description"
+      content={description}
+    />
+    <meta
+      name="theme-color"
+      content="#0B1D3A"
+    />
+
+    <link
+      rel="canonical"
+      href={canonical}
+    />
+
+    <!-- Open Graph -->
+    <meta
+      property="og:type"
+      content={ogType}
+    />
+    <meta
+      property="og:site_name"
+      content={t.brand.name}
+    />
+    <meta
+      property="og:title"
+      content={title}
+    />
+    <meta
+      property="og:description"
+      content={description}
+    />
+    <meta
+      property="og:url"
+      content={canonical}
+    />
+    <meta
+      property="og:locale"
+      content={ogLocale}
+    />
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+    <link
+      rel="icon"
+      href="/favicon.ico"
+    />
+
+    <!-- Fonts: Sora (display) + Inter (body) -->
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a
+      href="#konten"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-full focus:bg-yellow focus:px-4 focus:py-2 focus:font-display focus:text-sm focus:font-bold focus:text-navy"
+    >
+      {t.skipToContent}
+    </a>
+
+    <Header
+      locale={locale}
+      routeKey={routeKey}
+      theme={theme}
+    />
+
+    <main id="konten">
+      <slot />
+    </main>
+
+    <Footer locale={locale} />
+
+    <script>
+      import AOS from "aos";
+
+      const prefersReduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      AOS.init({
+        once: true,
+        duration: prefersReduced ? 0 : 450,
+        easing: "ease-out-cubic",
+        disable: prefersReduced,
+      });
+    </script>
+  </body>
+</html>

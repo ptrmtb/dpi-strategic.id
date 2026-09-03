@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../components/common/BaseLayout.astro";
+import ContactPage from "../components/ContactPage.astro";
+
+const meta = {
+  locale: "id" as const,
+  title: "Hubungi diatoer — Mulai percakapan untuk acara Anda",
+  description:
+    "Ceritakan kebutuhan acara Anda — formulir terbuka langsung di WhatsApp, balasan dalam 1 hari kerja. Konsultasi singkat 15–20 menit, tanpa komitmen di awal.",
+};
+---
+
+<BaseLayout
+  locale={meta.locale}
+  routeKey="contact"
+  title={meta.title}
+  description={meta.description}
+  theme="light"
+>
+  <ContactPage locale={meta.locale} />
+</BaseLayout>

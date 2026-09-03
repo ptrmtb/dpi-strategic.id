@@ -1,0 +1,82 @@
+---
+/**
+ * SectionHeading — eyebrow + display heading + optional lead.
+ * tone="dark" for navy sections; tone="light" default.
+ */
+import type { IconName } from "./Icon.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  eyebrow?: string;
+  /** heading text; append `mark` after it as a yellow-ink span */
+  mark?: string;
+  title: string;
+  lead?: string;
+  align?: "left" | "center";
+  tone?: "light" | "dark";
+  icon?: IconName;
+  class?: string;
+}
+
+const {
+  eyebrow,
+  mark,
+  title,
+  lead,
+  align = "left",
+  tone = "light",
+  icon,
+  class: className = "",
+} = Astro.props;
+
+const toneEyebrow = tone === "dark" ? "text-yellow" : "text-blue";
+const toneTitle = tone === "dark" ? "text-white" : "text-navy";
+const toneLead = tone === "dark" ? "text-white/70" : "text-slate";
+---
+
+<div class:list={[align === "center" && "text-center", className]}>
+  {
+    eyebrow && (
+      <p
+        class:list={[
+          "eyebrow mb-3 flex items-center gap-2",
+          toneEyebrow,
+          align === "center" && "justify-center",
+        ]}
+      >
+        {icon && (
+          <Icon
+            name={icon}
+            size={16}
+            sw={2.2}
+          />
+        )}
+        <span>{eyebrow}</span>
+      </p>
+    )
+  }
+  <h2
+    class:list={[
+      "font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]",
+      toneTitle,
+    ]}
+  >
+    {title}
+    {" "}
+    {mark && <span class="mark px-1">{mark}</span>}
+  </h2>
+  {
+    lead && (
+      <p
+        class:list={[
+          "prose-body mt-5 max-w-2xl",
+          toneLead,
+          align === "center" && "mx-auto",
+        ]}
+      >
+        {lead}
+      </p>
+    )
+  }
+  <slot />
+</div>

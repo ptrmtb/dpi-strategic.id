@@ -1,0 +1,112 @@
+---
+/**
+ * Figure — the site's single image slot.
+ *
+ * Image-slot system rules:
+ *  - Every image region is a fixed ratio slot (never a free box).
+ *  - Treatment lives on the frame, not the content.
+ *  - If `src` is missing the slot renders a designed BrandTile
+ *    fallback, so nothing ever looks broken or grey.
+ *  - `src` may be an astro:assets import or a public path. When a
+ *    real photo is approved it is dropped in via the image manifest
+ *    (src/data/images.ts) — no component changes needed.
+ */
+import { Image } from "astro:assets";
+import BrandTile, { type TileTone } from "./BrandTile.astro";
+import type { IconName } from "./Icon.astro";
+
+type Ratio = "16-10" | "4-3" | "3-2" | "4-5" | "square" | "21-9";
+
+interface Props {
+  /** astro:assets image or public URL */
+  src?: ImageMetadata | string;
+  alt?: string;
+  /** source focal point in % (defaults centre) */
+  focalX?: number;
+  focalY?: number;
+  ratio?: Ratio;
+  /** slot is interactive (e.g. wrapped in a link) */
+  loading?: "lazy" | "eager";
+  /** BrandTile fallback options */
+  glyph?: string;
+  index?: string;
+  icon?: IconName;
+  tone?: TileTone;
+  /** yellow offset border frame */
+  offset?: boolean;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  focalX = 50,
+  focalY = 50,
+  ratio = "4-3",
+  loading = "lazy",
+  glyph,
+  index,
+  icon,
+  tone,
+  offset = false,
+  class: className = "",
+} = Astro.props;
+
+const ratios: Record<Ratio, string> = {
+  "16-10": "aspect-[16/10]",
+  "4-3": "aspect-[4/3]",
+  "3-2": "aspect-[3/2]",
+  "4-5": "aspect-[4/5]",
+  square: "aspect-square",
+  "21-9": "aspect-[21/9]",
+};
+
+const srcUrl: string | undefined =
+  typeof src === "object" && src !== null
+    ? (src as ImageMetadata).src
+    : (src as string | undefined);
+
+const focalStyle = { objectPosition: `${focalX}% ${focalY}%` };
+---
+
+<div
+  class:list={[
+    "frame relative",
+    ratios[ratio],
+    offset && "frame-offset",
+    className,
+  ]}
+>
+  {
+    srcUrl ? (
+      src && typeof src === "object" ? (
+        <Image
+          src={src as ImageMetadata}
+          alt={alt ?? ""}
+          class="absolute inset-0 h-full w-full object-cover"
+          style={focalStyle}
+          loading={loading}
+          widths={[480, 768, 1024, 1536]}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+        />
+      ) : (
+        <img
+          src={srcUrl}
+          alt={alt ?? ""}
+          class="absolute inset-0 h-full w-full object-cover"
+          style={focalStyle}
+          loading={loading}
+          decoding="async"
+        />
+      )
+    ) : (
+      <BrandTile
+        glyph={glyph}
+        index={index}
+        icon={icon}
+        tone={tone ?? "navy"}
+        alt={alt}
+      />
+    )
+  }
+</div>

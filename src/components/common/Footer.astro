@@ -1,0 +1,210 @@
+---
+/**
+ * Footer — secondary nav, sub-brands, socials, legal.
+ * Navy surface with the yellow wordmark dot.
+ */
+import Icon from "./Icon.astro";
+import {
+  ui,
+  routes,
+  contact,
+  waLink,
+  type Locale,
+  type RouteKey,
+} from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const year = new Date().getFullYear();
+
+const serviceLinks: { label: string; route: RouteKey }[] = [
+  { label: "DPI Strategic", route: "market-entry" },
+  { label: "Diatoer Kerja", route: "corporate" },
+  { label: "Diatoer Personal", route: "personal" },
+  { label: "Diatoer Production", route: "production" },
+];
+
+const explore = [
+  { label: t.brand.name + " — Home", href: routes[locale].home },
+  ...t.nav.map((n) => ({ label: n.label, href: n.href })),
+];
+
+const socials = [
+  {
+    label: "Instagram",
+    href: contact.instagramUrl,
+    icon: "instagram" as const,
+  },
+  {
+    label: "WhatsApp",
+    href: waLink("Halo diatoer! Saya ingin bertanya tentang layanan Anda."),
+    icon: "message" as const,
+  },
+  {
+    label: "Email",
+    href: `mailto:${contact.email}`,
+    icon: "mail" as const,
+  },
+];
+
+const colTitle = "eyebrow mb-5 text-white/40";
+const colLink =
+  "text-[0.95rem] text-white/70 transition-colors hover:text-yellow";
+---
+
+<footer class="relative overflow-hidden bg-navy text-white">
+  <div
+    class="dotgrid absolute inset-0 opacity-30"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="container-site relative py-16 md:py-20">
+    <div class="grid gap-12 lg:grid-cols-[1.35fr_1fr_1fr_1.2fr]">
+      {/* Brand */}
+      <div>
+        <p class="font-display text-2xl font-bold tracking-tight">
+          diatoer<span class="text-yellow">.</span>
+        </p>
+        <p class="mt-3 max-w-xs text-sm leading-relaxed text-white/55">
+          {t.footer.about}
+        </p>
+        <ul class="mt-6 flex items-center gap-3">
+          {
+            socials.map((s) => (
+              <li>
+                <a
+                  href={s.href}
+                  target={s.href.startsWith("http") ? "_blank" : undefined}
+                  rel={
+                    s.href.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                  aria-label={s.label}
+                  class="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/75 transition-all hover:border-yellow hover:bg-yellow hover:text-navy"
+                >
+                  <Icon
+                    name={s.icon}
+                    size={18}
+                  />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      {/* Explore */}
+      <nav aria-label={t.footer.exploreTitle}>
+        <p class={colTitle}>{t.footer.exploreTitle}</p>
+        <ul class="space-y-3">
+          {
+            explore.map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  class={colLink}
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      {/* Services */}
+      <nav aria-label={t.footer.servicesTitle}>
+        <p class={colTitle}>{t.footer.servicesTitle}</p>
+        <ul class="space-y-3">
+          {
+            serviceLinks.map((s) => (
+              <li>
+                <a
+                  href={routes[locale][s.route]}
+                  class={colLink}
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      {/* Contact */}
+      <div>
+        <p class={colTitle}>{t.footer.contactTitle}</p>
+        <ul class="space-y-3 text-[0.95rem] text-white/70">
+          <li>
+            <a
+              href={`mailto:${contact.email}`}
+              class="group inline-flex items-center gap-2.5 transition-colors hover:text-yellow"
+            >
+              <span class="text-yellow/80"
+                ><Icon
+                  name="mail"
+                  size={16}
+                /></span
+              >
+              {contact.email}
+            </a>
+          </li>
+          <li>
+            <a
+              href={waLink(
+                "Halo diatoer! Saya ingin bertanya tentang layanan Anda.",
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 transition-colors hover:text-yellow"
+            >
+              <span class="text-yellow/80"
+                ><Icon
+                  name="message"
+                  size={16}
+                /></span
+              >
+              {contact.waDisplay}
+            </a>
+          </li>
+          <li>
+            <a
+              href={contact.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 transition-colors hover:text-yellow"
+            >
+              <span class="text-yellow/80"
+                ><Icon
+                  name="instagram"
+                  size={16}
+                /></span
+              >
+              {contact.instagram}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    {/* Bottom bar */}
+    <div
+      class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 text-xs text-white/45 sm:flex-row"
+    >
+      <p>{t.footer.copyright(year)}</p>
+      <p class="flex items-center gap-2">
+        <Icon
+          name="spark"
+          size={14}
+          class="text-yellow/70"
+        />
+        {t.brand.tagline}
+      </p>
+    </div>
+  </div>
+</footer>

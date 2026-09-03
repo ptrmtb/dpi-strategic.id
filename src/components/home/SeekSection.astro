@@ -1,0 +1,93 @@
+---
+/**
+ * SEEK process — navy section (id="proses").
+ * 4-step horizontal timeline with numbered yellow chips:
+ * risk-reduction message ("you always know the next step").
+ */
+import SectionHeading from "../common/SectionHeading.astro";
+import Icon from "../common/Icon.astro";
+import { home } from "../../copy/landing";
+import type { Locale } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = home.seek;
+---
+
+<section
+  id="proses"
+  class="relative overflow-hidden bg-navy"
+>
+  <div
+    class="dotgrid absolute inset-0 opacity-40"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-blue/25 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-site relative py-20 md:py-24 lg:py-28">
+    <div
+      class="mx-auto max-w-2xl text-center"
+      data-aos="fade-up"
+    >
+      <SectionHeading
+        eyebrow={s.eyebrow[locale]}
+        title={s.title[locale]}
+        mark={s.mark[locale]}
+        lead={s.lead[locale]}
+        align="center"
+        tone="dark"
+      />
+    </div>
+
+    <ol class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+      {
+        s.steps.map((st, i) => (
+          <li
+            class="group relative rounded-card border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-yellow/60"
+            data-aos="fade-up"
+            data-aos-delay={i * 100}
+          >
+            {/* step connector on lg */}
+            {i < s.steps.length - 1 && (
+              <span
+                class="absolute -right-4 top-1/2 hidden h-px w-4 bg-white/20 lg:block"
+                aria-hidden="true"
+              />
+            )}
+            <div class="flex items-center justify-between">
+              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-yellow text-navy shadow-cta">
+                <Icon
+                  name={st.icon}
+                  size={20}
+                  sw={2.2}
+                />
+              </span>
+              <span class="stat-num text-lg text-white/25">0{i + 1}</span>
+            </div>
+            <p class="mt-5 font-display text-lg font-bold text-white">
+              {st.name[locale]}
+            </p>
+            <p class="mt-1.5 text-sm leading-relaxed text-white/65">
+              {st.desc[locale]}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p
+      class="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-white/55"
+      data-aos="fade-up"
+    >
+      {s.note[locale]}
+    </p>
+  </div>
+</section>

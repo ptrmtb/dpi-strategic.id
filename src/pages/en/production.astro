@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../components/common/BaseLayout.astro";
+import ServicePage from "../../components/services/ServicePage.astro";
+import { serviceByKey } from "../../copy/services";
+
+const s = serviceByKey("production");
+const meta = { locale: "en" as const };
+---
+
+<BaseLayout
+  locale={meta.locale}
+  routeKey={s.route}
+  title={s.meta[meta.locale].title}
+  description={s.meta[meta.locale].description}
+  theme="light"
+>
+  <ServicePage
+    locale={meta.locale}
+    serviceKey="production"
+  />
+</BaseLayout>

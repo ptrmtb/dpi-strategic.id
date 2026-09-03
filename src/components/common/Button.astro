@@ -1,0 +1,118 @@
+---
+/**
+ * Button — pill button. Rule per RESEARCH Part 6/Part 5:
+ * the yellow button is always the action of the screen.
+ */
+import type { IconName } from "./Icon.astro";
+import Icon from "./Icon.astro";
+
+type Variant = "yellow" | "navy" | "blue" | "ghost" | "ghost-light" | "white";
+type Size = "sm" | "md" | "lg";
+
+interface Props {
+  href?: string;
+  type?: "button" | "submit";
+  variant?: Variant;
+  size?: Size;
+  icon?: IconName;
+  iconRight?: boolean;
+  block?: boolean;
+  class?: string;
+  ["aria-label"]?: string;
+  disabled?: boolean;
+}
+
+const {
+  href,
+  type = "button",
+  variant = "yellow",
+  size = "md",
+  icon,
+  iconRight = true,
+  block = false,
+  class: className = "",
+  ["aria-label"]: ariaLabel,
+  disabled = false,
+} = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-full font-display font-semibold transition-all duration-300 active:translate-y-px disabled:pointer-events-none disabled:opacity-60";
+
+const sizes: Record<Size, string> = {
+  sm: "px-4 py-2 text-sm",
+  md: "px-6 py-3 text-[0.95rem]",
+  lg: "px-7 py-3.5 text-base md:px-8 md:py-4",
+};
+
+const variants: Record<Variant, string> = {
+  yellow:
+    "bg-yellow text-navy shadow-cta hover:-translate-y-0.5 hover:bg-yellow-deep hover:shadow-cta-hover",
+  navy: "bg-navy text-white shadow-card hover:-translate-y-0.5 hover:bg-navy-soft hover:shadow-lift",
+  blue: "bg-blue text-white shadow-card hover:-translate-y-0.5 hover:bg-blue-deep hover:shadow-lift",
+  ghost:
+    "border border-navy/15 bg-transparent text-navy hover:border-navy/40 hover:bg-sky",
+  "ghost-light":
+    "border border-white/30 bg-transparent text-white hover:border-white/60 hover:bg-white/10",
+  white:
+    "bg-white text-navy shadow-card hover:-translate-y-0.5 hover:bg-sky hover:shadow-lift",
+};
+
+const cls = [
+  base,
+  sizes[size],
+  variants[variant],
+  block ? "w-full" : "",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      class={cls}
+      aria-label={ariaLabel}
+    >
+      {icon && !iconRight && (
+        <Icon
+          name={icon}
+          size={18}
+        />
+      )}
+      <span>
+        <slot />
+      </span>
+      {icon && iconRight && (
+        <Icon
+          name={icon}
+          size={18}
+        />
+      )}
+    </a>
+  ) : (
+    <button
+      type={type}
+      class={cls}
+      aria-label={ariaLabel}
+      disabled={disabled}
+    >
+      {icon && !iconRight && (
+        <Icon
+          name={icon}
+          size={18}
+        />
+      )}
+      <span>
+        <slot />
+      </span>
+      {icon && iconRight && (
+        <Icon
+          name={icon}
+          size={18}
+        />
+      )}
+    </button>
+  )
+}

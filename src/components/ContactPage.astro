@@ -1,0 +1,214 @@
+---
+/** ContactPage — /kontak (+/en/contact): intro, WhatsApp form card,
+ * "what happens next" steps, and direct channels. */
+import ContactForm from "./common/ContactForm.astro";
+import Button from "./common/Button.astro";
+import Icon from "./common/Icon.astro";
+import { contactPage, pick } from "../copy/pages";
+import { formFields, contact, waLink, routes, type Locale } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const cp = contactPage;
+const ff = formFields[locale];
+
+const channels = [
+  {
+    icon: "message",
+    name: pick(cp.channels.wa, locale),
+    value: contact.waDisplay,
+    href: waLink(ff.intro),
+  },
+  {
+    icon: "mail",
+    name: pick(cp.channels.email, locale),
+    value: contact.email,
+    href: `mailto:${contact.email}`,
+  },
+  {
+    icon: "instagram",
+    name: pick(cp.channels.ig, locale),
+    value: contact.instagram,
+    href: contact.instagramUrl,
+  },
+] as const;
+---
+
+<section class="relative overflow-hidden bg-cream">
+  <div
+    class="pointer-events-none absolute inset-0 bg-gradient-to-b from-sky/60 to-cream"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute -left-28 top-10 h-96 w-96 rounded-full bg-blue/10 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-yellow/15 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-site relative">
+    <div
+      class="grid items-start gap-12 py-16 md:py-20 lg:grid-cols-[0.94fr_1.06fr] lg:gap-14 lg:py-24"
+    >
+      {/* Copy + steps */}
+      <div data-aos="fade-up">
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-4 py-2 text-xs font-semibold text-blue shadow-card"
+        >
+          <span
+            class="h-2 w-2 rounded-full bg-yellow"
+            aria-hidden="true"
+          ></span>
+          {pick(cp.hero.eyebrow, locale)}
+        </span>
+
+        <h1
+          class="mt-6 font-display text-[clamp(2.2rem,5vw,3.6rem)] font-bold leading-[1.08] tracking-tight text-navy text-balance"
+        >
+          {pick(cp.hero.titlePre, locale)}
+          {" "}
+          <span class="mark px-1">{pick(cp.hero.titleMark, locale)}</span>
+        </h1>
+
+        <p class="prose-body mt-6 max-w-xl">{pick(cp.hero.lead, locale)}</p>
+
+        {/* What happens next */}
+        <div class="mt-11">
+          <p class="eyebrow text-slate">
+            {pick(cp.steps.eyebrow, locale)}
+          </p>
+          <ol class="mt-5 space-y-3">
+            {
+              cp.steps.items.map((st, i) => (
+                <li
+                  class="flex items-start gap-4 rounded-card border border-hairline bg-white p-5 shadow-card"
+                  data-aos="fade-up"
+                  data-aos-delay={i * 90}
+                >
+                  <span class="relative shrink-0">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-sky text-blue">
+                      <Icon
+                        name={st.icon}
+                        size={22}
+                        sw={2.1}
+                      />
+                    </span>
+                    <span
+                      class="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-yellow font-display text-[10px] font-bold text-navy"
+                      aria-hidden="true"
+                    >
+                      {i + 1}
+                    </span>
+                  </span>
+                  <div>
+                    <h2 class="font-display text-base font-bold tracking-tight text-navy">
+                      {pick(st.name, locale)}
+                    </h2>
+                    <p class="mt-1 text-sm leading-relaxed text-slate">
+                      {pick(st.text, locale)}
+                    </p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        {/* Direct channels */}
+        <div class="mt-11">
+          <p class="eyebrow text-slate">{pick(cp.channels.title, locale)}</p>
+          <p class="mt-2 text-sm leading-relaxed text-slate">
+            {pick(cp.channels.note, locale)}
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2.5">
+            {
+              channels.map((ch) => (
+                <a
+                  href={ch.href}
+                  target={ch.icon === "mail" ? undefined : "_blank"}
+                  rel={ch.icon === "mail" ? undefined : "noopener"}
+                  class="card-hover inline-flex items-center gap-2.5 rounded-full border border-hairline bg-white py-2 pl-3 pr-4 shadow-card"
+                >
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full bg-navy text-yellow">
+                    <Icon
+                      name={ch.icon}
+                      size={15}
+                      sw={2.2}
+                    />
+                  </span>
+                  <span class="leading-tight">
+                    <span class="block text-[0.65rem] font-semibold uppercase tracking-wide text-slate">
+                      {ch.name}
+                    </span>
+                    <span class="block text-sm font-semibold text-navy">
+                      {ch.value}
+                    </span>
+                  </span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      {/* Form card */}
+      <div
+        class="rounded-frame bg-white p-6 shadow-lift sm:p-8 lg:p-9"
+        data-aos="fade-left"
+        data-aos-delay="100"
+      >
+        <h2 class="font-display text-2xl font-bold tracking-tight text-navy">
+          {ff.title}
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate">{ff.subtitle}</p>
+        <div class="mt-7">
+          <ContactForm locale={locale} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Secondary CTA band -->
+<section class="bg-white">
+  <div
+    class="container-site flex flex-col items-center py-16 text-center md:py-20"
+    data-aos="fade-up"
+  >
+    <p class="eyebrow text-slate">{pick(cp.seeAlso.eyebrow, locale)}</p>
+    <h2
+      class="mt-4 font-display text-[clamp(1.7rem,3.4vw,2.5rem)] font-bold leading-[1.12] tracking-tight text-navy text-balance"
+    >
+      {pick(cp.seeAlso.title, locale)}{" "}
+      <span class="mark px-1">{pick(cp.seeAlso.mark, locale)}</span>
+    </h2>
+    <p class="prose-body mt-4 max-w-xl">
+      {pick(cp.seeAlso.lead, locale)}
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3.5">
+      <Button
+        href={routes[locale].portfolio}
+        size="lg"
+        variant="ghost"
+        icon="arrow-up-right"
+      >
+        {pick(cp.seeAlso.workCta, locale)}
+      </Button>
+      <Button
+        href={`${routes[locale].home}#proses`}
+        size="lg"
+        icon="arrow-right"
+      >
+        {pick(cp.seeAlso.processCta, locale)}
+      </Button>
+    </div>
+  </div>
+</section>

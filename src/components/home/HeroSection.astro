@@ -1,0 +1,175 @@
+---
+/**
+ * Hero + TrustBand — the promise for Market C (corporate planners).
+ * Type-led on light, hybrid photo window (upgrades when real
+ * photography lands), yellow-on-navy trust band right below.
+ */
+import Figure from "../common/Figure.astro";
+import Button from "../common/Button.astro";
+import Icon from "../common/Icon.astro";
+import { home } from "../../copy/landing";
+import { routes, type Locale, type RouteKey } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const h = home;
+const hero = h.hero;
+const route = (key: RouteKey) => routes[locale][key];
+---
+
+<section class="relative overflow-hidden bg-cream">
+  {/* decorative sky field */}
+  <div
+    class="pointer-events-none absolute inset-0 bg-linear-to-b from-sky/70 via-cream to-cream"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-blue/10 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="dotgrid-blue pointer-events-none absolute inset-x-0 top-0 h-full opacity-60"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-site relative">
+    <div
+      class="grid items-center gap-14 py-16 md:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-24"
+    >
+      {/* Copy */}
+      <div data-aos="fade-up">
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-4 py-2 text-xs font-semibold text-blue shadow-card"
+        >
+          <span
+            class="h-2 w-2 rounded-full bg-yellow"
+            aria-hidden="true"
+          ></span>
+          {hero.eyebrow}
+        </span>
+
+        <h1
+          class="mt-6 font-display text-[clamp(2.35rem,5.6vw,4.15rem)] font-bold leading-[1.05] tracking-tight text-navy text-balance"
+        >
+          {hero.titlePre[locale]}
+          {" "}
+          <br class="hidden sm:block" />
+          <span class="mark px-1">{hero.titleMark[locale]}</span>
+        </h1>
+
+        <p class="prose-body mt-6 max-w-xl">{hero.lead[locale]}</p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-3.5">
+          <Button
+            href={route("contact")}
+            size="lg"
+            icon="arrow-right"
+          >
+            {hero.ctaPrimary[locale]}
+          </Button>
+          <Button
+            href={route("portfolio")}
+            size="lg"
+            variant="ghost"
+            icon="arrow-up-right"
+          >
+            {hero.ctaSecondary[locale]}
+          </Button>
+        </div>
+      </div>
+
+      {/* Hybrid visual window */}
+      <div
+        class="relative mx-auto w-full max-w-md lg:max-w-none"
+        data-aos="fade-left"
+        data-aos-delay="120"
+      >
+        <div
+          class="absolute -right-8 -top-10 h-40 w-40 rounded-full border-14 border-sky-deep/70"
+          aria-hidden="true"
+        >
+        </div>
+        <div
+          class="relative rotate-[1.5deg] transition-transform duration-500 hover:rotate-0"
+        >
+          <Figure
+            ratio="4-5"
+            offset
+            glyph="diatoer."
+            index="01"
+            icon="spark"
+            tone="amber"
+            alt={hero.visualAlt[locale]}
+            class="shadow-lift"
+          />
+        </div>
+        {/* floating chip — the integration message */}
+        <div
+          class="absolute -bottom-7 left-1/2 flex w-[88%] -translate-x-1/2 items-center gap-3.5 rounded-2xl bg-navy p-4 shadow-lift sm:left-0 sm:w-auto sm:translate-x-0"
+          data-aos="fade-up"
+          data-aos-delay="260"
+        >
+          <span
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-yellow text-navy"
+          >
+            <Icon
+              name="spark"
+              size={20}
+              sw={2.2}
+            />
+          </span>
+          <span>
+            <span class="block font-display text-sm font-semibold text-white">
+              {hero.chipTitle[locale]}
+            </span>
+            <span class="block text-xs text-white/60"
+              >{hero.chipSub[locale]}</span
+            >
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {/* Trust band — yellow on navy = the signature moment */}
+  <div class="relative mt-10 overflow-hidden bg-navy md:mt-14">
+    <div
+      class="dotgrid absolute inset-0 opacity-40"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute -left-20 top-1/2 h-64 w-64 -translate-y-1/2 rounded-full bg-blue/25 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+    <dl
+      class="container-site relative grid gap-y-8 py-9 sm:grid-cols-3 sm:gap-6 sm:py-10"
+    >
+      {
+        h.trust.stats.map((s, i) => (
+          <div
+            class:list={[
+              "flex items-baseline gap-4 sm:flex-col sm:gap-1.5",
+              i > 0 && "sm:border-l sm:border-white/10 sm:pl-8",
+            ]}
+          >
+            <dt class="sr-only">{s.label[locale]}</dt>
+            <dd class="stat-num text-4xl text-yellow sm:text-5xl">
+              {s.value[locale]}
+            </dd>
+            <dd class="text-sm leading-snug text-white/70 sm:text-[0.95rem]">
+              {s.label[locale]}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,137 @@
+---
+/**
+ * Final CTA (id="hubungi") — the conversion band on navy.
+ * Left: promise + what-happens-after-you-send + direct channels.
+ * Right: WhatsApp deep-link form card.
+ */
+import ContactForm from "../common/ContactForm.astro";
+import Button from "../common/Button.astro";
+import SectionHeading from "../common/SectionHeading.astro";
+import Icon from "../common/Icon.astro";
+import { home } from "../../copy/landing";
+import { formFields, contact, waLink, type Locale } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const fin = home.final;
+const ff = formFields[locale];
+const channelHrefs = [
+  { icon: "mail", label: contact.email, href: `mailto:${contact.email}` },
+  { icon: "message", label: contact.waDisplay, href: waLink("Halo diatoer!") },
+  { icon: "instagram", label: contact.instagram, href: contact.instagramUrl },
+] as const;
+---
+
+<section
+  id="hubungi"
+  class="relative overflow-hidden bg-navy"
+>
+  <div
+    class="dotgrid absolute inset-0 opacity-40"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute -right-40 top-0 h-112 w-112 rounded-full bg-blue/20 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-yellow/10 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-site relative py-20 md:py-24 lg:py-28">
+    <div class="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      {/* Left — promise */}
+      <div>
+        <div data-aos="fade-up">
+          <p class="eyebrow text-yellow">{fin.eyebrow[locale]}</p>
+          <h2
+            class="mt-4 font-display text-[clamp(2.1rem,4.6vw,3.3rem)] font-bold leading-[1.08] tracking-tight text-white"
+          >
+            {fin.title[locale]}{" "}
+            <span class="mark px-1">{fin.mark[locale]}</span>
+          </h2>
+          <p class="prose-body mt-5 max-w-xl text-white/70">
+            {fin.lead[locale]}
+          </p>
+        </div>
+
+        <div
+          class="mt-10"
+          data-aos="fade-up"
+          data-aos-delay="120"
+        >
+          <p class="eyebrow text-yellow">{fin.expectTitle[locale]}</p>
+          <ul class="mt-5 space-y-4">
+            {
+              fin.expect.map((e) => (
+                <li class="flex items-start gap-3.5">
+                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-yellow text-navy">
+                    <Icon
+                      name="check"
+                      size={13}
+                      sw={3}
+                    />
+                  </span>
+                  <span class="text-[0.95rem] leading-relaxed text-white/80">
+                    {e[locale]}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div
+          class="mt-10 flex flex-wrap items-center gap-2.5"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
+          {
+            channelHrefs.map((ch) => (
+              <a
+                href={ch.href}
+                target={ch.icon === "mail" ? undefined : "_blank"}
+                rel={ch.icon === "mail" ? undefined : "noopener"}
+                class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition-colors duration-300 hover:border-yellow/60 hover:bg-white/10"
+              >
+                <Icon
+                  name={ch.icon}
+                  size={16}
+                  sw={2.1}
+                  class="text-yellow"
+                />
+                {ch.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      {/* Right — form card */}
+      <div
+        class="relative"
+        data-aos="fade-up"
+        data-aos-delay="100"
+      >
+        <div class="rounded-frame bg-white p-6 shadow-lift sm:p-8">
+          <h3 class="font-display text-2xl font-bold tracking-tight text-navy">
+            {ff.title}
+          </h3>
+          <p class="mt-2 text-[0.92rem] leading-relaxed text-slate">
+            {ff.subtitle}
+          </p>
+          <div class="mt-7">
+            <ContactForm locale={locale} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

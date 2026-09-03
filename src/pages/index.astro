@@ -1,17 +1,21 @@
 ---
+import BaseLayout from "../components/common/BaseLayout.astro";
+import Landing from "../components/Landing.astro";
 
+const meta = {
+  locale: "id" as const,
+  title: "diatoer. — Strategic Event & Market Activation Partner Indonesia",
+  description:
+    "Partner acara korporat & market entry di Indonesia: strategi, produksi in-house, dan eksekusi hari-H dalam satu tim yang akuntabel. Diatoer Kerja · DPI Strategic · Diatoer Production.",
+};
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  locale={meta.locale}
+  routeKey="home"
+  title={meta.title}
+  description={meta.description}
+  theme="light"
+>
+  <Landing locale={meta.locale} />
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../components/common/BaseLayout.astro";
+import Landing from "../../components/Landing.astro";
+
+const meta = {
+  locale: "en" as const,
+  title: "diatoer. — Strategic Event & Market Activation Partner Indonesia",
+  description:
+    "Corporate events & market-entry partner in Indonesia: strategy, in-house production, and day-of execution under one accountable team. Diatoer Kerja · DPI Strategic · Diatoer Production.",
+};
+---
+
+<BaseLayout
+  locale={meta.locale}
+  routeKey="home"
+  title={meta.title}
+  description={meta.description}
+  theme="light"
+>
+  <Landing locale={meta.locale} />
+</BaseLayout>

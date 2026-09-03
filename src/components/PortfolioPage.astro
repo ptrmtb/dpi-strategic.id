@@ -1,0 +1,244 @@
+---
+/** PortfolioPage — /portofolio (+/en/portfolio): filterable case grid.
+ * Cards are design placeholders (real media lands later); each card
+ * deep-links to /kontak?case=… so a chat can start around that brief. */
+import Figure from "./common/Figure.astro";
+import Icon from "./common/Icon.astro";
+import { portfolioPage, pick } from "../copy/pages";
+import {
+  cases,
+  tagLabel,
+  caseLabels,
+  caseLink,
+  type CaseTag,
+} from "../data/portfolio";
+import type { Locale } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const pp = portfolioPage;
+
+const caseFilters = caseLabels(locale).map((f) => ({
+  key: f.tag,
+  label: f.label,
+}));
+const filters: { key: CaseTag | "all"; label: string }[] = [
+  { key: "all", label: pick(pp.filter.all, locale) },
+  ...caseFilters,
+];
+
+const tagIcon: Record<CaseTag, "building" | "target" | "heart" | "cube"> = {
+  kerja: "building",
+  strategic: "target",
+  personal: "heart",
+  production: "cube",
+};
+const tileTones = ["navy", "amber", "blue"] as const;
+const caseKicker = { id: "Hasil", en: "Result" };
+---
+
+<section class="relative overflow-hidden bg-sky">
+  <div
+    class="pointer-events-none absolute inset-0 bg-linear-to-b from-cream via-sky to-sky"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute -right-32 top-16 h-96 w-96 rounded-full bg-blue/10 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-site relative py-16 md:py-20 lg:py-24">
+    <div
+      class="mx-auto max-w-3xl text-center"
+      data-aos="fade-up"
+    >
+      <p class="eyebrow text-blue">{pick(pp.hero.eyebrow, locale)}</p>
+      <h1
+        class="mt-4 font-display text-[clamp(2.2rem,5vw,3.6rem)] font-bold leading-[1.08] tracking-tight text-navy text-balance"
+      >
+        {pick(pp.hero.titlePre, locale)}
+        {" "}
+        <span class="mark px-1">{pick(pp.hero.titleMark, locale)}</span>
+      </h1>
+      <p class="prose-body mx-auto mt-6 max-w-2xl">
+        {pick(pp.hero.lead, locale)}
+      </p>
+    </div>
+
+    {/* Filters */}
+    <h2 class="sr-only">{pick(pp.filter.label, locale)}</h2>
+    <div
+      class="mt-11 flex flex-wrap items-center justify-center gap-2"
+      data-aos="fade-up"
+      data-aos-delay="80"
+    >
+      {
+        filters.map((f) => (
+          <button
+            type="button"
+            data-filter={f.key}
+            aria-pressed={f.key === "all"}
+            class="pf-chip rounded-full border border-hairline bg-white px-4 py-2 text-sm font-semibold text-slate shadow-card transition-colors duration-300 hover:border-blue/40 hover:text-blue aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white"
+          >
+            {f.label}
+          </button>
+        ))
+      }
+    </div>
+
+    {/* Count (aria-live) */}
+    <p
+      id="pf-count"
+      class="mt-6 text-center text-sm text-slate"
+      aria-live="polite"
+    >
+      <span
+        id="pf-count-n"
+        class="font-bold text-navy"
+        >{cases.length}</span
+      >{" "}
+      {pick(pp.unit, locale)}
+    </p>
+
+    {/* Grid */}
+    <div
+      id="pf-grid"
+      class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+    >
+      {
+        cases.map((c, i) => (
+          <a
+            href={caseLink(locale, c)}
+            data-tags={c.tags.join(" ")}
+            class="card card-hover group flex h-full flex-col overflow-hidden"
+            data-aos="fade-up"
+            data-aos-delay={(i % 3) * 90}
+          >
+            <div class="p-2.5 pb-0">
+              <Figure
+                ratio="4-3"
+                glyph={c.glyph}
+                index={`0${i + 1}`}
+                icon={tagIcon[c.tags[0]]}
+                tone={tileTones[i % tileTones.length]}
+                alt={c.objective[locale]}
+                class="rounded-2xl"
+              />
+            </div>
+            <div class="flex flex-1 flex-col p-5 pt-4">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                {c.tags.slice(0, 2).map((t) => (
+                  <span class="rounded-full bg-sky px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wide text-blue">
+                    {tagLabel[t][locale]}
+                  </span>
+                ))}
+                <span class="ml-auto inline-flex items-center gap-1 text-xs text-slate">
+                  <Icon
+                    name="map-pin"
+                    size={12}
+                    sw={2.2}
+                    class="text-blue"
+                  />
+                  {c.location[locale]}
+                </span>
+              </div>
+              <h2 class="mt-3 font-display text-xl font-bold tracking-tight text-navy transition-colors group-hover:text-blue">
+                {c.client}
+              </h2>
+              <p class="text-[0.8rem] font-medium uppercase tracking-wide text-slate">
+                {c.type[locale]}
+              </p>
+              <p class="mt-2.5 text-[0.92rem] leading-relaxed text-slate">
+                {c.objective[locale]}
+              </p>
+              <div class="mt-auto flex items-center justify-between gap-3 border-t border-hairline pt-4">
+                <div class="min-w-0">
+                  <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate">
+                    {caseKicker[locale]}
+                  </p>
+                  <p class="mt-0.5 truncate text-sm font-semibold text-navy">
+                    {c.metric[locale]}
+                  </p>
+                </div>
+                <span
+                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy text-yellow transition-all duration-300 group-hover:bg-yellow group-hover:text-navy"
+                  aria-hidden="true"
+                >
+                  <Icon
+                    name="arrow-up-right"
+                    size={16}
+                    sw={2.2}
+                    class="-translate-y-px transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </span>
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    {/* Empty state (shown when a filter has no cards) */}
+    <p
+      id="pf-empty"
+      class="hidden rounded-card border border-hairline bg-white p-10 text-center text-slate"
+    >
+      {pick(pp.empty, locale)}
+    </p>
+
+    <p
+      class="mx-auto mt-10 flex max-w-2xl items-start justify-center gap-2 text-center text-xs leading-relaxed text-slate"
+      data-aos="fade-up"
+    >
+      <Icon
+        name="lightbulb"
+        size={15}
+        sw={2.1}
+        class="mt-0.5 shrink-0 text-blue"
+      />
+      <span>{pick(pp.note, locale)}</span>
+    </p>
+  </div>
+</section>
+
+<script>
+  const chips = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(".pf-chip"),
+  );
+  const cards = Array.from(
+    document.querySelectorAll<HTMLElement>("#pf-grid [data-tags]"),
+  );
+  const count = document.getElementById("pf-count-n");
+  const empty = document.getElementById("pf-empty");
+  const grid = document.getElementById("pf-grid");
+
+  function apply(tag: string) {
+    let visible = 0;
+    for (const chip of chips) {
+      const active = chip.dataset.filter === tag;
+      chip.setAttribute("aria-pressed", String(active));
+    }
+    for (const card of cards) {
+      const tags = (card.dataset.tags ?? "").split(" ");
+      const show = tag === "all" || tags.includes(tag);
+      card.classList.toggle("hidden", !show);
+      if (show) visible += 1;
+    }
+    if (count) count.textContent = String(visible);
+    if (empty) empty.classList.toggle("hidden", visible > 0);
+    if (grid) grid.classList.toggle("hidden", visible === 0);
+  }
+
+  // support /portofolio?tag=kerja preselect (service-page deep link)
+  const preset = new URLSearchParams(window.location.search).get("tag");
+  if (preset) apply(preset);
+
+  for (const chip of chips) {
+    chip.addEventListener("click", () => apply(chip.dataset.filter ?? "all"));
+  }
+</script>

@@ -1,1 +1,157 @@
+/* ============================================================
+   diatoer. — design tokens & base styles
+   Source: knowledge_base/RESEARCH.md Part 6 ("playful professional")
+   ============================================================ */
 @import "tailwindcss";
+
+@theme {
+	/* ---- Typography ---- */
+	--font-display: "Sora", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+	/* ---- Color palette (Part 6) ----
+	   70% light/white · 20% navy · 10% blue + yellow accents */
+	--color-navy: #0b1d3a; /* ink navy — text, headings, dark sections */
+	--color-navy-deep: #071127; /* darker navy for depth/gradients */
+	--color-navy-soft: #16294d; /* raised surface on navy */
+	--color-blue: #2456e6; /* brand blue — links, secondary buttons */
+	--color-blue-deep: #1a44bd;
+	--color-sky: #edf3ff; /* alternating section bg + card fills */
+	--color-sky-deep: #dbe7ff; /* chips / hover fills */
+	--color-yellow: #ffc400; /* ONE strong job at a time */
+	--color-yellow-deep: #ffb703; /* yellow hover */
+	--color-cream: #fafbfc; /* off-white page bg */
+	--color-slate: #5b6b84; /* muted body text on light */
+	--color-hairline: #e3e9f3; /* hairline borders */
+	--color-white: #ffffff;
+
+	/* ---- Elevation ---- */
+	--shadow-card: 0 1px 2px rgb(11 29 58 / 0.04), 0 8px 24px -8px rgb(11 29 58 / 0.1);
+	--shadow-lift: 0 2px 4px rgb(11 29 58 / 0.05), 0 20px 40px -12px rgb(11 29 58 / 0.16);
+	--shadow-cta: 0 10px 24px -8px rgb(255 196 0 / 0.55);
+	--shadow-cta-hover: 0 14px 30px -8px rgb(255 183 3 / 0.65);
+
+	/* ---- Shape ---- */
+	--radius-frame: 1.25rem; /* 20px consistent image frames */
+	--radius-card: 1.125rem; /* 18px cards */
+
+	/* ---- Motion (Part 6: fast, subtle, no bouncing) ---- */
+	--ease-out-quick: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 5.5rem;
+	}
+
+	body {
+		@apply bg-cream font-sans text-navy antialiased;
+		text-rendering: optimizeLegibility;
+	}
+
+	::selection {
+		@apply bg-yellow text-navy;
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--color-yellow);
+		outline-offset: 2px;
+		border-radius: 4px;
+	}
+
+	img {
+		@apply select-none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+	}
+}
+
+@layer components {
+	/* Page-width container: generous but disciplined */
+	.container-site {
+		@apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+	}
+
+	/* Section rhythm — Part 6: generous 96–120px padding */
+	.section {
+		@apply py-20 md:py-24 lg:py-28;
+	}
+
+	/* Tiny uppercase eyebrows with wide tracking */
+	.eyebrow {
+		@apply font-display text-xs font-semibold uppercase tracking-[0.18em];
+	}
+
+	/* Card base — hairline border + soft shadow, gentle hover lift */
+	.card {
+		@apply rounded-card border border-hairline bg-white shadow-card transition-transform duration-300;
+	}
+	.card-hover:hover {
+		transform: translateY(-4px);
+		box-shadow: var(--shadow-lift);
+	}
+
+	/* Consistent rounded image frame */
+	.frame {
+		@apply overflow-hidden rounded-frame;
+	}
+
+	/* Yellow offset-border frame accent for portfolio/hero imagery */
+	.frame-offset {
+		position: relative;
+	}
+	.frame-offset::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		transform: translate(0.75rem, 0.75rem);
+		border-radius: inherit;
+		background: var(--color-yellow);
+		z-index: -1;
+	}
+
+	/* Ink underline stroke in yellow (the brand accent) */
+	.mark {
+		background-image: linear-gradient(to top, var(--color-yellow) 0 38%, transparent 38%);
+		background-repeat: no-repeat;
+		background-size: 100% 0.9em;
+		background-position: 0 100%;
+	}
+
+	/* Decorative dot grid for navy surfaces */
+	.dotgrid {
+		background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
+		background-size: 22px 22px;
+	}
+	.dotgrid-blue {
+		background-image: radial-gradient(rgb(36 86 230 / 0.16) 1px, transparent 1px);
+		background-size: 22px 22px;
+	}
+
+	/* Stat numerals — display font, tabular figures */
+	.stat-num {
+		@apply font-display font-bold tabular-nums tracking-tight;
+	}
+
+	/* Long-form rhythm */
+	.prose-body {
+		@apply text-base leading-relaxed text-slate md:text-[1.0625rem] md:leading-[1.75];
+	}
+	.prose-body strong {
+		@apply font-semibold text-navy;
+	}
+
+	/* AOS respects reduced motion */
+	@media (prefers-reduced-motion: reduce) {
+		[data-aos] {
+			opacity: 1 !important;
+			transform: none !important;
+			transition: none !important;
+		}
+	}
+}

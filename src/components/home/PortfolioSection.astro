@@ -1,0 +1,127 @@
+---
+/**
+ * Portfolio showcase (id="karya") — 6 placeholder cases,
+ * corporate first. Cards deep-link to /kontak with the case
+ * prefilled (detail pages arrive with the real cases).
+ */
+import Figure from "../common/Figure.astro";
+import Button from "../common/Button.astro";
+import SectionHeading from "../common/SectionHeading.astro";
+import Icon from "../common/Icon.astro";
+import { home, tagIcon } from "../../copy/landing";
+import { showcaseCases, tagLabel, caseLink } from "../../data/portfolio";
+import { routes, type Locale } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const p = home.portfolio;
+const items = showcaseCases();
+const tileTones = ["navy", "amber", "blue"] as const;
+---
+
+<section
+  id="karya"
+  class="section bg-sky"
+>
+  <div class="container-site">
+    <div
+      class="flex flex-wrap items-end justify-between gap-6"
+      data-aos="fade-up"
+    >
+      <div class="max-w-2xl">
+        <SectionHeading
+          eyebrow={p.eyebrow[locale]}
+          title={p.title[locale]}
+          mark={p.mark[locale]}
+          lead={p.lead[locale]}
+        />
+      </div>
+      <Button
+        href={routes[locale].portfolio}
+        variant="ghost"
+        icon="arrow-up-right"
+        class="mb-1"
+      >
+        {p.allLabel[locale]}
+      </Button>
+    </div>
+
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        items.map((c, i) => (
+          <a
+            href={caseLink(locale, c)}
+            class="card card-hover group flex h-full flex-col overflow-hidden"
+            data-aos="fade-up"
+            data-aos-delay={(i % 3) * 90}
+          >
+            <div class="p-2.5 pb-0">
+              <Figure
+                ratio="4-3"
+                glyph={c.glyph}
+                index={`0${i + 1}`}
+                icon={tagIcon[c.tags[0]]}
+                tone={tileTones[i % tileTones.length]}
+                alt={c.objective[locale]}
+                class="rounded-2xl"
+              />
+            </div>
+            <div class="flex flex-1 flex-col p-5 pt-4">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                {c.tags.slice(0, 2).map((t) => (
+                  <span class="rounded-full bg-sky px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wide text-blue">
+                    {tagLabel[t][locale]}
+                  </span>
+                ))}
+                <span class="ml-auto inline-flex items-center gap-1 text-xs text-slate">
+                  <Icon
+                    name="map-pin"
+                    size={12}
+                    sw={2.2}
+                    class="text-blue"
+                  />
+                  {c.location[locale]}
+                </span>
+              </div>
+
+              <h3 class="mt-3 font-display text-xl font-bold tracking-tight text-navy transition-colors group-hover:text-blue">
+                {c.client}
+              </h3>
+              <p class="text-[0.8rem] font-medium uppercase tracking-wide text-slate">
+                {c.type[locale]}
+              </p>
+              <p class="mt-2.5 text-[0.92rem] leading-relaxed text-slate">
+                {c.objective[locale]}
+              </p>
+
+              <div class="mt-auto flex items-center justify-between gap-3 border-t border-hairline pt-4">
+                <div class="min-w-0">
+                  <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate">
+                    {p.metricKicker[locale]}
+                  </p>
+                  <p class="mt-0.5 truncate text-sm font-semibold text-navy">
+                    {c.metric[locale]}
+                  </p>
+                </div>
+                <span
+                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy text-yellow transition-all duration-300 group-hover:bg-yellow group-hover:text-navy"
+                  aria-hidden="true"
+                >
+                  <Icon
+                    name="arrow-up-right"
+                    size={16}
+                    sw={2.2}
+                    class="-translate-y-px transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </span>
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

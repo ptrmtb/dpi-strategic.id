@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../components/common/BaseLayout.astro";
+import ContactPage from "../../components/ContactPage.astro";
+
+const meta = {
+  locale: "en" as const,
+  title: "Contact diatoer — Start the conversation about your event",
+  description:
+    "Tell us about your event — the form opens straight into WhatsApp, with a reply within one business day. A short 15–20 minute discovery call, no early commitment.",
+};
+---
+
+<BaseLayout
+  locale={meta.locale}
+  routeKey="contact"
+  title={meta.title}
+  description={meta.description}
+  theme="light"
+>
+  <ContactPage locale={meta.locale} />
+</BaseLayout>

@@ -1,0 +1,291 @@
+---
+/**
+ * ContactForm — v1 conversion form.
+ * No backend: on submit it opens a WhatsApp deep link with the
+ * answers composed into a readable message (see SITE_PLAN —
+ * answer: WhatsApp deep-link). Works without JS via the direct
+ * contact links rendered next to it.
+ */
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import { formFields, contact, waLink, type Locale } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  /** optional case id shown when arriving from /portofolio or a case card */
+  caseName?: string;
+  /** optional pre-filled message (e.g. from a case card) */
+  initialMessage?: string;
+}
+
+const { locale, caseName, initialMessage = "" } = Astro.props;
+const f = formFields[locale];
+
+const fieldCls =
+  "w-full rounded-xl border border-hairline bg-white px-4 py-3 text-navy placeholder:text-slate/60 transition-colors focus:border-blue focus:outline-none focus:ring-4 focus:ring-blue/10";
+const labelCls = "mb-1.5 block text-sm font-semibold text-navy";
+const errCls = "text-sm font-medium text-red-600";
+
+/** Static fallback message (used by <noscript> + direct link) */
+const fill = (tpl: string, caseName: string) => tpl.replace("{case}", caseName);
+const staticMsg = caseName ? fill(f.introCase, caseName) : f.intro;
+---
+
+<form
+  id="wa-form"
+  class="flex flex-col gap-4"
+  novalidate
+  data-case-name={caseName ?? ""}
+>
+  <input
+    type="hidden"
+    name="caseName"
+    value={caseName ?? ""}
+  />
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label
+        class={labelCls}
+        for="cf-name"
+        >{f.name} <span class="text-blue">*</span></label
+      >
+      <input
+        id="cf-name"
+        name="name"
+        required
+        class={fieldCls}
+        placeholder={f.namePh}
+        autocomplete="name"
+      />
+    </div>
+    <div>
+      <label
+        class={labelCls}
+        for="cf-org"
+        >{f.org}</label
+      >
+      <input
+        id="cf-org"
+        name="org"
+        class={fieldCls}
+        placeholder={f.orgPh}
+        autocomplete="organization"
+      />
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label
+        class={labelCls}
+        for="cf-type"
+        >{f.eventType} <span class="text-blue">*</span></label
+      >
+      <select
+        id="cf-type"
+        name="eventType"
+        required
+        class={fieldCls}
+      >
+        <option
+          value=""
+          disabled
+          selected
+          hidden
+          >{f.eventType}…</option
+        >
+        {
+          f.eventTypeOptions.map((o) => (
+            <option value={o.value}>{o.label}</option>
+          ))
+        }
+      </select>
+    </div>
+    <div>
+      <label
+        class={labelCls}
+        for="cf-budget"
+        >{f.budget}</label
+      >
+      <select
+        id="cf-budget"
+        name="budget"
+        class={fieldCls}
+      >
+        <option
+          value=""
+          selected
+          >{f.budget}…</option
+        >
+        {f.budgetOptions.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label
+      class={labelCls}
+      for="cf-date"
+      >{f.date}</label
+    >
+    <input
+      id="cf-date"
+      name="date"
+      type="text"
+      class={fieldCls}
+      placeholder={f.datePh}
+    />
+  </div>
+
+  <div>
+    <label
+      class={labelCls}
+      for="cf-msg"
+      >{f.message} <span class="text-blue">*</span></label
+    >
+    <textarea
+      id="cf-msg"
+      name="message"
+      rows={4}
+      required
+      class:list={[fieldCls, "resize-y"]}
+      placeholder={f.messagePh}
+      value={initialMessage}
+    ></textarea>
+  </div>
+
+  <p
+    id="cf-error"
+    class={errCls}
+    role="alert"
+    hidden
+  >
+    {f.error}
+  </p>
+
+  <Button
+    type="submit"
+    size="lg"
+    icon="send"
+    block
+  >
+    {f.submit}
+  </Button>
+
+  <p class="text-center text-xs leading-relaxed text-slate">
+    <Icon
+      name="message"
+      size={13}
+      class="mr-1 inline text-blue"
+    />
+    {f.hint}
+  </p>
+</form>
+
+<noscript>
+  <div class="mt-2 rounded-xl bg-sky p-4 text-sm text-navy">
+    {f.direct}{" "}
+    <a
+      href={waLink(staticMsg)}
+      class="font-semibold text-blue underline"
+      target="_blank"
+      rel="noopener"
+    >
+      {contact.waDisplay}
+    </a>
+  </div>
+</noscript>
+
+<script>
+  import { waLink as buildWa, formFields } from "../../i18n/ui";
+
+  /** field-prefix labels for the composed message, per locale */
+  const prefix = {
+    org: ["Perusahaan/Organisasi:", "Company/Organization:"],
+    eventType: ["Jenis acara:", "Event type:"],
+    budget: ["Anggaran:", "Budget:"],
+    date: ["Tanggal:", "Date:"],
+    message: ["Pesan:", "Message:"],
+  } as const;
+
+  const fill = (tpl: string, caseName: string) =>
+    tpl.replace("{case}", caseName);
+
+  const form = document.getElementById("wa-form") as HTMLFormElement | null;
+  if (form) {
+    const err = document.getElementById("cf-error") as HTMLParagraphElement;
+
+    /** Deep links: /kontak?case=…&tipe=… prefill the greeting + event type */
+    const params = new URLSearchParams(window.location.search);
+    const tipe = params.get("tipe");
+    if (tipe) {
+      const typeSel = document.getElementById(
+        "cf-type",
+      ) as HTMLSelectElement | null;
+      const idx = typeSel
+        ? Array.from(typeSel.options).findIndex((o) => o.value === tipe)
+        : -1;
+      if (idx > 0) typeSel!.selectedIndex = idx;
+    }
+    const caseFromUrl = params.get("case");
+    if (caseFromUrl) {
+      const hidden = form.querySelector<HTMLInputElement>(
+        'input[name="caseName"]',
+      );
+      if (hidden) hidden.value = caseFromUrl;
+      form.dataset.caseName = caseFromUrl;
+    }
+
+    // the page sets <html lang> per locale (id | en)
+    const lang = document.documentElement.lang === "en" ? "en" : "id";
+    const ff = formFields[lang];
+    const p = (key: keyof typeof prefix) => prefix[key][lang === "en" ? 1 : 0];
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const get = (id: string) =>
+        (
+          document.getElementById(id) as
+            HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null
+        )?.value?.trim() ?? "";
+
+      const name = get("cf-name");
+      const typeSel = document.getElementById(
+        "cf-type",
+      ) as HTMLSelectElement | null;
+      const eventType = typeSel?.options[typeSel.selectedIndex]?.text ?? "";
+      const org = get("cf-org");
+      const budgetSel = document.getElementById(
+        "cf-budget",
+      ) as HTMLSelectElement | null;
+      const budget = budgetSel?.options[budgetSel.selectedIndex]?.text ?? "";
+      const date = get("cf-date");
+      const message = get("cf-msg");
+      const caseName = form.dataset.caseName ?? "";
+
+      const required = name && eventType && message;
+      if (!required) {
+        err.hidden = false;
+        (err.previousElementSibling as HTMLElement | null)?.scrollIntoView?.({
+          block: "center",
+        });
+        return;
+      }
+      err.hidden = true;
+
+      const lines: string[] = [
+        caseName ? fill(ff.introCase, caseName) : ff.intro,
+        "",
+      ];
+      if (org) lines.push(`${p("org")} ${org}`);
+      if (eventType) lines.push(`${p("eventType")} ${eventType}`);
+      if (budget) lines.push(`${p("budget")} ${budget}`);
+      if (date) lines.push(`${p("date")} ${date}`);
+      lines.push(`${p("message")} ${message}`);
+
+      const url = buildWa(lines.join("\n"));
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  }
+</script>
