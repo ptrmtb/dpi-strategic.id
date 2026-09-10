@@ -1,12 +1,10 @@
 ---
-/**
- * Services — the 4 pillars (id="layanan").
- * Each card: one-line promise, 3–4 features, its own learn-more
- * path. The corporate card carries the yellow badge moment.
- */
+/** Services — the four sub-brands as large editorial rows (not cards). */
+import { Image } from "astro:assets";
 import Icon from "../common/Icon.astro";
-import SectionHeading from "../common/SectionHeading.astro";
+import Kicker from "../ui/Kicker.astro";
 import { home } from "../../copy/landing";
+import { photo } from "../../data/caseMedia";
 import { routes, type Locale } from "../../i18n/ui";
 
 interface Props {
@@ -15,104 +13,88 @@ interface Props {
 
 const { locale } = Astro.props;
 const s = home.services;
+const images = [
+  photo("botasupal", "15-group-final"),
+  photo("afpi-vida", "04-talkshow-wide"),
+  photo("afpi-vida", "01-cover"),
+  photo("botasupal", "10-mc-01"),
+];
 ---
 
-<section
-  id="layanan"
-  class="section bg-sky"
->
-  <div class="container-site">
+<section id="layanan" class="bg-cream">
+  <div class="shell band">
     <div
-      class="mx-auto max-w-2xl text-center"
+      class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-20"
       data-aos="fade-up"
     >
-      <SectionHeading
-        eyebrow={s.eyebrow[locale]}
-        title={s.title[locale]}
-        mark={s.mark[locale]}
-        lead={s.lead[locale]}
-        align="center"
-      />
+      <Kicker text={s.eyebrow[locale]} />
+      <div>
+        <h2 class="display-1 text-[clamp(1.8rem,3.8vw,3.1rem)] text-navy text-balance">
+          {s.title[locale]}
+          {" "}
+          <span class="mark">{s.mark[locale]}</span>
+        </h2>
+        <p class="prose-body measure mt-6">{s.lead[locale]}</p>
+      </div>
     </div>
 
-    <div
-      class="mt-14 grid gap-6 md:grid-cols-2"
-      data-aos="fade-up"
-      data-aos-delay="60"
-    >
+    <div class="mt-20 space-y-20 md:space-y-28">
       {
-        s.cards.map((c, i) => {
-          const primary = i === 1; // Diatoer Kerja — primary market
-          return (
-            <article
+        s.cards.map((c, i) => (
+          <article
+            class="grid items-center gap-8 md:grid-cols-2 md:gap-16"
+            data-aos="fade-up"
+          >
+            <a
+              href={routes[locale][c.route]}
               class:list={[
-                "card card-hover flex h-full flex-col p-7 sm:p-8",
-                primary && "border-blue/30",
+                "block overflow-hidden",
+                i % 2 === 1 && "md:order-2",
               ]}
+              aria-label={c.name[locale]}
             >
-              <div class="flex items-start justify-between gap-4">
-                <span
-                  class:list={[
-                    "flex h-12 w-12 items-center justify-center rounded-card",
-                    primary ? "bg-yellow text-navy" : "bg-sky text-blue",
-                  ]}
-                >
-                  <Icon
-                    name={c.icon}
-                    size={22}
-                    sw={2.1}
-                  />
-                </span>
-                {c.badge && (
-                  <span
-                    class:list={[
-                      "rounded-card px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide",
-                      primary ? "bg-yellow text-navy" : "bg-sky-deep text-blue",
-                    ]}
-                  >
-                    {c.badge[locale]}
-                  </span>
-                )}
-              </div>
-
-              <h3 class="mt-6 font-display text-[1.35rem] font-bold tracking-tight text-navy">
+              <Image
+                src={images[i]!}
+                alt={c.name[locale]}
+                class="h-[46vh] w-full object-cover transition-transform duration-[1200ms] hover:scale-[1.03] md:h-[58vh]"
+                widths={[640, 1024, 1440]}
+                sizes="(min-width: 768px) 48vw, 100vw"
+                loading="lazy"
+              />
+            </a>
+            <div class:list={[i % 2 === 1 && "md:order-1"]}>
+              <p class="font-display text-sm font-semibold text-yellow">
+                0{i + 1}
+              </p>
+              <h3 class="display-1 mt-3 text-[clamp(1.5rem,2.8vw,2.3rem)] text-navy">
                 {c.name[locale]}
               </h3>
-              <p class="mt-2 font-medium leading-snug text-navy/80">
+              <p class="mt-4 text-lg leading-relaxed text-navy/80">
                 {c.promise[locale]}
               </p>
-
-              <ul class="mt-5 space-y-2.5">
-                {c.features[locale].map((ft) => (
-                  <li class="flex items-start gap-2.5 text-[0.92rem] leading-snug text-slate">
+              <ul class="mt-6 space-y-2.5">
+                {c.features[locale].map((f) => (
+                  <li class="flex items-start gap-2.5 text-sm text-slate">
                     <Icon
                       name="check"
-                      size={16}
+                      size={15}
                       sw={2.6}
-                      class="mt-0.5 shrink-0 text-blue"
+                      class="mt-0.5 shrink-0 text-yellow"
                     />
-                    {ft}
+                    {f}
                   </li>
                 ))}
               </ul>
-
-              <div class="mt-auto pt-7">
-                <a
-                  href={routes[locale][c.route]}
-                  class="group inline-flex items-center gap-2 font-display text-sm font-semibold text-blue transition-colors hover:text-blue-deep"
-                >
-                  {c.linkLabel[locale]}
-                  <Icon
-                    name="arrow-right"
-                    size={16}
-                    sw={2.2}
-                    class="transition-transform duration-300 group-hover:translate-x-1"
-                  />
-                </a>
-              </div>
-            </article>
-          );
-        })
+              <a
+                href={routes[locale][c.route]}
+                class="link-line mt-8 inline-flex text-sm font-medium text-blue"
+              >
+                {c.linkLabel[locale]}
+                <Icon name="arrow-right" size={15} sw={2} />
+              </a>
+            </div>
+          </article>
+        ))
       }
     </div>
   </div>

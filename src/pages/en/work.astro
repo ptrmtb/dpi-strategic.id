@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../components/common/BaseLayout.astro";
+import WorkPage from "../../components/WorkPage.astro";
+
+const meta = {
+  locale: "en" as const,
+  title: "Work — Corporate event & activation case studies | diatoer.",
+  description:
+    "Real diatoer work: institutional forums, lending days, and brand activations — documented in photos and story.",
+};
+---
+
+<BaseLayout
+  locale={meta.locale}
+  routeKey="work"
+  title={meta.title}
+  description={meta.description}
+>
+  <WorkPage locale={meta.locale} />
+</BaseLayout>

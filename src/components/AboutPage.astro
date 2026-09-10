@@ -1,0 +1,172 @@
+---
+/**
+ * AboutPage — /tentang (+ /en/about): the story, SEEK methodology,
+ * why in-house, and the trust stats.
+ */
+import MediaHero from "./media/MediaHero.astro";
+import ParallaxImage from "./media/ParallaxImage.astro";
+import Kicker from "./ui/Kicker.astro";
+import Icon from "./common/Icon.astro";
+import { home } from "../copy/landing";
+import { photo } from "../data/caseMedia";
+import { routes, type Locale } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const a = home.about;
+const seek = home.seek;
+const why = home.why;
+const trust = home.trust;
+const eyebrow = { id: "Tentang", en: "About" }[locale];
+const ctaTitle = {
+  id: "Mari bangun acara berikutnya bersama kami.",
+  en: "Let’s build your next event together.",
+}[locale];
+const heroImg = photo("botasupal", "14-group-day1");
+const breakImg = photo("afpi-vida", "05-speaker");
+---
+
+<MediaHero src={heroImg!} alt={a.visualAlt[locale]}>
+  <div class="max-w-4xl">
+    <p class="eyebrow text-gold-soft">{eyebrow}</p>
+    <h1 class="display-1 mt-5 text-[clamp(2.2rem,5.5vw,4rem)] text-balance">
+      {a.title[locale]}
+      {" "}
+      <span class="mark">{a.mark[locale]}</span>
+    </h1>
+    <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
+      {a.lead[locale]}
+    </p>
+  </div>
+</MediaHero>
+
+<section class="bg-cream">
+  <div class="shell band grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+    <Kicker text={a.eyebrow[locale]} />
+    <ol class="space-y-10">
+      {
+        a.steps.map((s, i) => (
+          <li class="grid gap-4 border-t border-hairline pt-8 sm:grid-cols-[auto_1fr] sm:gap-10">
+            <p class="font-display text-4xl text-yellow/70">0{i + 1}</p>
+            <div>
+              <h2 class="display-1 text-[clamp(1.4rem,2.4vw,2rem)] text-navy">
+                {s.name[locale]}
+              </h2>
+              <p class="prose-body mt-3">{s.text[locale]}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+{
+  breakImg && (
+    <ParallaxImage
+      src={breakImg}
+      alt=""
+      speed={130}
+      class="h-[60vh] md:h-[85vh]"
+    />
+  )
+}
+
+<section class="bg-navy text-white">
+  <div class="shell band">
+    <div class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
+      <Kicker text={seek.eyebrow[locale]} tone="dark" />
+      <div>
+        <h2 class="display-1 text-[clamp(1.8rem,3.8vw,3.1rem)] text-balance">
+          {seek.title[locale]}
+          {" "}
+          <span class="mark">{seek.mark[locale]}</span>
+        </h2>
+        <p class="mt-6 measure text-white/70">{seek.lead[locale]}</p>
+      </div>
+    </div>
+    <ol
+      class="mt-16 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4"
+    >
+      {
+        seek.steps.map((st, i) => (
+          <li class="bg-navy p-8">
+            <p class="font-display text-3xl text-yellow">0{i + 1}</p>
+            <p class="mt-5 font-display text-xl">{st.name[locale]}</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-white/60">
+              {st.desc[locale]}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="bg-cream">
+  <div class="shell band">
+    <div class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
+      <Kicker text={why.eyebrow[locale]} />
+      <div>
+        <h2 class="display-1 text-[clamp(1.8rem,3.8vw,3.1rem)] text-navy text-balance">
+          {why.title[locale]}
+          {" "}
+          <span class="mark">{why.mark[locale]}</span>
+        </h2>
+        <p class="prose-body measure mt-6">{why.lead[locale]}</p>
+      </div>
+    </div>
+    <div
+      class="mt-16 grid gap-px border border-hairline bg-hairline sm:grid-cols-2"
+    >
+      {
+        why.items.map((it) => (
+          <div class="bg-cream p-8">
+            <Icon name={it.icon} size={26} sw={1.8} class="text-yellow" />
+            <h3 class="mt-5 font-display text-xl text-navy">
+              {it.name[locale]}
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate">
+              {it.text[locale]}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="border-y border-hairline bg-white">
+  <dl class="shell grid gap-10 py-16 sm:grid-cols-3 sm:py-20">
+    {
+      trust.stats.map((s) => (
+        <div>
+          <dd class="stat-num text-5xl text-navy md:text-6xl">
+            {s.value[locale]}
+          </dd>
+          <dt class="mt-3 text-sm text-slate">{s.label[locale]}</dt>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<section class="relative overflow-hidden bg-navy text-white">
+  <div class="shell relative py-24 text-center md:py-32">
+    <h2
+      class="display-1 mx-auto max-w-3xl text-[clamp(1.9rem,4.4vw,3.2rem)] text-balance"
+    >
+      {ctaTitle}
+    </h2>
+    <a
+      href={routes[locale].contact}
+      class="mt-10 inline-flex items-center gap-2 bg-white px-8 py-4 text-sm font-semibold text-navy transition-colors hover:bg-yellow"
+    >
+      {why.cta[locale]}
+      <Icon name="arrow-right" size={18} sw={2} />
+    </a>
+  </div>
+</section>

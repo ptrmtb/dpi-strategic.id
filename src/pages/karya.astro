@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../components/common/BaseLayout.astro";
+import WorkPage from "../components/WorkPage.astro";
+
+const meta = {
+  locale: "id" as const,
+  title: "Karya — Studi kasus acara korporat & aktivasi | diatoer.",
+  description:
+    "Karya nyata diatoer: forum institusi, lending day, dan aktivasi brand — didokumentasikan lewat foto dan cerita.",
+};
+---
+
+<BaseLayout
+  locale={meta.locale}
+  routeKey="work"
+  title={meta.title}
+  description={meta.description}
+>
+  <WorkPage locale={meta.locale} />
+</BaseLayout>

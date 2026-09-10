@@ -15,15 +15,23 @@ const files = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 
-/** slug → images, sorted by original path (= filename order). */
-const bySlug: Record<string, ImageMetadata[]> = {};
+const entries = Object.entries(files)
+  .map(([path, mod]) => ({ path, meta: mod.default }))
+  .sort((a, b) => a.path.localeCompare(b.path));
 
-for (const [path, mod] of Object.entries(files).sort(([a], [b]) =>
-  a.localeCompare(b),
-)) {
-  const slug = path.split("/").at(-2);
+/** slug → images, in filename order. */
+const bySlug: Record<string, ImageMetadata[]> = {};
+/** slug → short key → image (key = filename minus "NN-" prefix/extension). */
+const keyBySlug: Record<string, Record<string, ImageMetadata>> = {};
+
+for (const { path, meta } of entries) {
+  const parts = path.split("/");
+  const slug = parts.at(-2);
+  const file = parts.at(-1) ?? "";
   if (!slug) continue;
-  (bySlug[slug] ??= []).push(mod.default);
+  (bySlug[slug] ??= []).push(meta);
+  const key = file.replace(/\.[^.]+$/, "").replace(/^\d+-/, "");
+  (keyBySlug[slug] ??= {})[key] = meta;
 }
 
 /** All gallery images for a case, in filename order. */
@@ -34,4 +42,25 @@ export function getCaseImages(slug: string): ImageMetadata[] {
 /** The first image (01-…) doubles as the card cover. */
 export function getCaseCover(slug: string): ImageMetadata | undefined {
   return bySlug[slug]?.[0];
+}
+
+/** One photo by short key, e.g. getCaseImage("afpi-vida", "talkshow-wide"). */
+export function getCaseImage(
+  slug: string,
+  key: string,
+): ImageMetadata | undefined {
+  return keyBySlug[slug]?.[key];
+}
+
+/** Every case photo, in case then filename order (strips / collage). */
+export function allCaseImages(): ImageMetadata[] {
+  return entries.map((e) => e.meta);
+}
+
+/** Photo by key, falling back to the case cover so a slot is never empty. */
+export function photo(
+  slug: string,
+  key: string,
+): ImageMetadata | undefined {
+  return getCaseImage(slug, key) ?? getCaseCover(slug);
 }

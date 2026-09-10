@@ -1,122 +1,59 @@
 ---
-/**
- * Final CTA (id="hubungi") — the conversion band on navy.
- * Left: promise + what-happens-after-you-send + direct channels.
- * Right: WhatsApp deep-link form card.
- */
-import ContactForm from "../common/ContactForm.astro";
-import Button from "../common/Button.astro";
-import SectionHeading from "../common/SectionHeading.astro";
+/** Final CTA — full-bleed photo with the closing call to action. */
+import { Image } from "astro:assets";
 import Icon from "../common/Icon.astro";
 import { home } from "../../copy/landing";
-import { formFields, contact, waLink, type Locale } from "../../i18n/ui";
+import { photo } from "../../data/caseMedia";
+import { routes, type Locale } from "../../i18n/ui";
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const fin = home.final;
-const ff = formFields[locale];
-const channelHrefs = [
-  { icon: "mail", label: contact.email, href: `mailto:${contact.email}` },
-  { icon: "message", label: contact.waDisplay, href: waLink("Halo diatoer!") },
-  { icon: "instagram", label: contact.instagram, href: contact.instagramUrl },
-] as const;
+const f = home.final;
+const image = photo("botasupal", "02-signing");
 ---
 
-<section
-  id="hubungi"
-  class="relative overflow-hidden bg-navy"
->
-
-  <div class="container-site relative py-20 md:py-24 lg:py-28">
-    <div class="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-      {/* Left — promise */}
-      <div>
-        <div data-aos="fade-up">
-          <p class="eyebrow text-yellow">{fin.eyebrow[locale]}</p>
-          <h2
-            class="mt-4 font-display text-[clamp(2.1rem,4.6vw,3.3rem)] font-bold leading-[1.08] tracking-tight text-white"
-          >
-            {fin.title[locale]}{" "}
-            <span class="mark px-1">{fin.mark[locale]}</span>
-          </h2>
-          <p class="prose-body mt-5 max-w-xl text-white/70">
-            {fin.lead[locale]}
-          </p>
-        </div>
-
-        <div
-          class="mt-10"
-          data-aos="fade-up"
-          data-aos-delay="120"
-        >
-          <p class="eyebrow text-yellow">{fin.expectTitle[locale]}</p>
-          <ul class="mt-5 space-y-4">
-            {
-              fin.expect.map((e) => (
-                <li class="flex items-start gap-3.5">
-                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-card bg-yellow text-navy">
-                    <Icon
-                      name="check"
-                      size={13}
-                      sw={3}
-                    />
-                  </span>
-                  <span class="text-[0.95rem] leading-relaxed text-white/80">
-                    {e[locale]}
-                  </span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-
-        <div
-          class="mt-10 flex flex-wrap items-center gap-2.5"
-          data-aos="fade-up"
-          data-aos-delay="200"
-        >
-          {
-            channelHrefs.map((ch) => (
-              <a
-                href={ch.href}
-                target={ch.icon === "mail" ? undefined : "_blank"}
-                rel={ch.icon === "mail" ? undefined : "noopener"}
-                class="inline-flex items-center gap-2 rounded-card border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition-colors duration-300 hover:border-yellow/60 hover:bg-white/10"
-              >
-                <Icon
-                  name={ch.icon}
-                  size={16}
-                  sw={2.1}
-                  class="text-yellow"
-                />
-                {ch.label}
-              </a>
-            ))
-          }
-        </div>
-      </div>
-
-      {/* Right — form card */}
-      <div
-        class="relative"
-        data-aos="fade-up"
-        data-aos-delay="100"
+<section class="relative overflow-hidden">
+  <Image
+    src={image!}
+    alt=""
+    class="absolute inset-0 h-full w-full object-cover"
+    widths={[768, 1280, 1920]}
+    sizes="100vw"
+    loading="lazy"
+  />
+  <div class="scrim absolute inset-0" aria-hidden="true"></div>
+  <div class="shell relative py-28 text-center text-white md:py-40">
+    <p class="eyebrow flex items-center justify-center gap-3 text-gold-soft">
+      <span class="h-px w-8 bg-gold-soft/70" aria-hidden="true"></span>
+      {f.eyebrow[locale]}
+    </p>
+    <h2
+      class="display-1 mx-auto mt-6 max-w-3xl text-[clamp(2rem,5vw,3.6rem)] text-balance"
+    >
+      {f.title[locale]}
+      {" "}
+      <span class="mark">{f.mark[locale]}</span>
+    </h2>
+    <p class="mx-auto mt-6 max-w-xl leading-relaxed text-white/75">
+      {f.lead[locale]}
+    </p>
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-6">
+      <a
+        href={routes[locale].contact}
+        class="inline-flex items-center gap-2 bg-white px-8 py-4 text-sm font-semibold text-navy transition-colors hover:bg-yellow"
       >
-        <div class="rounded-frame bg-white p-6 shadow-lift sm:p-8">
-          <h3 class="font-display text-2xl font-bold tracking-tight text-navy">
-            {ff.title}
-          </h3>
-          <p class="mt-2 text-[0.92rem] leading-relaxed text-slate">
-            {ff.subtitle}
-          </p>
-          <div class="mt-7">
-            <ContactForm locale={locale} />
-          </div>
-        </div>
-      </div>
+        {home.hero.ctaPrimary[locale]}
+        <Icon name="arrow-right" size={18} sw={2} />
+      </a>
+      <a
+        href={routes[locale].work}
+        class="inline-flex items-center gap-2 border-b border-white/50 pb-1 text-sm font-medium text-white transition-colors hover:border-yellow"
+      >
+        {home.portfolio.allLabel[locale]}
+      </a>
     </div>
   </div>
 </section>

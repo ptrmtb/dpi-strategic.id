@@ -36,8 +36,10 @@ export interface CaseDetail {
 
 export interface PortfolioCase {
   id: string;
-  /** Real cases live at /portofolio/<slug>; placeholders deep-link to /kontak. */
+  /** Real cases live at /karya/<slug>; placeholders deep-link to /kontak. */
   slug?: string;
+  /** Folder name under src/media/cases (real cases only), e.g. "botasupal". */
+  media?: string;
   status: CaseStatus;
   /** Real cases only — "mock" until the client approves the final text. */
   copy?: CopyStatus;
@@ -86,6 +88,7 @@ export const cases: PortfolioCase[] = [
   {
     id: "botasupal",
     slug: "forum-botasupal-kaltara-2026",
+    media: "botasupal",
     status: "real",
     copy: "mock",
     glyph: "BOTASUPAL",
@@ -153,6 +156,7 @@ export const cases: PortfolioCase[] = [
   {
     id: "afpi-vida",
     slug: "afpi-vida-lending-day",
+    media: "afpi-vida",
     status: "real",
     copy: "mock",
     glyph: "VIDA × AFPI",

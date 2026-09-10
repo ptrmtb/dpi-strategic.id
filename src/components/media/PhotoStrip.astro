@@ -1,0 +1,39 @@
+---
+/**
+ * PhotoStrip — a full-bleed horizontal rail of photos. Native
+ * scroll (drag / trackpad / keyboard), snap-free so it feels like
+ * a filmstrip. Good for reusing event photography at scale.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  images: { src: ImageMetadata; alt: string }[];
+  class?: string;
+}
+
+const { images, class: className = "" } = Astro.props;
+---
+
+<div
+  class:list={["w-full overflow-x-auto", className]}
+  data-photo-strip
+>
+  <ul class="flex w-max gap-3 px-6 md:px-10 lg:px-14">
+    {
+      images.map((img) => (
+        <li class="w-[72vw] shrink-0 sm:w-[44vw] lg:w-[30vw]">
+          <Image
+            src={img.src}
+            alt={img.alt}
+            class="h-[36vh] w-full object-cover md:h-[46vh]"
+            widths={[640, 1024, 1440]}
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 44vw, 72vw"
+            loading="lazy"
+            decoding="async"
+          />
+        </li>
+      ))
+    }
+  </ul>
+</div>

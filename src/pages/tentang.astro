@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../components/common/BaseLayout.astro";
+import AboutPage from "../components/AboutPage.astro";
+
+const meta = {
+  locale: "id" as const,
+  title: "Tentang diatoer — Strategic Event & Market Activation Partner",
+  description:
+    "Diatoer Project Indonesia: strategi, produksi in-house, dan eksekusi dalam satu tim. Kenali pendekatan SEEK dan cara kami bekerja.",
+};
+---
+
+<BaseLayout
+  locale={meta.locale}
+  routeKey="about"
+  title={meta.title}
+  description={meta.description}
+>
+  <AboutPage locale={meta.locale} />
+</BaseLayout>

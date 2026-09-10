@@ -49,3 +49,29 @@
 - Contact email / WhatsApp number / socials for footer + form destination. Answer: operation@dpi-strategic.id and 081218966916 for WhatsApp number, the IG is @diatoerproject.id
 - Real stat-band numbers (v1 ships with `+__` placeholders).
 - Form backend preference: email-only (mailto/Formspree), WhatsApp deep-link, or proper endpoint later? Answer: WhatsApp deep-link
+
+## IA v2 — media-first rebuild (2026)
+
+The site moved from a single "SaaS-style" landing page to a classic multi-page,
+media-first structure: full-screen heroes, parallax photo bands, editorial work
+chapters, and a highlighted event film.
+
+| Page | ID | EN |
+| ---- | -- | -- |
+| Home | `/` | `/en/` |
+| Work | `/karya` | `/en/work` |
+| Case detail | `/karya/[slug]` | `/en/work/[slug]` |
+| Service — Corporate | `/layanan/acara-korporat` | `/en/services/corporate-events` |
+| Service — Market entry | `/layanan/market-entry` | `/en/services/market-entry` |
+| Service — Personal | `/layanan/acara-pribadi` | `/en/services/personal-events` |
+| Service — Production | `/layanan/produksi` | `/en/services/production` |
+| About | `/tentang` | `/en/about` |
+| Contact | `/kontak` | `/en/contact` |
+
+- Nav: Home · Services (dropdown → the 4 child pages) · Work · About · Contact.
+- Legacy URLs 301-redirect via `public/_redirects`.
+- Layout primitives: `shell` (full-bleed, wide max), `band` (tall rhythm),
+  `MediaHero`, `ParallaxImage`, `PhotoStrip`, `FilmBand`; overlay header
+  (`site-header` turns solid on scroll). Parallax + AOS scripts in `BaseLayout.astro`.
+- Event photos are reused across hero, bands, services, work chapters and the
+  photo strip; the single reel is showcased on the home page and the case page.

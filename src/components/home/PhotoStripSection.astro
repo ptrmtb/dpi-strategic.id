@@ -1,0 +1,28 @@
+---
+/** PhotoStrip section — a filmstrip of event photography. */
+import PhotoStrip from "../media/PhotoStrip.astro";
+import { site } from "../../copy/site";
+import { allCaseImages } from "../../data/caseMedia";
+import type { Locale } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const images = allCaseImages()
+  .filter((_, i) => i % 2 === 0)
+  .slice(0, 12)
+  .map((src) => ({ src, alt: "" }));
+---
+
+<section class="bg-cream">
+  <div class="shell pt-24 md:pt-32">
+    <p class="measure font-display text-xl leading-snug text-navy md:text-2xl">
+      {site.strip.caption[locale]}
+    </p>
+  </div>
+  <div class="mt-10 pb-24 md:pb-32">
+    <PhotoStrip images={images} />
+  </div>
+</section>

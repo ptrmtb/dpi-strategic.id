@@ -1,0 +1,32 @@
+---
+/** Statement — a large-serif introduction on paper. */
+import Kicker from "../ui/Kicker.astro";
+import { site } from "../../copy/site";
+import type { Locale } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = site.statement;
+---
+
+<section class="bg-cream">
+  <div class="shell band">
+    <div
+      class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20"
+      data-aos="fade-up"
+    >
+      <Kicker text={s.eyebrow[locale]} />
+      <div>
+        <h2
+          class="display-1 text-[clamp(1.8rem,3.8vw,3.1rem)] text-navy text-balance"
+        >
+          {s.title[locale]}
+        </h2>
+        <p class="prose-body measure mt-8">{s.lead[locale]}</p>
+      </div>
+    </div>
+  </div>
+</section>

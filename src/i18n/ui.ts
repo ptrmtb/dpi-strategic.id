@@ -13,8 +13,9 @@ export const isLocale = (v: string): v is Locale =>
 /* ---- Route map (1:1 per page key) ---- */
 export const routeKeys = [
   "home",
+  "work",
+  "about",
   "contact",
-  "portfolio",
   "corporate",
   "market-entry",
   "personal",
@@ -25,23 +26,33 @@ export type RouteKey = (typeof routeKeys)[number];
 export const routes: Record<Locale, Record<RouteKey, string>> = {
   id: {
     home: "/",
+    work: "/karya",
+    about: "/tentang",
     contact: "/kontak",
-    portfolio: "/portofolio",
-    corporate: "/acara-korporat",
-    "market-entry": "/market-entry",
-    personal: "/acara-pribadi",
-    production: "/produksi",
+    corporate: "/layanan/acara-korporat",
+    "market-entry": "/layanan/market-entry",
+    personal: "/layanan/acara-pribadi",
+    production: "/layanan/produksi",
   },
   en: {
     home: "/en/",
+    work: "/en/work",
+    about: "/en/about",
     contact: "/en/contact",
-    portfolio: "/en/portfolio",
-    corporate: "/en/corporate-events",
-    "market-entry": "/en/market-entry",
-    personal: "/en/personal-events",
-    production: "/en/production",
+    corporate: "/en/services/corporate-events",
+    "market-entry": "/en/services/market-entry",
+    personal: "/en/services/personal-events",
+    production: "/en/services/production",
   },
 };
+
+/** Service pages in nav order (header dropdown + footer). */
+export const serviceKeys: RouteKey[] = [
+  "corporate",
+  "market-entry",
+  "personal",
+  "production",
+];
 
 export function route(routeKey: RouteKey, locale: Locale): string {
   return routes[locale][routeKey];
@@ -49,10 +60,10 @@ export function route(routeKey: RouteKey, locale: Locale): string {
 
 /**
  * Case-detail route for real portfolio cases (dynamic slug).
- * ID → /portofolio/<slug>, EN → /en/portfolio/<slug>.
+ * ID → /karya/<slug>, EN → /en/work/<slug>.
  */
 export function caseDetailRoute(locale: Locale, slug: string): string {
-  return locale === "en" ? `/en/portfolio/${slug}` : `/portofolio/${slug}`;
+  return locale === "en" ? `/en/work/${slug}` : `/karya/${slug}`;
 }
 
 export function otherLocale(locale: Locale): Locale {
@@ -79,6 +90,12 @@ export function waLink(message: string): string {
 }
 
 /* ---- Shared UI copy ---- */
+export interface NavItem {
+  label: string;
+  href?: string;
+  children?: { label: string; href: string }[];
+}
+
 export type Ui = {
   langLabel: string;
   skipToContent: string;
@@ -88,7 +105,7 @@ export type Ui = {
     name: string;
     tagline: string;
   };
-  nav: { label: string; href: string }[];
+  nav: NavItem[];
   navCta: string;
   footer: {
     about: string;
@@ -118,9 +135,18 @@ export const ui: Record<Locale, Ui> = {
       tagline: "Strategic Event & Market Activation Partner",
     },
     nav: [
-      { label: "Layanan", href: "/#layanan" },
-      { label: "Proses", href: "/#proses" },
-      { label: "Karya", href: "/portofolio" },
+      { label: "Beranda", href: "/" },
+      {
+        label: "Layanan",
+        children: [
+          { label: "Acara Korporat", href: "/layanan/acara-korporat" },
+          { label: "Market Entry", href: "/layanan/market-entry" },
+          { label: "Acara Pribadi", href: "/layanan/acara-pribadi" },
+          { label: "Produksi", href: "/layanan/produksi" },
+        ],
+      },
+      { label: "Karya", href: "/karya" },
+      { label: "Tentang", href: "/tentang" },
       { label: "Kontak", href: "/kontak" },
     ],
     navCta: "Rencanakan acara Anda",
@@ -151,9 +177,18 @@ export const ui: Record<Locale, Ui> = {
       tagline: "Strategic Event & Market Activation Partner",
     },
     nav: [
-      { label: "Services", href: "/en/#layanan" },
-      { label: "Process", href: "/en/#proses" },
-      { label: "Work", href: "/en/portfolio" },
+      { label: "Home", href: "/en/" },
+      {
+        label: "Services",
+        children: [
+          { label: "Corporate events", href: "/en/services/corporate-events" },
+          { label: "Market entry", href: "/en/services/market-entry" },
+          { label: "Personal events", href: "/en/services/personal-events" },
+          { label: "Production", href: "/en/services/production" },
+        ],
+      },
+      { label: "Work", href: "/en/work" },
+      { label: "About", href: "/en/about" },
       { label: "Contact", href: "/en/contact" },
     ],
     navCta: "Plan your event",

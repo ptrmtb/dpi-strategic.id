@@ -133,7 +133,6 @@ const ogLocale = locale === "id" ? "id_ID" : "en_US";
     <Header
       locale={locale}
       routeKey={routeKey}
-      theme={theme}
       altHref={altHref}
     />
 
@@ -151,10 +150,48 @@ const ogLocale = locale === "id" ? "id_ID" : "en_US";
       ).matches;
       AOS.init({
         once: true,
-        duration: prefersReduced ? 0 : 450,
+        duration: prefersReduced ? 0 : 600,
         easing: "ease-out-cubic",
         disable: prefersReduced,
       });
+    </script>
+
+    <script>
+      /* Parallax — translates each [data-parallax-media] inside its
+         [data-parallax] frame. Skipped for reduced-motion + touch. */
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const coarse = window.matchMedia("(pointer: coarse)").matches;
+      if (!reduce && !coarse) {
+        const items = Array.from(
+          document.querySelectorAll<HTMLElement>("[data-parallax]"),
+        );
+        let ticking = false;
+        const update = () => {
+          const vh = window.innerHeight;
+          for (const el of items) {
+            const media = el.querySelector<HTMLElement>("[data-parallax-media]");
+            if (!media) continue;
+            const rect = el.getBoundingClientRect();
+            if (rect.bottom < -240 || rect.top > vh + 240) continue;
+            const speed = Number(el.dataset.parallaxSpeed ?? 100);
+            const progress =
+              (rect.top + rect.height / 2 - vh / 2) /
+              (vh / 2 + rect.height / 2);
+            const y = -progress * speed;
+            media.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+          }
+          ticking = false;
+        };
+        const onScroll = () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        update();
+      }
     </script>
   </body>
 </html>

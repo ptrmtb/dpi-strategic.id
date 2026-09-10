@@ -1,0 +1,80 @@
+---
+/** Work — real cases as large full-bleed photographic chapters. */
+import { Image } from "astro:assets";
+import Icon from "../common/Icon.astro";
+import Kicker from "../ui/Kicker.astro";
+import { home } from "../../copy/landing";
+import { site } from "../../copy/site";
+import { realCases, caseHref, caseBadge } from "../../data/portfolio";
+import { routes, type Locale } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const w = site.work;
+const chapters = realCases();
+---
+
+<section id="karya" class="bg-navy text-white">
+  <div class="shell pt-24 md:pt-32 lg:pt-40">
+    <div
+      class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-20"
+      data-aos="fade-up"
+    >
+      <Kicker text={w.eyebrow[locale]} tone="dark" />
+      <div>
+        <h2 class="display-1 text-[clamp(1.8rem,3.8vw,3.1rem)] text-balance">
+          {w.title[locale]}
+        </h2>
+        <p class="mt-6 measure text-white/70">{w.lead[locale]}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-14 space-y-3 md:space-y-4">
+    {
+      chapters.map((c) => (
+        <a
+          href={caseHref(locale, c)}
+          class="group relative block h-[64vh] min-h-[420px] overflow-hidden"
+        >
+          <Image
+            src={c.image!}
+            alt={c.objective[locale]}
+            class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.03]"
+            widths={[768, 1280, 1920, 2560]}
+            sizes="100vw"
+            loading="lazy"
+          />
+          <div class="scrim absolute inset-0" aria-hidden="true"></div>
+          <div class="absolute inset-x-0 bottom-0">
+            <div class="shell pb-10 md:pb-14">
+              <p class="eyebrow text-gold-soft">{caseBadge.real[locale]}</p>
+              <h3 class="display-1 mt-3 text-[clamp(1.6rem,3.2vw,2.7rem)] text-white">
+                {c.title?.[locale] ?? c.client}
+              </h3>
+              <p class="mt-3 text-white/70">
+                {c.type[locale]} · {c.metric[locale]}
+              </p>
+              <span class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-white">
+                <Icon name="arrow-up-right" size={18} sw={2} />
+              </span>
+            </div>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+
+  <div class="shell py-16 md:py-20">
+    <a
+      href={routes[locale].work}
+      class="link-line inline-flex items-center gap-2 font-display text-lg text-white"
+    >
+      {home.portfolio.allLabel[locale]}
+      <Icon name="arrow-right" size={18} sw={2} />
+    </a>
+  </div>
+</section>

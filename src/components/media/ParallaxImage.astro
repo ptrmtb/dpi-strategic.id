@@ -1,0 +1,51 @@
+---
+/**
+ * ParallaxImage — full-bleed image window whose inner photo
+ * translates on scroll. The frame keeps a fixed height and the
+ * image is oversized (see .parallax in global.css) so no edges
+ * show. Motion is applied by the script in BaseLayout and is
+ * skipped for reduced-motion / touch users.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** frame height classes */
+  class?: string;
+  /** vertical travel in px (higher = stronger) */
+  speed?: number;
+  focalX?: number;
+  focalY?: number;
+}
+
+const {
+  src,
+  alt,
+  class: className = "h-[70vh] md:h-[88vh]",
+  speed = 100,
+  focalX = 50,
+  focalY = 50,
+} = Astro.props;
+---
+
+<div
+  class:list={["parallax w-full", className]}
+  data-parallax
+  data-parallax-speed={speed}
+>
+  <div data-parallax-media>
+    <Image
+      src={src}
+      alt={alt}
+      class="h-full w-full object-cover"
+      style={{ objectPosition: `${focalX}% ${focalY}%` }}
+      widths={[768, 1280, 1920, 2560]}
+      sizes="100vw"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <slot />
+</div>

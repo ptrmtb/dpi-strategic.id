@@ -1,0 +1,46 @@
+---
+/**
+ * MediaHero — full-screen, full-bleed image hero with a scrim and a
+ * bottom-anchored content slot. The site's signature opening.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** shorter hero (e.g. inner pages) */
+  short?: boolean;
+}
+
+const { src, alt, short = false } = Astro.props;
+---
+
+<section
+  class:list={[
+    "relative w-full overflow-hidden bg-navy",
+    short ? "h-[62svh] min-h-[420px]" : "h-[100svh] min-h-[600px]",
+  ]}
+>
+  <Image
+    src={src}
+    alt={alt}
+    class="absolute inset-0 h-full w-full object-cover"
+    widths={[768, 1280, 1920, 2560]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div
+    class="scrim absolute inset-0"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="absolute inset-0 flex items-end">
+    <div class="shell w-full pb-16 text-white md:pb-20 lg:pb-24">
+      <slot />
+    </div>
+  </div>
+</section>

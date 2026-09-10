@@ -1,0 +1,13 @@
+# Legacy URLs → new IA (301). Cloudflare reads this at deploy.
+/acara-korporat      /layanan/acara-korporat      301
+/market-entry        /layanan/market-entry        301
+/acara-pribadi       /layanan/acara-pribadi       301
+/produksi            /layanan/produksi            301
+/portofolio          /karya                       301
+/portofolio/*        /karya/:splat                301
+/en/corporate-events /en/services/corporate-events 301
+/en/market-entry     /en/services/market-entry    301
+/en/personal-events  /en/services/personal-events 301
+/en/production       /en/services/production      301
+/en/portfolio        /en/work                     301
+/en/portfolio/*      /en/work/:splat              301

@@ -1,13 +1,7 @@
 ---
-/**
- * FAQ — real risk questions, answered head-on.
- * Left: heading + "still have questions" navy card.
- * Right: no-JS accordion.
- */
+/** FAQ — restrained accordion beside a short prompt. */
 import FaqAccordion from "../common/FaqAccordion.astro";
-import Button from "../common/Button.astro";
-import SectionHeading from "../common/SectionHeading.astro";
-import Icon from "../common/Icon.astro";
+import Kicker from "../ui/Kicker.astro";
 import { home } from "../../copy/landing";
 import { routes, type Locale } from "../../i18n/ui";
 
@@ -17,64 +11,27 @@ interface Props {
 
 const { locale } = Astro.props;
 const f = home.faq;
-const faqItems = (locale: Locale) =>
-  f.items.map((it) => ({ q: it.q[locale], a: it.a[locale] }));
 ---
 
-<section class="section bg-white">
-  <div class="container-site">
-    <div class="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-      {/* Left rail */}
-      <div>
-        <div data-aos="fade-up">
-          <SectionHeading
-            eyebrow={f.eyebrow[locale]}
-            title={f.title[locale]}
-            mark={f.mark[locale]}
-          />
-        </div>
-
-        <div
-          class="relative mt-10 overflow-hidden rounded-card bg-navy p-7 sm:p-8"
-          data-aos="fade-up"
-          data-aos-delay="120"
-        >
-          <div class="relative">
-            <span
-              class="flex h-11 w-11 items-center justify-center rounded-card bg-yellow text-navy"
-            >
-              <Icon
-                name="message"
-                size={20}
-                sw={2.2}
-              />
-            </span>
-            <h3 class="mt-5 font-display text-xl font-bold text-white">
-              {f.stillTitle[locale]}
-            </h3>
-            <p class="mt-2 text-[0.92rem] leading-relaxed text-white/65">
-              {f.stillText[locale]}
-            </p>
-            <div class="mt-6">
-              <Button
-                href={routes[locale].contact}
-                icon="arrow-right"
-                size="sm"
-              >
-                {f.stillCta[locale]}
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Accordion */}
-      <div
-        data-aos="fade-up"
-        data-aos-delay="80"
+<section class="bg-white">
+  <div class="shell band grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+    <div>
+      <Kicker text={f.eyebrow[locale]} />
+      <h2 class="display-1 mt-6 text-[clamp(1.6rem,3vw,2.4rem)] text-navy text-balance">
+        {f.title[locale]}
+        {" "}
+        <span class="mark">{f.mark[locale]}</span>
+      </h2>
+      <p class="prose-body mt-6">{f.stillText[locale]}</p>
+      <a
+        href={routes[locale].contact}
+        class="link-line mt-6 inline-flex text-sm font-medium text-blue"
       >
-        <FaqAccordion items={faqItems(locale)} />
-      </div>
+        {f.stillCta[locale]}
+      </a>
     </div>
+    <FaqAccordion
+      items={f.items.map((i) => ({ q: i.q[locale], a: i.a[locale] }))}
+    />
   </div>
 </section>

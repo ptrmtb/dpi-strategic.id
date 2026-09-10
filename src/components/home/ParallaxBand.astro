@@ -1,0 +1,38 @@
+---
+/** ParallaxBand — a full-bleed photo that drifts on scroll. */
+import ParallaxImage from "../media/ParallaxImage.astro";
+import { site } from "../../copy/site";
+import { photo } from "../../data/caseMedia";
+import type { Locale } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const image = photo("botasupal", "15-group-final");
+---
+
+<section class="bg-cream">
+  <ParallaxImage
+    src={image!}
+    alt={site.band.caption[locale]}
+    speed={120}
+    class="h-[70vh] md:h-[92vh]"
+  >
+    <div
+      class="scrim-soft pointer-events-none absolute inset-0"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="absolute inset-x-0 bottom-0">
+      <div class="shell pb-12 md:pb-16">
+        <p
+          class="max-w-2xl font-display text-xl leading-snug text-white md:text-2xl"
+        >
+          {site.band.caption[locale]}
+        </p>
+      </div>
+    </div>
+  </ParallaxImage>
+</section>

@@ -15,15 +15,11 @@ if (!c) throw new Error(`Unknown case slug: ${slug}`);
 
 <BaseLayout
   locale="id"
-  routeKey="portfolio"
+  routeKey="work"
   title={`${c.title?.id ?? c.client} | diatoer.`}
   description={c.objective.id}
-  theme="light"
   canonicalPath={caseDetailRoute("id", c.slug as string)}
   altHref={caseDetailRoute("en", c.slug as string)}
 >
-  <CaseDetailPage
-    locale="id"
-    c={c}
-  />
+  <CaseDetailPage locale="id" c={c} />
 </BaseLayout>

@@ -1,11 +1,6 @@
 ---
-/**
- * SEEK process — navy section (id="proses").
- * 4-step horizontal timeline with numbered yellow chips:
- * risk-reduction message ("you always know the next step").
- */
-import SectionHeading from "../common/SectionHeading.astro";
-import Icon from "../common/Icon.astro";
+/** SEEK — the shared process, restrained on navy. */
+import Kicker from "../ui/Kicker.astro";
 import { home } from "../../copy/landing";
 import type { Locale } from "../../i18n/ui";
 
@@ -17,55 +12,32 @@ const { locale } = Astro.props;
 const s = home.seek;
 ---
 
-<section
-  id="proses"
-  class="relative overflow-hidden bg-navy"
->
-
-  <div class="container-site relative py-20 md:py-24 lg:py-28">
+<section id="proses" class="bg-navy text-white">
+  <div class="shell band">
     <div
-      class="mx-auto max-w-2xl text-center"
+      class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-20"
       data-aos="fade-up"
     >
-      <SectionHeading
-        eyebrow={s.eyebrow[locale]}
-        title={s.title[locale]}
-        mark={s.mark[locale]}
-        lead={s.lead[locale]}
-        align="center"
-        tone="dark"
-      />
+      <Kicker text={s.eyebrow[locale]} tone="dark" />
+      <div>
+        <h2 class="display-1 text-[clamp(1.8rem,3.8vw,3.1rem)] text-balance">
+          {s.title[locale]}
+          {" "}
+          <span class="mark">{s.mark[locale]}</span>
+        </h2>
+        <p class="mt-6 measure text-white/70">{s.lead[locale]}</p>
+      </div>
     </div>
 
-    <ol class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+    <ol
+      class="mt-16 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4"
+    >
       {
         s.steps.map((st, i) => (
-          <li
-            class="group relative rounded-card border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-yellow/60"
-            data-aos="fade-up"
-            data-aos-delay={i * 100}
-          >
-            {/* step connector on lg */}
-            {i < s.steps.length - 1 && (
-              <span
-                class="absolute -right-4 top-1/2 hidden h-px w-4 bg-white/20 lg:block"
-                aria-hidden="true"
-              />
-            )}
-            <div class="flex items-center justify-between">
-              <span class="flex h-11 w-11 items-center justify-center rounded-card bg-yellow text-navy shadow-cta">
-                <Icon
-                  name={st.icon}
-                  size={20}
-                  sw={2.2}
-                />
-              </span>
-              <span class="stat-num text-lg text-white/25">0{i + 1}</span>
-            </div>
-            <p class="mt-5 font-display text-lg font-bold text-white">
-              {st.name[locale]}
-            </p>
-            <p class="mt-1.5 text-sm leading-relaxed text-white/65">
+          <li class="bg-navy p-8">
+            <p class="font-display text-3xl text-yellow">0{i + 1}</p>
+            <p class="mt-5 font-display text-xl text-white">{st.name[locale]}</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-white/60">
               {st.desc[locale]}
             </p>
           </li>
@@ -73,10 +45,7 @@ const s = home.seek;
       }
     </ol>
 
-    <p
-      class="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-white/55"
-      data-aos="fade-up"
-    >
+    <p class="mt-10 max-w-2xl text-sm leading-relaxed text-white/55">
       {s.note[locale]}
     </p>
   </div>

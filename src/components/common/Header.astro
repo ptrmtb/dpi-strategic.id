@@ -1,256 +1,266 @@
 ---
 /**
- * Header — nav + language switcher + CTA.
- * Sticky light header; anchor nav for landing sections, page
- * routes for Work/Contact. Mobile menu is a navy overlay.
+ * Header — fixed overlay header. Transparent over a full-screen hero,
+ * turns solid (paper + blur) once the page scrolls. Services is a
+ * dropdown on desktop; the mobile menu is a navy overlay accordion.
  */
-import Button from "./Button.astro";
 import Icon from "./Icon.astro";
 import { ui, routes, type Locale, type RouteKey } from "../../i18n/ui";
 
 interface Props {
   locale: Locale;
   routeKey: RouteKey;
-  theme?: "light" | "navy";
   /** Alternate-locale URL for dynamic routes (case detail pages) */
   altHref?: string;
 }
 
-const { locale, routeKey, theme = "light", altHref } = Astro.props;
+const { locale, routeKey, altHref } = Astro.props;
 const t = ui[locale];
 const currentPath = Astro.url.pathname;
 
-/** Resolve current page against each nav href (ignoring anchors). */
-function isActive(href: string): boolean {
+const isActive = (href?: string) => {
+  if (!href) return false;
   const base = href.split("#")[0] || "/";
-  if (href.includes("#")) return currentPath === base;
-  return currentPath === base;
-}
+  if (base === "/" || base === "/en/") return currentPath === base;
+  return currentPath === base || currentPath.startsWith(`${base}/`);
+};
 
-const navItemCls =
-  "rounded-card px-3.5 py-2 text-sm font-medium transition-colors hover:bg-sky/70";
-const navActiveCls = "text-blue";
-const navIdleCls = "text-navy/80 hover:text-navy";
-const navDarkIdle = "text-white/85 hover:text-white";
-const navDarkActive = "text-yellow";
+const linkCls =
+  "text-sm font-medium text-current opacity-80 transition-opacity hover:opacity-100";
+const linkActive =
+  "opacity-100 underline decoration-yellow decoration-1 underline-offset-[6px]";
+
+const idHref = locale === "id" ? routes.id[routeKey] : (altHref ?? routes.id[routeKey]);
+const enHref = locale === "en" ? routes.en[routeKey] : (altHref ?? routes.en[routeKey]);
 ---
 
 <header
-  class:list={[
-    "sticky top-0 z-50 border-b backdrop-blur-md transition-colors",
-    theme === "navy"
-      ? "border-white/10 bg-navy/70"
-      : "border-hairline/80 bg-cream/85",
-  ]}
+  id="site-header"
+  class="site-header fixed inset-x-0 top-0 z-50"
+  data-header
 >
-  <div
-    class="container-site flex h-16 items-center justify-between gap-4 md:h-18"
-  >
-    {/* Brand */}
+  <div class="shell flex h-20 items-center justify-between gap-6">
     <a
       href={routes[locale].home}
-      class="group flex items-center gap-3"
-      aria-label={`${t.brand.name} — ${t.brand.tagline}`}
+      class="font-display text-2xl font-semibold leading-none tracking-tight"
+      aria-label={t.brand.name}
     >
-      <span
-        class:list={[
-          "font-display text-[1.45rem] font-bold leading-none tracking-tight",
-          theme === "navy" ? "text-white" : "text-navy",
-        ]}
-      >
-        diatoer<span class="text-yellow">.</span>
-      </span>
+      diatoer<span class="text-yellow">.</span>
     </a>
 
-    {/* Desktop nav */}
     <nav
       aria-label="Primary"
-      class="hidden items-center gap-1 lg:flex"
+      class="hidden items-center gap-8 lg:flex"
     >
       {
-        t.nav.map((item) => (
-          <a
-            href={item.href}
-            aria-current={isActive(item.href) ? "page" : undefined}
-            class:list={[
-              navItemCls,
-              isActive(item.href)
-                ? theme === "navy"
-                  ? navDarkActive
-                  : navActiveCls
-                : theme === "navy"
-                  ? navDarkIdle
-                  : navIdleCls,
-            ]}
-          >
-            {item.label}
-          </a>
-        ))
+        t.nav.map((item) =>
+          item.children ? (
+            <div class="relative" data-dropdown>
+              <button
+                type="button"
+                class:list={[linkCls, "inline-flex items-center gap-1.5"]}
+                aria-expanded="false"
+                aria-haspopup="true"
+                data-dropdown-toggle
+              >
+                {item.label}
+                <Icon name="chevron-down" size={14} sw={2} />
+              </button>
+              <div
+                class="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-4 opacity-0 transition-all duration-200"
+                data-dropdown-panel
+              >
+                <ul class="min-w-60 border border-hairline bg-cream p-2 text-navy shadow-lift">
+                  {item.children.map((c) => (
+                    <li>
+                      <a
+                        href={c.href}
+                        class:list={[
+                          "block px-4 py-2.5 text-sm transition-colors hover:bg-sky",
+                          isActive(c.href) && "text-blue",
+                        ]}
+                      >
+                        {c.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ) : (
+            <a
+              href={item.href}
+              class:list={[linkCls, isActive(item.href) && linkActive]}
+              aria-current={isActive(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ),
+        )
       }
     </nav>
 
-    <div class="flex items-center gap-2.5 sm:gap-3">
-      {/* Language switcher — keeps current page */}
+    <div class="flex items-center gap-4">
       <nav
         aria-label={t.langLabel}
-        class:list={[
-          "flex items-center gap-0.5 rounded-card border p-0.5 text-xs font-semibold",
-          theme === "navy"
-            ? "border-white/25 bg-white/10"
-            : "border-hairline bg-white",
-        ]}
+        class="hidden items-center gap-1 text-xs font-semibold sm:flex"
       >
         <a
-          href={locale === "id" ? routes.id[routeKey] : (altHref ?? routes.id[routeKey])}
+          href={idHref}
           aria-current={locale === "id" ? "page" : undefined}
           class:list={[
-            "rounded-card px-2.5 py-1.5 leading-none transition-colors",
+            "px-1 py-1",
             locale === "id"
-              ? theme === "navy"
-                ? "bg-yellow text-navy"
-                : "bg-navy text-white"
-              : theme === "navy"
-                ? "text-white/80 hover:text-white"
-                : "text-slate hover:text-navy",
+              ? "underline decoration-yellow decoration-1 underline-offset-4"
+              : "text-current opacity-60 hover:opacity-100",
           ]}
         >
           ID
         </a>
+        <span class="opacity-30">/</span>
         <a
-          href={locale === "en" ? routes.en[routeKey] : (altHref ?? routes.en[routeKey])}
+          href={enHref}
           aria-current={locale === "en" ? "page" : undefined}
           class:list={[
-            "rounded-card px-2.5 py-1.5 leading-none transition-colors",
+            "px-1 py-1",
             locale === "en"
-              ? theme === "navy"
-                ? "bg-yellow text-navy"
-                : "bg-navy text-white"
-              : theme === "navy"
-                ? "text-white/80 hover:text-white"
-                : "text-slate hover:text-navy",
+              ? "underline decoration-yellow decoration-1 underline-offset-4"
+              : "text-current opacity-60 hover:opacity-100",
           ]}
         >
           EN
         </a>
       </nav>
 
-      {/* Desktop CTA */}
-      <div class="hidden sm:block">
-        <Button
-          href={routes[locale].contact}
-          size="sm"
-          icon="arrow-right"
-        >
-          {t.navCta}
-        </Button>
-      </div>
+      <a
+        href={routes[locale].contact}
+        class="hidden border border-current px-5 py-2.5 text-sm font-medium transition-colors hover:bg-navy hover:text-white sm:inline-block"
+      >
+        {t.navCta}
+      </a>
 
-      {/* Mobile menu button */}
       <button
         id="menu-toggle"
         type="button"
-        class:list={[
-          "flex h-10 w-10 items-center justify-center rounded-card transition-colors lg:hidden",
-          theme === "navy"
-            ? "text-white hover:bg-white/10"
-            : "text-navy hover:bg-sky",
-        ]}
+        class="flex h-10 w-10 items-center justify-center lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label={t.openMenu}
         data-open-label={t.openMenu}
         data-close-label={t.closeMenu}
       >
-        <span id="icon-open"
-          ><Icon
-            name="menu"
-            size={22}
-          /></span
-        >
-        <span
-          id="icon-close"
-          class="hidden"
-          ><Icon
-            name="close"
-            size={22}
-          /></span
-        >
+        <span id="icon-open"><Icon name="menu" size={22} /></span>
+        <span id="icon-close" class="hidden"><Icon name="close" size={22} /></span>
       </button>
     </div>
   </div>
-
-  {/* Mobile menu */}
-  <div
-    id="mobile-menu"
-    class="fixed inset-0 z-40 hidden bg-navy lg:hidden"
-    aria-hidden="true"
-  >
-    <nav
-      aria-label="Primary"
-      class="container-site relative flex h-full flex-col gap-2 pt-24 pb-10"
-    >
-      {
-        t.nav.map((item, i) => (
-          <a
-            href={item.href}
-            class:list={[
-              "border-b border-white/10 py-4 font-display text-2xl font-semibold text-white transition-colors hover:text-yellow",
-              isActive(item.href) && "text-yellow",
-            ]}
-          >
-            <span class="mr-3 text-sm font-normal text-yellow/70">
-              0{i + 1}
-            </span>
-            {item.label}
-          </a>
-        ))
-      }
-      <div class="mt-auto pt-8">
-        <Button
-          href={routes[locale].contact}
-          block
-          size="lg"
-          icon="arrow-right"
-        >
-          {t.navCta}
-        </Button>
-      </div>
-    </nav>
-  </div>
 </header>
 
+<!-- Mobile menu -->
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-40 hidden bg-navy text-white lg:hidden"
+  aria-hidden="true"
+>
+  <nav
+    aria-label="Primary"
+    class="shell flex h-full flex-col gap-1 overflow-y-auto pb-12 pt-28"
+  >
+    {
+      t.nav.map((item) =>
+        item.children ? (
+          <details class="border-b border-white/10">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-5 font-display text-2xl">
+              {item.label}
+              <Icon name="chevron-down" size={18} />
+            </summary>
+            <ul class="pb-3">
+              {item.children.map((c) => (
+                <li>
+                  <a
+                    href={c.href}
+                    class="block py-2.5 pl-4 text-white/70 transition-colors hover:text-white"
+                  >
+                    {c.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : (
+          <a
+            href={item.href}
+            class="border-b border-white/10 py-5 font-display text-2xl transition-colors hover:text-gold-soft"
+          >
+            {item.label}
+          </a>
+        ),
+      )
+    }
+    <div class="mt-auto pt-10">
+      <a
+        href={routes[locale].contact}
+        class="block w-full border border-white/40 px-6 py-4 text-center font-medium transition-colors hover:bg-white/10"
+      >
+        {t.navCta}
+      </a>
+    </div>
+  </nav>
+</div>
+
 <script>
-  const toggle = document.getElementById("menu-toggle");
+  const header = document.getElementById("site-header");
+  const onScroll = () => {
+    if (!header) return;
+    header.toggleAttribute("data-solid", window.scrollY > 40);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  document.querySelectorAll<HTMLElement>("[data-dropdown]").forEach((dd) => {
+    const toggle = dd.querySelector<HTMLButtonElement>("[data-dropdown-toggle]");
+    const panel = dd.querySelector<HTMLElement>("[data-dropdown-panel]");
+    if (!toggle || !panel) return;
+    const open = (v: boolean) => {
+      toggle.setAttribute("aria-expanded", String(v));
+      panel.classList.toggle("invisible", !v);
+      panel.classList.toggle("opacity-0", !v);
+    };
+    dd.addEventListener("mouseenter", () => open(true));
+    dd.addEventListener("mouseleave", () => open(false));
+    toggle.addEventListener("click", () =>
+      open(toggle.getAttribute("aria-expanded") !== "true"),
+    );
+    dd.addEventListener("keydown", (e) => {
+      if ((e as KeyboardEvent).key === "Escape") open(false);
+    });
+  });
+
+  const mtoggle = document.getElementById("menu-toggle");
   const menu = document.getElementById("mobile-menu");
   const iconOpen = document.getElementById("icon-open");
   const iconClose = document.getElementById("icon-close");
-
-  if (toggle && menu) {
-    const setOpen = (open: boolean) => {
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute(
+  if (mtoggle && menu) {
+    const setOpen = (o: boolean) => {
+      mtoggle.setAttribute("aria-expanded", String(o));
+      mtoggle.setAttribute(
         "aria-label",
-        open
-          ? (toggle.dataset.closeLabel ?? "")
-          : (toggle.dataset.openLabel ?? ""),
+        o ? (mtoggle.dataset.closeLabel ?? "") : (mtoggle.dataset.openLabel ?? ""),
       );
-      menu.classList.toggle("hidden", !open);
-      menu.setAttribute("aria-hidden", String(!open));
-      iconOpen?.classList.toggle("hidden", open);
-      iconClose?.classList.toggle("hidden", !open);
-      document.body.style.overflow = open ? "hidden" : "";
+      menu.classList.toggle("hidden", !o);
+      menu.setAttribute("aria-hidden", String(!o));
+      iconOpen?.classList.toggle("hidden", o);
+      iconClose?.classList.toggle("hidden", !o);
+      document.body.style.overflow = o ? "hidden" : "";
     };
-
-    toggle.addEventListener("click", () => {
-      const open = toggle.getAttribute("aria-expanded") === "true";
-      setOpen(!open);
-    });
-
+    mtoggle.addEventListener("click", () =>
+      setOpen(mtoggle.getAttribute("aria-expanded") !== "true"),
+    );
     menu
       .querySelectorAll("a")
       .forEach((a) => a.addEventListener("click", () => setOpen(false)));
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setOpen(false);
+      if ((e as KeyboardEvent).key === "Escape") setOpen(false);
     });
   }
 </script>

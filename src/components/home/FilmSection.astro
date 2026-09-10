@@ -1,0 +1,28 @@
+---
+/** Film — showcases the single event reel (from the case data). */
+import FilmBand from "../media/FilmBand.astro";
+import { site } from "../../copy/site";
+import { realCases } from "../../data/portfolio";
+import type { Locale } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const f = site.film;
+const reel = realCases().find((c) => c.video)?.video;
+---
+
+{
+  reel && (
+    <FilmBand
+      src={reel.src}
+      poster={typeof reel.poster === "string" ? reel.poster : undefined}
+      eyebrow={f.eyebrow[locale]}
+      title={f.title[locale]}
+      lead={f.lead[locale]}
+      locale={locale}
+    />
+  )
+}
