@@ -75,3 +75,12 @@ chapters, and a highlighted event film.
   (`site-header` turns solid on scroll). Parallax + AOS scripts in `BaseLayout.astro`.
 - Event photos are reused across hero, bands, services, work chapters and the
   photo strip; the single reel is showcased on the home page and the case page.
+
+### Video hosting (2026)
+
+The event highlight reel is hosted on **YouTube (unlisted)** and embedded through a
+click-to-load `youtube-nocookie.com` facade (`src/components/media/YouTubeLite.astro`),
+so no third-party JS or cookies load until the visitor presses play. The local
+`highlight.mp4` was removed because Cloudflare's static-asset limit is **25 MiB per file**.
+The poster stays local (`public/media/cases/botasupal/highlight-poster.jpg`).
+Swap the video by changing `video.youtubeId` in `src/data/portfolio.ts` — no redeploy needed.

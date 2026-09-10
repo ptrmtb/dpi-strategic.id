@@ -1,0 +1,93 @@
+---
+/**
+ * YouTubeLite — a click-to-load, privacy-friendly YouTube facade.
+ * Shows our own poster + play button; the youtube-nocookie iframe is
+ * injected only on click, so no third-party JS or cookies load until
+ * the visitor opts in. Without JS it degrades to a plain link.
+ */
+import Icon from "../common/Icon.astro";
+
+interface Props {
+  id: string;
+  /** descriptive title for the embed (accessibility) */
+  title: string;
+  poster?: string;
+  label?: string;
+  class?: string;
+}
+
+const {
+  id,
+  title,
+  poster,
+  label = "Play video",
+  class: className = "",
+} = Astro.props;
+const watchUrl = `https://www.youtube.com/watch?v=${id}`;
+---
+
+<div
+  class:list={[
+    "relative aspect-video w-full overflow-hidden border border-hairline bg-navy",
+    className,
+  ]}
+  data-yt
+  data-yt-id={id}
+  data-yt-title={title}
+>
+  <a
+    href={watchUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="group absolute inset-0 block"
+    data-yt-link
+    aria-label={label}
+  >
+    {
+      poster ? (
+        <img
+          src={poster}
+          alt=""
+          class="absolute inset-0 h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <span class="absolute inset-0 bg-navy-deep"></span>
+      )
+    }
+    <span
+      class="absolute inset-0 flex items-center justify-center bg-navy/40 transition-colors duration-300 group-hover:bg-navy/25"
+    >
+      <span
+        class="flex h-20 w-20 items-center justify-center rounded-full border border-white/60 bg-white/10 text-white backdrop-blur-sm transition-transform duration-300 group-hover:scale-105"
+      >
+        <Icon name="play" size={26} sw={1.6} />
+      </span>
+    </span>
+  </a>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-yt]").forEach((facade) => {
+    const link = facade.querySelector<HTMLAnchorElement>("[data-yt-link]");
+    if (!link) return;
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const id = facade.dataset.ytId ?? "";
+      const title = facade.dataset.ytTitle ?? "";
+      if (!id) return;
+      const iframe = document.createElement("iframe");
+      iframe.className = "absolute inset-0 h-full w-full";
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+      iframe.title = title;
+      iframe.setAttribute(
+        "allow",
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+      );
+      iframe.setAttribute("allowfullscreen", "true");
+      link.remove();
+      facade.appendChild(iframe);
+    });
+  });
+</script>

@@ -1,23 +1,23 @@
 ---
 /**
- * FilmBand — the event highlight reel. A large framed video with a
- * poster + play overlay so it never autoplays (data-friendly) but
- * is clearly the centrepiece. Only one reel exists for now.
+ * FilmBand — the event highlight reel, shown through a click-to-load
+ * YouTube facade (see YouTubeLite). One reel exists for now.
  */
-import Icon from "../common/Icon.astro";
-import type { Locale } from "../../i18n/ui";
+import YouTubeLite from "./YouTubeLite.astro";
 
 interface Props {
-  src: string;
+  videoId: string;
   poster?: string;
   eyebrow: string;
   title: string;
   lead?: string;
-  locale: Locale;
+  /** descriptive title for the embed (accessibility) */
+  videoTitle: string;
+  label?: string;
 }
 
-const { src, poster, eyebrow, title, lead, locale } = Astro.props;
-const playLabel = { id: "Putar video", en: "Play video" }[locale];
+const { videoId, poster, eyebrow, title, lead, videoTitle, label } =
+  Astro.props;
 ---
 
 <section class="bg-navy text-white">
@@ -39,55 +39,16 @@ const playLabel = { id: "Putar video", en: "Play video" }[locale];
     </div>
 
     <div
-      class="relative mt-12 overflow-hidden border border-white/15"
+      class="mt-12"
       data-aos="fade-up"
       data-aos-delay="80"
     >
-      <video
-        id="event-reel"
-        class="h-auto max-h-[80vh] w-full bg-black"
-        controls
-        preload="none"
-        playsinline
+      <YouTubeLite
+        id={videoId}
+        title={videoTitle}
         poster={poster}
-      >
-        <source
-          src={src}
-          type="video/mp4"
-        />
-      </video>
-      <button
-        type="button"
-        id="event-reel-play"
-        class="absolute inset-0 flex items-center justify-center bg-navy/45 transition-colors duration-300 hover:bg-navy/25"
-        aria-label={playLabel}
-      >
-        <span
-          class="flex h-20 w-20 items-center justify-center rounded-full border border-white/60 bg-white/10 text-white backdrop-blur-sm transition-transform duration-300 hover:scale-105"
-        >
-          <Icon
-            name="play"
-            size={26}
-            sw={1.6}
-          />
-        </span>
-      </button>
+        label={label}
+      />
     </div>
   </div>
 </section>
-
-<script>
-  const video = document.getElementById("event-reel") as HTMLVideoElement | null;
-  const overlay = document.getElementById("event-reel-play");
-  if (video && overlay) {
-    overlay.addEventListener("click", () => {
-      overlay.classList.add("hidden");
-      void video.play();
-    });
-    video.addEventListener("play", () => overlay.classList.add("hidden"));
-    video.addEventListener("pause", () => {
-      if (!video.ended) overlay.classList.remove("hidden");
-    });
-    video.addEventListener("ended", () => overlay.classList.remove("hidden"));
-  }
-</script>

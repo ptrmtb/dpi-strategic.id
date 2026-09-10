@@ -11,18 +11,24 @@ interface Props {
 
 const { locale } = Astro.props;
 const f = site.film;
-const reel = realCases().find((c) => c.video)?.video;
+const reelCase = realCases().find((c) => c.video?.youtubeId);
+const videoId = reelCase?.video?.youtubeId;
+const poster =
+  typeof reelCase?.video?.poster === "string"
+    ? reelCase.video.poster
+    : undefined;
 ---
 
 {
-  reel && (
+  videoId && reelCase && (
     <FilmBand
-      src={reel.src}
-      poster={typeof reel.poster === "string" ? reel.poster : undefined}
+      videoId={videoId}
+      poster={poster}
       eyebrow={f.eyebrow[locale]}
       title={f.title[locale]}
       lead={f.lead[locale]}
-      locale={locale}
+      videoTitle={reelCase.title?.[locale] ?? reelCase.client}
+      label={{ id: "Putar video", en: "Play video" }[locale]}
     />
   )
 }

@@ -20,7 +20,10 @@ export type CaseStatus = "real" | "placeholder";
 export type CopyStatus = "mock" | "final";
 
 export interface CaseVideo {
-  src: string;
+  /** YouTube video ID (unlisted) — rendered via a click-to-load facade. */
+  youtubeId?: string;
+  /** Direct video URL (alternative host, e.g. Cloudflare R2). */
+  src?: string;
   poster?: ImageMetadata | string;
   label: { id: string; en: string };
 }
@@ -114,7 +117,7 @@ export const cases: PortfolioCase[] = [
     image: getCaseCover("botasupal"),
     gallery: getCaseImages("botasupal"),
     video: {
-      src: "/media/cases/botasupal/highlight.mp4",
+      youtubeId: "pfy7W2l_kfM",
       poster: "/media/cases/botasupal/highlight-poster.jpg",
       label: { id: "Highlight reel acara", en: "Event highlight reel" },
     },
