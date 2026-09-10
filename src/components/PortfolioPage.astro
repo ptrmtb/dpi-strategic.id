@@ -1,17 +1,12 @@
 ---
-/** PortfolioPage — /portofolio (+/en/portfolio): filterable case grid.
- * Cards are design placeholders (real media lands later); each card
- * deep-links to /kontak?case=… so a chat can start around that brief. */
-import Figure from "./common/Figure.astro";
+/**
+ * PortfolioPage — /portofolio (+/en/portfolio): filterable case grid.
+ * Real cases open their detail page; placeholders deep-link to
+ * /kontak?case=… so a chat can start around that brief. */
+import CaseCard from "./portfolio/CaseCard.astro";
 import Icon from "./common/Icon.astro";
 import { portfolioPage, pick } from "../copy/pages";
-import {
-  cases,
-  tagLabel,
-  caseLabels,
-  caseLink,
-  type CaseTag,
-} from "../data/portfolio";
+import { cases, caseLabels, type CaseTag } from "../data/portfolio";
 import type { Locale } from "../i18n/ui";
 
 interface Props {
@@ -29,25 +24,11 @@ const filters: { key: CaseTag | "all"; label: string }[] = [
   { key: "all", label: pick(pp.filter.all, locale) },
   ...caseFilters,
 ];
-
-const tagIcon: Record<CaseTag, "building" | "target" | "heart" | "cube"> = {
-  kerja: "building",
-  strategic: "target",
-  personal: "heart",
-  production: "cube",
-};
-const tileTones = ["navy", "amber", "blue"] as const;
-const caseKicker = { id: "Hasil", en: "Result" };
 ---
 
 <section class="relative overflow-hidden bg-sky">
   <div
     class="pointer-events-none absolute inset-0 bg-linear-to-b from-cream via-sky to-sky"
-    aria-hidden="true"
-  >
-  </div>
-  <div
-    class="pointer-events-none absolute -right-32 top-16 h-96 w-96 rounded-full bg-blue/10 blur-3xl"
     aria-hidden="true"
   >
   </div>
@@ -83,7 +64,7 @@ const caseKicker = { id: "Hasil", en: "Result" };
             type="button"
             data-filter={f.key}
             aria-pressed={f.key === "all"}
-            class="pf-chip rounded-full border border-hairline bg-white px-4 py-2 text-sm font-semibold text-slate shadow-card transition-colors duration-300 hover:border-blue/40 hover:text-blue aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white"
+            class="pf-chip rounded-card border border-hairline bg-white px-4 py-2 text-sm font-semibold text-slate shadow-card transition-colors duration-300 hover:border-blue/40 hover:text-blue aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white"
           >
             {f.label}
           </button>
@@ -110,77 +91,9 @@ const caseKicker = { id: "Hasil", en: "Result" };
       id="pf-grid"
       class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
     >
-      {
-        cases.map((c, i) => (
-          <a
-            href={caseLink(locale, c)}
-            data-tags={c.tags.join(" ")}
-            class="card card-hover group flex h-full flex-col overflow-hidden"
-            data-aos="fade-up"
-            data-aos-delay={(i % 3) * 90}
-          >
-            <div class="p-2.5 pb-0">
-              <Figure
-                ratio="4-3"
-                glyph={c.glyph}
-                index={`0${i + 1}`}
-                icon={tagIcon[c.tags[0]]}
-                tone={tileTones[i % tileTones.length]}
-                alt={c.objective[locale]}
-                class="rounded-2xl"
-              />
-            </div>
-            <div class="flex flex-1 flex-col p-5 pt-4">
-              <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5">
-                {c.tags.slice(0, 2).map((t) => (
-                  <span class="rounded-full bg-sky px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wide text-blue">
-                    {tagLabel[t][locale]}
-                  </span>
-                ))}
-                <span class="ml-auto inline-flex items-center gap-1 text-xs text-slate">
-                  <Icon
-                    name="map-pin"
-                    size={12}
-                    sw={2.2}
-                    class="text-blue"
-                  />
-                  {c.location[locale]}
-                </span>
-              </div>
-              <h2 class="mt-3 font-display text-xl font-bold tracking-tight text-navy transition-colors group-hover:text-blue">
-                {c.client}
-              </h2>
-              <p class="text-[0.8rem] font-medium uppercase tracking-wide text-slate">
-                {c.type[locale]}
-              </p>
-              <p class="mt-2.5 text-[0.92rem] leading-relaxed text-slate">
-                {c.objective[locale]}
-              </p>
-              <div class="mt-auto flex items-center justify-between gap-3 border-t border-hairline pt-4">
-                <div class="min-w-0">
-                  <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate">
-                    {caseKicker[locale]}
-                  </p>
-                  <p class="mt-0.5 truncate text-sm font-semibold text-navy">
-                    {c.metric[locale]}
-                  </p>
-                </div>
-                <span
-                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy text-yellow transition-all duration-300 group-hover:bg-yellow group-hover:text-navy"
-                  aria-hidden="true"
-                >
-                  <Icon
-                    name="arrow-up-right"
-                    size={16}
-                    sw={2.2}
-                    class="-translate-y-px transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </span>
-              </div>
-            </div>
-          </a>
-        ))
-      }
+      {cases.map((c, i) => (
+        <CaseCard locale={locale} c={c} index={i} />
+      ))}
     </div>
 
     {/* Empty state (shown when a filter has no cards) */}

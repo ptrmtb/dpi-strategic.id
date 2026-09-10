@@ -22,7 +22,7 @@ const { locale, caseName, initialMessage = "" } = Astro.props;
 const f = formFields[locale];
 
 const fieldCls =
-  "w-full rounded-xl border border-hairline bg-white px-4 py-3 text-navy placeholder:text-slate/60 transition-colors focus:border-blue focus:outline-none focus:ring-4 focus:ring-blue/10";
+  "w-full rounded-card border border-hairline bg-white px-4 py-3 text-navy placeholder:text-slate/60 transition-colors focus:border-blue focus:outline-none focus:ring-4 focus:ring-blue/10";
 const labelCls = "mb-1.5 block text-sm font-semibold text-navy";
 const errCls = "text-sm font-medium text-red-600";
 
@@ -184,7 +184,7 @@ const staticMsg = caseName ? fill(f.introCase, caseName) : f.intro;
 </form>
 
 <noscript>
-  <div class="mt-2 rounded-xl bg-sky p-4 text-sm text-navy">
+  <div class="mt-2 rounded-card bg-sky p-4 text-sm text-navy">
     {f.direct}{" "}
     <a
       href={waLink(staticMsg)}

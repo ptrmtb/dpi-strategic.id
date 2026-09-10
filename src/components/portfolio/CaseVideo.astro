@@ -1,0 +1,28 @@
+---
+/** CaseVideo — self-hosted event highlight with a poster frame. */
+interface Props {
+  src: string;
+  poster?: string;
+  label?: string;
+}
+
+const { src, poster, label } = Astro.props;
+---
+
+<figure class="mt-12">
+  <div class="overflow-hidden border border-hairline bg-navy">
+    <video
+      class="h-auto w-full"
+      controls
+      preload="metadata"
+      playsinline
+      poster={poster}
+    >
+      <source
+        src={src}
+        type="video/mp4"
+      />
+    </video>
+  </div>
+  {label && <figcaption class="mt-3 text-sm text-slate">{label}</figcaption>}
+</figure>

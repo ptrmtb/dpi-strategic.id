@@ -287,8 +287,8 @@ export const services: ServiceContent[] = [
       title: { id: "Kasus terkait", en: "Related cases" },
       mark: { id: "acara korporat.", en: "in corporate." },
       lead: {
-        id: "Enam studi kasus dibangun sebagai contoh — karya nyata Anda bisa menjadi yang berikutnya.",
-        en: "Six case studies stand in as examples — your real work can be the next one.",
+        id: "Sebagian kartu adalah karya nyata, sebagian lagi contoh format kerja. Karya berikutnya bisa milik Anda.",
+        en: "Some cards are real work, others are examples of the formats we deliver. The next one could be yours.",
       },
       allLabel: { id: "Semua karya korporat", en: "All corporate work" },
     },

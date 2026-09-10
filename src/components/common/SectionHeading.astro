@@ -39,16 +39,23 @@ const toneLead = tone === "dark" ? "text-white/70" : "text-slate";
     eyebrow && (
       <p
         class:list={[
-          "eyebrow mb-3 flex items-center gap-2",
+          "eyebrow mb-4 flex items-center gap-3",
           toneEyebrow,
           align === "center" && "justify-center",
         ]}
       >
+        <span
+          class:list={[
+            "h-px w-8 shrink-0",
+            tone === "dark" ? "bg-yellow/70" : "bg-yellow",
+          ]}
+          aria-hidden="true"
+        />
         {icon && (
           <Icon
             name={icon}
-            size={16}
-            sw={2.2}
+            size={15}
+            sw={2}
           />
         )}
         <span>{eyebrow}</span>
@@ -57,7 +64,7 @@ const toneLead = tone === "dark" ? "text-white/70" : "text-slate";
   }
   <h2
     class:list={[
-      "font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]",
+      "font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-[2.7rem] lg:leading-[1.15]",
       toneTitle,
     ]}
   >

@@ -107,7 +107,7 @@ export const portfolioPage = {
     en: "No work matches this filter yet — try another category.",
   },
   note: {
-    id: "Setiap kartu adalah contoh format pekerjaan. Studi kasus nyata dengan foto dan angka akan melengkapi halaman ini seiring dokumentasi proyek selesai.",
-    en: "Each card is an example of the work formats we deliver. Real case studies with photos and numbers will fill this page as projects get documented.",
+    id: "Karya bertanda “Karya nyata” berasal dari proyek yang sudah terdokumentasi. Kartu lain adalah contoh format kerja yang kami tampilkan sampai studi kasus aslinya siap.",
+    en: "Cards marked “Real work” come from documented projects. The others are examples of the work formats we deliver, shown until their real case studies are ready.",
   },
 } as const;

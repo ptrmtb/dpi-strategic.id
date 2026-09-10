@@ -28,7 +28,7 @@
 | 7   | `/kontak`         | `/en/contact`          | Conversion page                                                           | Form (name, org, event type, budget range, date, message) + contact info + segmented expectations ("what happens after you send")                                 |
 
 - **About** stays inside the landing page (no separate `/tentang` in v1) — keeps the site lean.
-- Case **detail pages** are deferred until real cases are documented; `/portofolio` cards deep-link to contact meanwhile.
+- Case **detail pages** ship for real cases at `/portofolio/<slug>` (+ `/en/portfolio/<slug>`), built from `status:"real"` entries in `src/data/portfolio.ts`. Placeholder cards still deep-link to `/kontak`.
 
 ## Component inventory (shared across pages)
 

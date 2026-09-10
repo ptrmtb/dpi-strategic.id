@@ -5,37 +5,38 @@
 @import "tailwindcss";
 
 @theme {
-	/* ---- Typography ---- */
-	--font-display: "Sora", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	/* ---- Typography (Editorial Heritage) ---- */
+	--font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
 	--font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-	/* ---- Color palette (Part 6) ----
-	   70% light/white · 20% navy · 10% blue + yellow accents */
-	--color-navy: #0b1d3a; /* ink navy — text, headings, dark sections */
-	--color-navy-deep: #071127; /* darker navy for depth/gradients */
-	--color-navy-soft: #16294d; /* raised surface on navy */
-	--color-blue: #2456e6; /* brand blue — links, secondary buttons */
-	--color-blue-deep: #1a44bd;
-	--color-sky: #edf3ff; /* alternating section bg + card fills */
-	--color-sky-deep: #dbe7ff; /* chips / hover fills */
-	--color-yellow: #ffc400; /* ONE strong job at a time */
-	--color-yellow-deep: #ffb703; /* yellow hover */
-	--color-cream: #fafbfc; /* off-white page bg */
-	--color-slate: #5b6b84; /* muted body text on light */
-	--color-hairline: #e3e9f3; /* hairline borders */
+	/* ---- Color palette (Editorial Heritage)
+	   ivory paper · ink navy · muted gold · warm stone */
+	--color-navy: #10233f; /* ink navy — text, headings, dark sections */
+	--color-navy-deep: #08152b; /* deeper navy for dark surfaces */
+	--color-navy-soft: #1b3050; /* raised surface on navy */
+	--color-blue: #1f3a5f; /* ink-steel — links, secondary accents */
+	--color-blue-deep: #16293f;
+	--color-sky: #f5f1e8; /* warm ivory — alternating section bg + fills */
+	--color-sky-deep: #ece5d6; /* chips / hover fills */
+	--color-yellow: #b0893c; /* muted gold — one strong job at a time */
+	--color-yellow-deep: #98722f; /* gold hover */
+	--color-gold-soft: #d8be8a; /* gold on navy surfaces */
+	--color-cream: #fbf9f4; /* paper page bg */
+	--color-slate: #6a655c; /* warm stone body text on light */
+	--color-hairline: #e6e0d4; /* warm hairline borders */
 	--color-white: #ffffff;
 
-	/* ---- Elevation ---- */
-	--shadow-card: 0 1px 2px rgb(11 29 58 / 0.04), 0 8px 24px -8px rgb(11 29 58 / 0.1);
-	--shadow-lift: 0 2px 4px rgb(11 29 58 / 0.05), 0 20px 40px -12px rgb(11 29 58 / 0.16);
-	--shadow-cta: 0 10px 24px -8px rgb(255 196 0 / 0.55);
-	--shadow-cta-hover: 0 14px 30px -8px rgb(255 183 3 / 0.65);
+	/* ---- Elevation (restrained, no glow) ---- */
+	--shadow-card: 0 1px 2px rgb(16 35 63 / 0.04);
+	--shadow-lift: 0 2px 6px rgb(16 35 63 / 0.07);
+	--shadow-cta: 0 1px 2px rgb(16 35 63 / 0.12);
+	--shadow-cta-hover: 0 3px 10px rgb(16 35 63 / 0.16);
 
-	/* ---- Shape ---- */
-	--radius-frame: 1.25rem; /* 20px consistent image frames */
-	--radius-card: 1.125rem; /* 18px cards */
+	/* ---- Shape (traditional: squared corners) ---- */
+	--radius-frame: 3px; /* consistent image frames */
+	--radius-card: 3px; /* cards */
 
-	/* ---- Motion (Part 6: fast, subtle, no bouncing) ---- */
+	/* ---- Motion (calm) ---- */
 	--ease-out-quick: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -82,55 +83,34 @@
 		@apply py-20 md:py-24 lg:py-28;
 	}
 
-	/* Tiny uppercase eyebrows with wide tracking */
+	/* Small-caps eyebrow — wide, quiet tracking */
 	.eyebrow {
-		@apply font-display text-xs font-semibold uppercase tracking-[0.18em];
+		@apply font-sans text-[0.72rem] font-semibold uppercase tracking-[0.24em];
 	}
 
-	/* Card base — hairline border + soft shadow, gentle hover lift */
+	/* Card base — hairline border + soft shadow, quiet hover */
 	.card {
-		@apply rounded-card border border-hairline bg-white shadow-card transition-transform duration-300;
+		@apply rounded-card border border-hairline bg-white shadow-card transition-colors duration-300;
 	}
 	.card-hover:hover {
-		transform: translateY(-4px);
+		border-color: rgb(176 137 60 / 0.55);
 		box-shadow: var(--shadow-lift);
 	}
 
-	/* Consistent rounded image frame */
+	/* Consistent squared image frame */
 	.frame {
 		@apply overflow-hidden rounded-frame;
 	}
 
-	/* Yellow offset-border frame accent for portfolio/hero imagery */
-	.frame-offset {
-		position: relative;
-	}
-	.frame-offset::before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		transform: translate(0.75rem, 0.75rem);
-		border-radius: inherit;
-		background: var(--color-yellow);
-		z-index: -1;
-	}
-
-	/* Ink underline stroke in yellow (the brand accent) */
+	/* Gold hairline underline accent (replaces the highlighter mark) */
 	.mark {
-		background-image: linear-gradient(to top, var(--color-yellow) 0 38%, transparent 38%);
-		background-repeat: no-repeat;
-		background-size: 100% 0.9em;
-		background-position: 0 100%;
+		border-bottom: 1px solid var(--color-yellow);
+		padding-bottom: 0.05em;
 	}
 
-	/* Decorative dot grid for navy surfaces */
-	.dotgrid {
-		background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
-		background-size: 22px 22px;
-	}
-	.dotgrid-blue {
-		background-image: radial-gradient(rgb(36 86 230 / 0.16) 1px, transparent 1px);
-		background-size: 22px 22px;
+	/* Thin gold rule used by section headings */
+	.rule-gold {
+		@apply block h-px w-12 bg-yellow;
 	}
 
 	/* Stat numerals — display font, tabular figures */

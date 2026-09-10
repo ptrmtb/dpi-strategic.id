@@ -246,6 +246,19 @@ Layout & white space
 - Motion: AOS already installed — fade-up on scroll, staggered cards, fast (300–500ms), subtle. No bouncing.
 - Rule: playful ≠ messy — the grid stays strict and aligned.
 
+### Part 6 UPDATE — "Editorial Heritage" (2026 UI revamp)
+
+The site moved from **playful professional (blue + yellow)** to a **traditional, elegant** direction.
+This supersedes the colour/type/shape notes above; the copy, structure and audience decisions stay.
+
+- **Type:** display headings switch from Sora to **Fraunces** (serif); body stays Inter. Headings use semibold, not bold.
+- **Colour:** ink navy `#10233F` · muted **gold** `#B0893C` (replaces #FFC400) · warm ivory `#F5F1E8` / paper `#FBF9F4` · warm stone `#6A655C` · hairline `#E6E0D4`. Ink-steel `#1F3A5F` replaces the old brand blue.
+- **Shape:** corners drop from 18–20px to **3px** (`--radius-frame` / `--radius-card`); buttons and chips are squared.
+- **Elevation:** glow shadows (`--shadow-cta*`) become flat hairline shadows; hover lift/rotate removed.
+- **Retired markers:** dotted grids, blurred gradient orbs, rotated image frames, yellow offset borders, highlighter `.mark` (now a gold hairline underline).
+- **Imagery:** real event photography only; frames get a hairline border; `.mark`/eyebrows use thin gold rules.
+- Tokens live in `src/styles/global.css` (`@theme`); primitives (`Button`, `SectionHeading`, `Figure`, `BrandTile`) follow them.
+
 Part 7 — Design Inspiration (DECIDED references)
 
 These are global best-practice sites to steal PATTERNS from. Colors/typography of Diatoer still follow our own blue + yellow direction in Part 6. A local competitor scan (Indonesian event agencies + market-entry consultants) is still to do and belongs here when collected.

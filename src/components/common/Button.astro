@@ -36,7 +36,7 @@ const {
 } = Astro.props;
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-display font-semibold transition-all duration-300 active:translate-y-px disabled:pointer-events-none disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-card font-display font-semibold transition-colors duration-300 disabled:pointer-events-none disabled:opacity-60";
 
 const sizes: Record<Size, string> = {
   sm: "px-4 py-2 text-sm",
@@ -46,15 +46,14 @@ const sizes: Record<Size, string> = {
 
 const variants: Record<Variant, string> = {
   yellow:
-    "bg-yellow text-navy shadow-cta hover:-translate-y-0.5 hover:bg-yellow-deep hover:shadow-cta-hover",
-  navy: "bg-navy text-white shadow-card hover:-translate-y-0.5 hover:bg-navy-soft hover:shadow-lift",
-  blue: "bg-blue text-white shadow-card hover:-translate-y-0.5 hover:bg-blue-deep hover:shadow-lift",
+    "bg-yellow text-navy shadow-cta hover:bg-yellow-deep hover:shadow-cta-hover",
+  navy: "bg-navy text-white shadow-card hover:bg-navy-soft hover:shadow-lift",
+  blue: "bg-blue text-white shadow-card hover:bg-blue-deep hover:shadow-lift",
   ghost:
-    "border border-navy/15 bg-transparent text-navy hover:border-navy/40 hover:bg-sky",
+    "border border-navy/20 bg-transparent text-navy hover:border-navy/50 hover:bg-sky",
   "ghost-light":
     "border border-white/30 bg-transparent text-white hover:border-white/60 hover:bg-white/10",
-  white:
-    "bg-white text-navy shadow-card hover:-translate-y-0.5 hover:bg-sky hover:shadow-lift",
+  white: "bg-white text-navy shadow-card hover:bg-sky hover:shadow-lift",
 };
 
 const cls = [

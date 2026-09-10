@@ -25,14 +25,8 @@ const a = home.about;
         class="relative order-2 mx-auto w-full max-w-lg lg:order-1 lg:max-w-none"
         data-aos="fade-right"
       >
-        <div
-          class="absolute -bottom-8 -left-8 h-36 w-36 rounded-full bg-yellow/80"
-          aria-hidden="true"
-        >
-        </div>
         <Figure
           ratio="4-3"
-          offset
           glyph="diatoer."
           index="02"
           icon="layers"
@@ -56,7 +50,7 @@ const a = home.about;
           {
             a.steps.map((s, i) => (
               <li class="flex items-start gap-5">
-                <span class="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-sky text-blue">
+                <span class="flex h-13 w-13 shrink-0 items-center justify-center rounded-card bg-sky text-blue">
                   <Icon
                     name={s.icon}
                     size={22}

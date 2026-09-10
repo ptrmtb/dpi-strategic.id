@@ -43,16 +43,6 @@ const channels = [
     aria-hidden="true"
   >
   </div>
-  <div
-    class="pointer-events-none absolute -left-28 top-10 h-96 w-96 rounded-full bg-blue/10 blur-3xl"
-    aria-hidden="true"
-  >
-  </div>
-  <div
-    class="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-yellow/15 blur-3xl"
-    aria-hidden="true"
-  >
-  </div>
 
   <div class="container-site relative">
     <div
@@ -61,10 +51,10 @@ const channels = [
       {/* Copy + steps */}
       <div data-aos="fade-up">
         <span
-          class="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-4 py-2 text-xs font-semibold text-blue shadow-card"
+          class="inline-flex items-center gap-2 rounded-card border border-hairline bg-white px-4 py-2 text-xs font-semibold text-blue shadow-card"
         >
           <span
-            class="h-2 w-2 rounded-full bg-yellow"
+            class="h-2 w-2 rounded-card bg-yellow"
             aria-hidden="true"
           ></span>
           {pick(cp.hero.eyebrow, locale)}
@@ -94,7 +84,7 @@ const channels = [
                   data-aos-delay={i * 90}
                 >
                   <span class="relative shrink-0">
-                    <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-sky text-blue">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-card bg-sky text-blue">
                       <Icon
                         name={st.icon}
                         size={22}
@@ -102,7 +92,7 @@ const channels = [
                       />
                     </span>
                     <span
-                      class="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-yellow font-display text-[10px] font-bold text-navy"
+                      class="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-card bg-yellow font-display text-[10px] font-bold text-navy"
                       aria-hidden="true"
                     >
                       {i + 1}
@@ -135,9 +125,9 @@ const channels = [
                   href={ch.href}
                   target={ch.icon === "mail" ? undefined : "_blank"}
                   rel={ch.icon === "mail" ? undefined : "noopener"}
-                  class="card-hover inline-flex items-center gap-2.5 rounded-full border border-hairline bg-white py-2 pl-3 pr-4 shadow-card"
+                  class="card-hover inline-flex items-center gap-2.5 rounded-card border border-hairline bg-white py-2 pl-3 pr-4 shadow-card"
                 >
-                  <span class="flex h-8 w-8 items-center justify-center rounded-full bg-navy text-yellow">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-card bg-navy text-yellow">
                     <Icon
                       name={ch.icon}
                       size={15}

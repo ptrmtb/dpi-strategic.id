@@ -17,6 +17,10 @@ interface Props {
   /** Page bg tone that the (light) header sits on */
   theme?: "light" | "navy";
   ogType?: string;
+  /** Canonical path override for dynamic routes (e.g. /portofolio/<slug>) */
+  canonicalPath?: string;
+  /** This page's URL in the other locale (keeps the switcher on-page) */
+  altHref?: string;
 }
 
 const {
@@ -26,9 +30,12 @@ const {
   description,
   theme = "light",
   ogType = "website",
+  canonicalPath,
+  altHref,
 } = Astro.props;
 const t = ui[locale];
-const canonical = new URL(routes[locale][routeKey], Astro.site).href;
+const canonical = new URL(canonicalPath ?? routes[locale][routeKey], Astro.site)
+  .href;
 const ogLocale = locale === "id" ? "id_ID" : "en_US";
 ---
 
@@ -51,7 +58,7 @@ const ogLocale = locale === "id" ? "id_ID" : "en_US";
     />
     <meta
       name="theme-color"
-      content="#0B1D3A"
+      content="#10233F"
     />
 
     <link
@@ -100,7 +107,7 @@ const ogLocale = locale === "id" ? "id_ID" : "en_US";
       href="/favicon.ico"
     />
 
-    <!-- Fonts: Sora (display) + Inter (body) -->
+    <!-- Fonts: Fraunces (display serif) + Inter (body) -->
     <link
       rel="preconnect"
       href="https://fonts.googleapis.com"
@@ -111,14 +118,14 @@ const ogLocale = locale === "id" ? "id_ID" : "en_US";
       crossorigin
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <a
       href="#konten"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-full focus:bg-yellow focus:px-4 focus:py-2 focus:font-display focus:text-sm focus:font-bold focus:text-navy"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-card focus:bg-yellow focus:px-4 focus:py-2 focus:font-display focus:text-sm focus:font-bold focus:text-navy"
     >
       {t.skipToContent}
     </a>
@@ -127,6 +134,7 @@ const ogLocale = locale === "id" ? "id_ID" : "en_US";
       locale={locale}
       routeKey={routeKey}
       theme={theme}
+      altHref={altHref}
     />
 
     <main id="konten">

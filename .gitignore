@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# raw media originals (large) — kept locally, not committed.
+# Web-ready derivatives live in public/media; photos live in src/media/cases.
+src/media/*.mov
+src/media/*.MOV
+src/media/originals/

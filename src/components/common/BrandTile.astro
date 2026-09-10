@@ -1,9 +1,8 @@
 ---
 /**
  * BrandTile — designed fallback for empty image slots.
- * Composed purely from CSS tokens (navy/blue/yellow), so a slot
- * without a photo still looks intentional. Part of the image-slot
- * system: swap real photos in later without touching layout.
+ * Flat ink surfaces in the brand palette, so a slot without a
+ * photo still looks intentional (never broken or grey).
  */
 import type { IconName } from "./Icon.astro";
 import Icon from "./Icon.astro";
@@ -31,48 +30,45 @@ const {
   class: className = "",
 } = Astro.props;
 
-const gradients: Record<TileTone, string> = {
-  navy: "from-[#0B1D3A] via-[#0e2652] to-[#1b3f8c]",
-  blue: "from-[#143aa8] via-[#2456E6] to-[#5b84f5]",
-  amber: "from-[#0B1D3A] via-[#24398f] to-[#FFB703]",
-  sun: "from-[#FFB703] via-[#FFC400] to-[#ffd95c]",
+const surfaces: Record<TileTone, string> = {
+  navy: "bg-navy",
+  blue: "bg-blue",
+  amber: "bg-navy-deep",
+  sun: "bg-sky",
 };
-
-const glyphTone = tone === "sun" ? "text-navy/80" : "text-white/90";
-const indexTone = tone === "sun" ? "text-navy/40" : "text-white/40";
-const orbTone = tone === "sun" ? "bg-navy/10" : "bg-white/10";
-const ringTone = tone === "sun" ? "border-navy/20" : "border-white/20";
-const dotTone = tone === "sun" ? "bg-navy/25" : "bg-white/25";
+const glyphTone: Record<TileTone, string> = {
+  navy: "text-white/90",
+  blue: "text-white/90",
+  amber: "text-white/90",
+  sun: "text-navy/85",
+};
+const mutedTone: Record<TileTone, string> = {
+  navy: "text-white/35",
+  blue: "text-white/35",
+  amber: "text-white/35",
+  sun: "text-navy/35",
+};
+const frameTone: Record<TileTone, string> = {
+  navy: "border-white/10",
+  blue: "border-white/10",
+  amber: "border-white/10",
+  sun: "border-navy/10",
+};
 ---
 
 <div
   class:list={[
-    "relative flex h-full w-full items-end overflow-hidden bg-gradient-to-br p-6 sm:p-7",
-    gradients[tone],
+    "relative flex h-full w-full items-end overflow-hidden p-6 sm:p-7",
+    surfaces[tone],
     className,
   ]}
   role="img"
   aria-label={alt ?? (glyph ? `Visual: ${glyph}` : undefined)}
 >
-  {/* decorative orbs */}
+  {/* hairline inner frame */}
   <span
-    class:list={[
-      "pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full",
-      orbTone,
-    ]}></span>
-  <span
-    class:list={[
-      "pointer-events-none absolute -bottom-16 -left-10 h-52 w-52 rounded-full border",
-      ringTone,
-    ]}></span>
-  <span
-    class:list={[
-      "pointer-events-none absolute right-8 top-8 h-2 w-2 rounded-full",
-      dotTone,
-    ]}></span>
-
-  {/* dot grid wash */}
-  <span class="dotgrid pointer-events-none absolute inset-0 opacity-40"></span>
+    class:list={["pointer-events-none absolute inset-0 border", frameTone[tone]]}
+    aria-hidden="true"></span>
 
   {/* index code */}
   {
@@ -80,7 +76,7 @@ const dotTone = tone === "sun" ? "bg-navy/25" : "bg-white/25";
       <span
         class:list={[
           "stat-num pointer-events-none absolute right-6 top-5 text-sm",
-          indexTone,
+          mutedTone[tone],
         ]}
       >
         {index}
@@ -94,8 +90,8 @@ const dotTone = tone === "sun" ? "bg-navy/25" : "bg-white/25";
       glyph && (
         <span
           class:list={[
-            "font-display text-2xl font-bold tracking-tight sm:text-3xl",
-            glyphTone,
+            "font-display text-2xl font-semibold tracking-tight sm:text-3xl",
+            glyphTone[tone],
           ]}
         >
           {glyph}
@@ -107,7 +103,7 @@ const dotTone = tone === "sun" ? "bg-navy/25" : "bg-white/25";
         <Icon
           name={icon}
           size={22}
-          class:list={glyphTone}
+          class:list={glyphTone[tone]}
         />
       )
     }

@@ -29,21 +29,6 @@ const channelHrefs = [
   id="hubungi"
   class="relative overflow-hidden bg-navy"
 >
-  <div
-    class="dotgrid absolute inset-0 opacity-40"
-    aria-hidden="true"
-  >
-  </div>
-  <div
-    class="pointer-events-none absolute -right-40 top-0 h-112 w-112 rounded-full bg-blue/20 blur-3xl"
-    aria-hidden="true"
-  >
-  </div>
-  <div
-    class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-yellow/10 blur-3xl"
-    aria-hidden="true"
-  >
-  </div>
 
   <div class="container-site relative py-20 md:py-24 lg:py-28">
     <div class="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
@@ -72,7 +57,7 @@ const channelHrefs = [
             {
               fin.expect.map((e) => (
                 <li class="flex items-start gap-3.5">
-                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-yellow text-navy">
+                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-card bg-yellow text-navy">
                     <Icon
                       name="check"
                       size={13}
@@ -99,7 +84,7 @@ const channelHrefs = [
                 href={ch.href}
                 target={ch.icon === "mail" ? undefined : "_blank"}
                 rel={ch.icon === "mail" ? undefined : "noopener"}
-                class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition-colors duration-300 hover:border-yellow/60 hover:bg-white/10"
+                class="inline-flex items-center gap-2 rounded-card border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition-colors duration-300 hover:border-yellow/60 hover:bg-white/10"
               >
                 <Icon
                   name={ch.icon}

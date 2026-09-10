@@ -444,8 +444,8 @@ export const home: HomeCopy = {
     },
     mark: { id: "bukti kerja kami.", en: "proof of our work." },
     lead: {
-      id: "Enam studi kasus lintas lini: korporat, market entry, personal, dan produksi.",
-      en: "Six case studies across our lines: corporate, market entry, personal, and production.",
+      id: "Karya nyata berdampingan dengan contoh format kerja kami — lintas korporat, market entry, personal, dan produksi.",
+      en: "Real work alongside examples of the formats we deliver — across corporate, market entry, personal, and production.",
     },
     allLabel: { id: "Lihat semua karya", en: "View all work" },
     metricKicker: { id: "Hasil", en: "Result" },

@@ -90,10 +90,28 @@ Real projects exist but are not yet documented with approved photos, numbers, or
 - **Result:** `[400]` guests · one team (6 vendors → 1) · zero day-of failures
 - **Visual needed:** ceremony stage + golden-hour crowd; the emotional proof for Diatoer Personal.
 
-## Portfolio UI rules (v1)
+## Real cases (added 2026)
+
+Two real projects now ship with their own media and a detail page. Their **write-up copy is still
+pending client approval**, so `copy: "mock"` marks stand-in text in `src/data/portfolio.ts` — swap
+the `objective` / `metric` / `detail` fields for the approved copy when it arrives. Photos and video
+are real.
+
+| Case | Title | Client | Tags | Assets |
+| ---- | ----- | ------ | ---- | ------ |
+| `botasupal` | Forum BOTASUPAL Bank Indonesia Kaltara 2026 | Bank Indonesia Kaltara | `kerja` `strategic` `production` | 16 photos + highlight reel (`public/media/cases/botasupal/highlight.mp4`) |
+| `afpi-vida` | VIDA × AFPI Lending Day | VIDA × AFPI | `kerja` `production` | 9 photos |
+
+Media lives in `src/media/cases/<slug>/` (zero-padded filenames = gallery order) and is read through
+`src/data/caseMedia.ts`. Real cases carry `status: "real"`, get a **Real work** badge, and open a
+detail page. The 6 fictional cases below keep `status: "placeholder"` and still link to `/kontak`.
+
+## Portfolio UI rules (v2)
 
 - **Filter tabs:** All · Corporate (Kerja) · Strategic · Personal · Production
-- **Card anatomy:** photo · type chip · client name · one-line objective · one headline metric
-- **Sort:** corporate cases (1–3) first by default — primary audience is corporate event planners
-- **Links:** v1 cards link to `/contact` with the case name prefilled; full case-detail pages arrive together with real cases
+- **Card anatomy:** photo · type chip · case title (falls back to client) · one-line objective · one headline metric
+- **Status badge:** real cases show a "Real work" badge; placeholders keep the branded `BrandTile` fallback
+- **Sort:** real work first, then corporate placeholders — primary audience is corporate event planners
+- **Links:** real cases → `/portofolio/<slug>` (+ `/en/portfolio/<slug>`); placeholders → `/contact`?case=…
+- **Detail page (real cases):** hero cover · meta (date/industry/location/client) · overview · what we did · result · highlight video · photo gallery with lightbox · contact CTA
 - **AOS:** stagger card fade-up on scroll (already installed)

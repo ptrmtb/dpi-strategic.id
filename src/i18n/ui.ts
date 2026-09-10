@@ -47,6 +47,14 @@ export function route(routeKey: RouteKey, locale: Locale): string {
   return routes[locale][routeKey];
 }
 
+/**
+ * Case-detail route for real portfolio cases (dynamic slug).
+ * ID → /portofolio/<slug>, EN → /en/portfolio/<slug>.
+ */
+export function caseDetailRoute(locale: Locale, slug: string): string {
+  return locale === "en" ? `/en/portfolio/${slug}` : `/portofolio/${slug}`;
+}
+
 export function otherLocale(locale: Locale): Locale {
   return locale === "id" ? "en" : "id";
 }

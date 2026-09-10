@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../../components/common/BaseLayout.astro";
+import CaseDetailPage from "../../../components/portfolio/CaseDetailPage.astro";
+import { realCases } from "../../../data/portfolio";
+import { caseDetailRoute } from "../../../i18n/ui";
+
+export function getStaticPaths() {
+  return realCases().map((c) => ({ params: { slug: c.slug as string } }));
+}
+
+const { slug } = Astro.params;
+const c = realCases().find((x) => x.slug === slug);
+if (!c) throw new Error(`Unknown case slug: ${slug}`);
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="portfolio"
+  title={`${c.title?.en ?? c.client} | diatoer.`}
+  description={c.objective.en}
+  theme="light"
+  canonicalPath={caseDetailRoute("en", c.slug as string)}
+  altHref={caseDetailRoute("id", c.slug as string)}
+>
+  <CaseDetailPage
+    locale="en"
+    c={c}
+  />
+</BaseLayout>

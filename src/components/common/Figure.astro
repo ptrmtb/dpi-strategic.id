@@ -32,8 +32,6 @@ interface Props {
   index?: string;
   icon?: IconName;
   tone?: TileTone;
-  /** yellow offset border frame */
-  offset?: boolean;
   class?: string;
 }
 
@@ -48,7 +46,6 @@ const {
   index,
   icon,
   tone,
-  offset = false,
   class: className = "",
 } = Astro.props;
 
@@ -70,12 +67,7 @@ const focalStyle = { objectPosition: `${focalX}% ${focalY}%` };
 ---
 
 <div
-  class:list={[
-    "frame relative",
-    ratios[ratio],
-    offset && "frame-offset",
-    className,
-  ]}
+  class:list={["frame relative border border-hairline/80", ratios[ratio], className]}
 >
   {
     srcUrl ? (
