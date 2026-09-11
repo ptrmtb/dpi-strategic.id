@@ -1,7 +1,7 @@
 ---
 /** ParallaxBand — a full-bleed photo that drifts on scroll. */
 import ParallaxImage from "../media/ParallaxImage.astro";
-import { site } from "../../copy/site";
+import { getPage } from "../../lib/content";
 import { photo } from "../../data/caseMedia";
 import type { Locale } from "../../i18n/ui";
 
@@ -10,6 +10,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const site = await getPage("editorial");
 const image = photo("botasupal", "15-group-final");
 ---
 

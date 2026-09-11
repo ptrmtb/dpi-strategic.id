@@ -2,15 +2,15 @@
 /**
  * ServicePage — one media-first template for the four sub-brand pages
  * (Diatoer Kerja / DPI Strategic / Diatoer Personal / Diatoer
- * Production). All copy comes from src/copy/services.ts.
+ * Production). All copy comes from the `services` content collection.
  */
 import MediaHero from "../media/MediaHero.astro";
 import ParallaxImage from "../media/ParallaxImage.astro";
 import Kicker from "../ui/Kicker.astro";
 import Icon from "../common/Icon.astro";
-import { serviceByKey, pick, type ServiceKey } from "../../copy/services";
-import { caseByTag, caseHref } from "../../data/portfolio";
-import { photo } from "../../data/caseMedia";
+import { getService, getCases, pick, type ServiceKey } from "../../lib/content";
+import { caseHref } from "../../data/portfolio";
+import { photo, resolveImage } from "../../data/caseMedia";
 import { routes, contact, waLink, type Locale } from "../../i18n/ui";
 
 interface Props {
@@ -19,10 +19,12 @@ interface Props {
 }
 
 const { locale, serviceKey } = Astro.props;
-const s = serviceByKey(serviceKey);
+const s = await getService(serviceKey);
 const hero = s.hero;
 const tagHref = `${routes[locale].work}?tag=${s.tag}`;
-const related = caseByTag(s.tag).slice(0, 3);
+const related = (await getCases())
+  .filter((c) => c.tags.includes(s.tag))
+  .slice(0, 3);
 
 const heroPick: Record<ServiceKey, { slug: string; key: string }> = {
   corporate: { slug: "botasupal", key: "group-final" },
@@ -203,7 +205,7 @@ const channels = [
               <span class="block overflow-hidden">
                 {c.image ? (
                   <img
-                    src={c.image.src}
+                    src={resolveImage(c.image)?.src}
                     alt={c.objective[locale]}
                     class="h-[40vh] w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.04]"
                     loading="lazy"

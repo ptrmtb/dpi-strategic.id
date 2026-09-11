@@ -1,0 +1,29 @@
+{
+  "status": "placeholder",
+  "glyph": "KILAU",
+  "tags": [
+    "kerja",
+    "production"
+  ],
+  "client": "KILAU (fashion)",
+  "location": {
+    "id": "4 kota",
+    "en": "4 cities"
+  },
+  "type": {
+    "id": "Roadshow multi-kota",
+    "en": "Multi-city roadshow"
+  },
+  "objective": {
+    "id": "Kesadaran nasional dan penjualan terukur di empat kota dengan satu anggaran tur.",
+    "en": "National awareness and measurable sales across four cities on one touring budget."
+  },
+  "metric": {
+    "id": "4 kota · 22 ribu pengunjung",
+    "en": "4 cities · 22k visitors"
+  },
+  "visualNeeded": {
+    "id": "Build booth + kerumunan di tiap kota — bukti cerita fabrikasi in-house.",
+    "en": "Booth build + crowd at each stop — shows the in-house fabrication cost story."
+  }
+}

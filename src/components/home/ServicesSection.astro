@@ -3,7 +3,7 @@
 import { Image } from "astro:assets";
 import Icon from "../common/Icon.astro";
 import Kicker from "../ui/Kicker.astro";
-import { home } from "../../copy/landing";
+import { getPage } from "../../lib/content";
 import { photo } from "../../data/caseMedia";
 import { routes, type Locale } from "../../i18n/ui";
 
@@ -12,6 +12,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const home = await getPage("home");
 const s = home.services;
 const images = [
   photo("botasupal", "15-group-final"),

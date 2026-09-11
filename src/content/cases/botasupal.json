@@ -1,0 +1,92 @@
+{
+  "slug": "forum-botasupal-kaltara-2026",
+  "media": "botasupal",
+  "status": "real",
+  "copy": "mock",
+  "glyph": "BOTASUPAL",
+  "tags": [
+    "kerja",
+    "strategic",
+    "production"
+  ],
+  "title": {
+    "id": "Forum BOTASUPAL Bank Indonesia Kaltara 2026",
+    "en": "BOTASUPAL Forum, Bank Indonesia Kaltara 2026"
+  },
+  "client": "Bank Indonesia Kaltara",
+  "location": {
+    "id": "Kalimantan Utara",
+    "en": "North Kalimantan"
+  },
+  "type": {
+    "id": "Forum daerah & penandatanganan kerja sama",
+    "en": "Regional forum & partnership signing"
+  },
+  "objective": {
+    "id": "Menghadirkan satu forum bagi pelaku usaha dan pemangku kepentingan daerah, lalu meresmikan kerja sama lewat penandatanganan di panggung utama.",
+    "en": "Bring regional businesses and stakeholders into one forum, then formalise the partnership with an on-stage signing."
+  },
+  "metric": {
+    "id": "2 hari · 300+ peserta · 1 penandatanganan",
+    "en": "2 days · 300+ delegates · 1 signing"
+  },
+  "video": {
+    "youtubeId": "pfy7W2l_kfM",
+    "poster": "/media/cases/botasupal/highlight-poster.jpg",
+    "label": {
+      "id": "Highlight reel acara",
+      "en": "Event highlight reel"
+    }
+  },
+  "detail": {
+    "dateLabel": {
+      "id": "Februari 2026",
+      "en": "February 2026"
+    },
+    "industry": {
+      "id": "Perbankan & sektor publik",
+      "en": "Banking & public sector"
+    },
+    "summary": {
+      "id": "Forum dua hari yang menggabungkan sesi pleno, penandatanganan kerja sama, dan penyerahan plakat — dikelola sebagai satu alur acara yang utuh.",
+      "en": "A two-day forum combining plenary sessions, a partnership signing, and a plaque handover — run as one continuous event flow."
+    },
+    "whatWeDid": {
+      "id": [
+        "Perencanaan acara dua hari dan run-down, dari MC sampai penutup",
+        "Penataan panggung utama untuk penandatanganan dan penyerahan plakat",
+        "Koordinasi protokol tamu, MC, dan momen dokumentasi",
+        "Dokumentasi foto & video, termasuk highlight reel"
+      ],
+      "en": [
+        "Two-day event planning and run-down, from MC to closing",
+        "Main-stage build for the signing and the plaque handover",
+        "Guest protocol, MC, and documentation-moment coordination",
+        "Photo & video coverage, including the highlight reel"
+      ]
+    },
+    "highlight": {
+      "id": "Satu panggung untuk forum, tanda tangan, dan plakat.",
+      "en": "One stage for the forum, the signing, and the plaque."
+    }
+  },
+  "image": "/media/cases/botasupal/01-cover.jpg",
+  "gallery": [
+    "/media/cases/botasupal/01-cover.jpg",
+    "/media/cases/botasupal/02-signing.jpg",
+    "/media/cases/botasupal/03-signing-group.jpg",
+    "/media/cases/botasupal/04-signed-raised.jpg",
+    "/media/cases/botasupal/05-handshake.jpg",
+    "/media/cases/botasupal/06-plaque-01.jpg",
+    "/media/cases/botasupal/07-plaque-02.jpg",
+    "/media/cases/botasupal/08-plaque-03.jpg",
+    "/media/cases/botasupal/09-plaque-04.jpg",
+    "/media/cases/botasupal/10-mc-01.jpg",
+    "/media/cases/botasupal/11-mc-02.jpg",
+    "/media/cases/botasupal/12-mc-03.jpg",
+    "/media/cases/botasupal/13-audience.jpg",
+    "/media/cases/botasupal/14-group-day1.jpg",
+    "/media/cases/botasupal/15-group-final.jpg",
+    "/media/cases/botasupal/16-buffet.jpg"
+  ]
+}

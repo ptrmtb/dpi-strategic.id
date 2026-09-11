@@ -1,15 +1,17 @@
 ---
 import BaseLayout from "../../../components/common/BaseLayout.astro";
 import CaseDetailPage from "../../../components/portfolio/CaseDetailPage.astro";
-import { realCases } from "../../../data/portfolio";
+import { getRealCases } from "../../../lib/content";
 import { caseDetailRoute } from "../../../i18n/ui";
 
-export function getStaticPaths() {
-  return realCases().map((c) => ({ params: { slug: c.slug as string } }));
+export async function getStaticPaths() {
+  return (await getRealCases()).map((c) => ({
+    params: { slug: c.slug as string },
+  }));
 }
 
 const { slug } = Astro.params;
-const c = realCases().find((x) => x.slug === slug);
+const c = (await getRealCases()).find((x) => x.slug === slug);
 if (!c) throw new Error(`Unknown case slug: ${slug}`);
 ---
 

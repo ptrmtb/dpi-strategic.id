@@ -16,7 +16,8 @@ import {
   tagLabel,
   type PortfolioCase,
 } from "../../data/portfolio";
-import { getCaseImages } from "../../data/caseMedia";
+import { resolveImage } from "../../data/caseMedia";
+import type { ImageMetadata } from "astro";
 import { routes, type Locale } from "../../i18n/ui";
 
 interface Props {
@@ -49,15 +50,18 @@ const t = {
   },
 }[locale];
 
-const gallery = getCaseImages(c.media ?? "");
-const breakImage = gallery[1] ?? c.image;
+const gallery = (c.gallery ?? [])
+  .map((p) => resolveImage(p))
+  .filter((img): img is ImageMetadata => Boolean(img));
+const cover = resolveImage(c.image);
+const breakImage = gallery[1] ?? cover;
 const poster = typeof c.video?.poster === "string" ? c.video.poster : undefined;
 const meta = [c.type[locale], c.location[locale], d?.dateLabel[locale]]
   .filter(Boolean)
   .join(" · ");
 ---
 
-<MediaHero src={c.image!} alt={c.objective[locale]}>
+<MediaHero src={cover!} alt={c.objective[locale]}>
   <div class="max-w-4xl">
     <a
       href={routes[locale].work}

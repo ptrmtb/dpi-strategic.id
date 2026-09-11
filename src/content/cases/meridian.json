@@ -1,0 +1,29 @@
+{
+  "status": "placeholder",
+  "glyph": "Meridian",
+  "tags": [
+    "kerja",
+    "production"
+  ],
+  "client": "Meridian Capital",
+  "location": {
+    "id": "Jakarta",
+    "en": "Jakarta"
+  },
+  "type": {
+    "id": "Summit 2 hari",
+    "en": "2-day summit"
+  },
+  "objective": {
+    "id": "Memposisikan Meridian sebagai penyelenggara kawasan dan membangun pipeline kemitraan.",
+    "en": "Position Meridian as the region’s convenor and build a partnership pipeline."
+  },
+  "metric": {
+    "id": "1.200 delegasi · 24 pembicara · 8/10 sponsor",
+    "en": "1,200 delegates · 24 speakers · 8/10 sponsors renewed"
+  },
+  "visualNeeded": {
+    "id": "Kerumunan lintas 2 hari, hall sponsor, pencahayaan panggung.",
+    "en": "Crowd over two days, sponsor hall, stage lighting."
+  }
+}

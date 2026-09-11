@@ -1,0 +1,202 @@
+/* ============================================================
+   Astro Content Collections — the single source of truth for
+   every piece of copy + case data that Pages CMS edits.
+
+   Storage: JSON files under src/content/<collection>/. Every
+   bilingual string is a `{ id, en }` object (see `bi`) so the
+   two languages travel together and never drift.
+
+   Pages CMS maps these files 1:1 via ./.pages.yml.
+   ============================================================ */
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
+import { glob } from "astro/loaders";
+
+/* ---- Shared validators ------------------------------------- */
+
+/** A bilingual string, e.g. { id: "Halo", en: "Hello" }. */
+const bi = z.object({ id: z.string(), en: z.string() });
+
+/** A bilingual list, e.g. { id: ["a"], en: ["b"] }. */
+const biList = z.object({
+  id: z.array(z.string()),
+  en: z.array(z.string()),
+});
+
+/** Mirrors IconName in src/components/common/Icon.astro. */
+const icon = z.enum([
+  "arrow-left",
+  "arrow-right",
+  "arrow-up-right",
+  "check",
+  "chevron-down",
+  "chevron-right",
+  "close",
+  "menu",
+  "eye",
+  "mail",
+  "phone",
+  "map-pin",
+  "calendar",
+  "building",
+  "users",
+  "spark",
+  "target",
+  "layers",
+  "cube",
+  "lightbulb",
+  "heart",
+  "globe",
+  "message",
+  "play",
+  "send",
+  "shield",
+  "instagram",
+]);
+
+/** Mirrors RouteKey in src/i18n/ui.ts. */
+const route = z.enum([
+  "home",
+  "work",
+  "about",
+  "contact",
+  "corporate",
+  "market-entry",
+  "personal",
+  "production",
+]);
+
+/** Mirrors CaseTag in src/data/portfolio.ts. */
+const tag = z.enum(["kerja", "strategic", "personal", "production"]);
+
+/** Mirrors TileTone in src/components/common/BrandTile.astro. */
+const tone = z.enum(["navy", "blue", "amber", "sun"]);
+
+const stat = z.object({ value: bi, label: bi });
+const iconItem = z.object({ icon, name: bi, text: bi });
+
+/* ---- pages ------------------------------------------------
+   home · contact · work · editorial. Each file has its own shape,
+   so the schema is intentionally loose (the shape varies per page).
+   ------------------------------------------------------------ */
+const pages = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/pages" }),
+  schema: z.any(),
+});
+
+/* ---- services ---------------------------------------------
+   One file per sub-brand page (Diatoer Kerja / DPI Strategic /
+   Diatoer Personal / Diatoer Production).
+   ------------------------------------------------------------ */
+const metaShape = z.object({
+  title: z.string(),
+  description: z.string(),
+});
+
+const services = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/services" }),
+  schema: z.object({
+    route,
+    tag,
+    tipe: z.string(),
+    brand: bi,
+    meta: z.object({ id: metaShape, en: metaShape }),
+    hero: z.object({
+      badge: bi,
+      titlePre: bi,
+      titleMark: bi,
+      lead: bi,
+      chips: z.array(z.object({ icon, label: bi })),
+      cta: bi,
+      ctaSub: bi,
+      tileGlyph: z.string(),
+      tileIndex: z.string(),
+      tileIcon: icon,
+      tileTone: tone,
+      visualAlt: bi,
+    }),
+    work: z.object({
+      eyebrow: bi,
+      title: bi,
+      mark: bi,
+      lead: bi,
+      items: z.array(iconItem),
+    }),
+    scope: z.object({
+      eyebrow: bi,
+      title: bi,
+      mark: bi,
+      lead: bi,
+      items: biList,
+    }),
+    journey: z.object({
+      eyebrow: bi,
+      title: bi,
+      mark: bi,
+      steps: z.array(iconItem),
+      note: bi,
+    }),
+    cases: z.object({
+      eyebrow: bi,
+      title: bi,
+      mark: bi,
+      lead: bi,
+      allLabel: bi,
+    }),
+    cta: z.object({
+      eyebrow: bi,
+      title: bi,
+      mark: bi,
+      lead: bi,
+      primary: bi,
+    }),
+  }),
+});
+
+/* ---- cases -------------------------------------------------
+   One file per portfolio entry. `image`/`gallery` hold the media
+   path the CMS writes (e.g. /media/cases/<slug>/01-cover.jpg);
+   src/data/caseMedia.ts resolves those to ImageMetadata.
+   ------------------------------------------------------------ */
+const cases = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/cases" }),
+  schema: z.object({
+    /** Real cases open /karya/<slug>; placeholders deep-link to /kontak. */
+    slug: z.string().optional(),
+    /** Folder name under src/media/cases (real cases only). */
+    media: z.string().optional(),
+    status: z.enum(["real", "placeholder"]),
+    /** Real cases only — "mock" until the client approves the copy. */
+    copy: z.enum(["mock", "final"]).optional(),
+    glyph: z.string(),
+    tags: z.array(tag),
+    title: bi.optional(),
+    client: z.string(),
+    location: bi,
+    type: bi,
+    objective: bi,
+    metric: bi,
+    visualNeeded: bi.optional(),
+    image: z.string().optional(),
+    gallery: z.array(z.string()).optional(),
+    video: z
+      .object({
+        youtubeId: z.string().optional(),
+        src: z.string().optional(),
+        poster: z.string().optional(),
+        label: bi,
+      })
+      .optional(),
+    detail: z
+      .object({
+        dateLabel: bi,
+        industry: bi,
+        summary: bi,
+        whatWeDid: biList,
+        highlight: bi.optional(),
+      })
+      .optional(),
+  }),
+});
+
+export const collections = { pages, services, cases };

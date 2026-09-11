@@ -1,10 +1,10 @@
 ---
 import BaseLayout from "../../components/common/BaseLayout.astro";
 import ServicePage from "../../components/services/ServicePage.astro";
-import { serviceByKey } from "../../copy/services";
+import { getService } from "../../lib/content";
 
 const locale = "id" as const;
-const s = serviceByKey("corporate");
+const s = await getService("corporate");
 ---
 
 <BaseLayout

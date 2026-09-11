@@ -1,7 +1,7 @@
 ---
 /** PhotoStrip section — a filmstrip of event photography. */
 import PhotoStrip from "../media/PhotoStrip.astro";
-import { site } from "../../copy/site";
+import { getPage } from "../../lib/content";
 import { allCaseImages } from "../../data/caseMedia";
 import type { Locale } from "../../i18n/ui";
 
@@ -10,6 +10,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const site = await getPage("editorial");
 const images = allCaseImages()
   .filter((_, i) => i % 2 === 0)
   .slice(0, 12)

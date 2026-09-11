@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "eyebrow": {
+      "id": "Karya",
+      "en": "Work"
+    },
+    "titlePre": {
+      "id": "Karya diatoer,",
+      "en": "diatoer’s work,"
+    },
+    "titleMark": {
+      "id": "satu standar.",
+      "en": "one standard."
+    },
+    "lead": {
+      "id": "Studi kasus lintas korporat, market entry, personal, dan produksi — filter untuk menemukan yang paling relevan. Setiap kartu membuka percakapan: ceritakan kebutuhan yang serupa.",
+      "en": "Case studies across corporate, market entry, personal, and production — filter to find what is relevant to you. Every card opens a conversation: tell us about a similar need."
+    }
+  },
+  "filter": {
+    "all": {
+      "id": "Semua",
+      "en": "All"
+    },
+    "label": {
+      "id": "Filter berdasarkan lini layanan",
+      "en": "Filter by service line"
+    }
+  },
+  "unit": {
+    "id": "karya ditampilkan",
+    "en": "cases shown"
+  },
+  "empty": {
+    "id": "Belum ada karya untuk filter ini — coba kategori lain.",
+    "en": "No work matches this filter yet — try another category."
+  },
+  "note": {
+    "id": "Karya bertanda “Karya nyata” berasal dari proyek yang sudah terdokumentasi. Kartu lain adalah contoh format kerja yang kami tampilkan sampai studi kasus aslinya siap.",
+    "en": "Cards marked “Real work” come from documented projects. The others are examples of the work formats we deliver, shown until their real case studies are ready."
+  }
+}

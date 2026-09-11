@@ -23,6 +23,8 @@ const entries = Object.entries(files)
 const bySlug: Record<string, ImageMetadata[]> = {};
 /** slug → short key → image (key = filename minus "NN-" prefix/extension). */
 const keyBySlug: Record<string, Record<string, ImageMetadata>> = {};
+/** CMS media path ("/media/cases/…") → image, for collection-driven cases. */
+const byPath: Record<string, ImageMetadata> = {};
 
 for (const { path, meta } of entries) {
   const parts = path.split("/");
@@ -32,6 +34,19 @@ for (const { path, meta } of entries) {
   (bySlug[slug] ??= []).push(meta);
   const key = file.replace(/\.[^.]+$/, "").replace(/^\d+-/, "");
   (keyBySlug[slug] ??= {})[key] = meta;
+  // "../media/cases/<slug>/<file>" → "/media/cases/<slug>/<file>"
+  byPath[path.replace(/^\.\.\//, "/")] = meta;
+}
+
+/**
+ * Resolve a CMS media path (e.g. "/media/cases/botasupal/01-cover.jpg")
+ * to its optimized ImageMetadata — the `output` path Pages CMS writes
+ * into the content files, mapped back to the file under src/media.
+ */
+export function resolveImage(publicPath?: string): ImageMetadata | undefined {
+  if (!publicPath) return undefined;
+  const key = publicPath.startsWith("/") ? publicPath : `/${publicPath}`;
+  return byPath[key];
 }
 
 /** All gallery images for a case, in filename order. */

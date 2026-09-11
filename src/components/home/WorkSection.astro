@@ -3,9 +3,9 @@
 import { Image } from "astro:assets";
 import Icon from "../common/Icon.astro";
 import Kicker from "../ui/Kicker.astro";
-import { home } from "../../copy/landing";
-import { site } from "../../copy/site";
-import { realCases, caseHref, caseBadge } from "../../data/portfolio";
+import { getPage, getRealCases } from "../../lib/content";
+import { caseHref, caseBadge } from "../../data/portfolio";
+import { resolveImage } from "../../data/caseMedia";
 import { routes, type Locale } from "../../i18n/ui";
 
 interface Props {
@@ -13,8 +13,10 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const home = await getPage("home");
+const site = await getPage("editorial");
 const w = site.work;
-const chapters = realCases();
+const chapters = await getRealCases();
 ---
 
 <section id="karya" class="bg-navy text-white">
@@ -41,7 +43,7 @@ const chapters = realCases();
           class="group relative block h-[64vh] min-h-[420px] overflow-hidden"
         >
           <Image
-            src={c.image!}
+            src={resolveImage(c.image)!}
             alt={c.objective[locale]}
             class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.03]"
             widths={[768, 1280, 1920, 2560]}

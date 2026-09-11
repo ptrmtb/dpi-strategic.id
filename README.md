@@ -41,3 +41,10 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## ✍️ Editing content
+
+All copy, case studies and case photos are stored in this repository and edited
+with **[Pages CMS](https://app.pagescms.org)** — see the editor guide in
+[`docs/pages-cms.md`](docs/pages-cms.md). Content lives in `src/content/`
+(Astro Content Collections) and is configured by `.pages.yml`.

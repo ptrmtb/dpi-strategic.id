@@ -1,0 +1,288 @@
+{
+  "route": "corporate",
+  "tag": "kerja",
+  "tipe": "corporate",
+  "brand": {
+    "id": "Diatoer Kerja",
+    "en": "Diatoer Kerja"
+  },
+  "meta": {
+    "id": {
+      "title": "Acara Korporat — Diatoer Kerja | diatoer.",
+      "description": "Diatoer Kerja: peluncuran produk, summit, townhall, dan roadshow multi-kota. Satu tim akuntabel — strategi pesan, produksi in-house, dan eksekusi hari-H."
+    },
+    "en": {
+      "title": "Corporate Events — Diatoer Kerja | diatoer.",
+      "description": "Diatoer Kerja: product launches, summits, townhalls, and multi-city roadshows. One accountable team — message strategy, in-house production, and show-day execution."
+    }
+  },
+  "hero": {
+    "badge": {
+      "id": "Acara korporat end-to-end",
+      "en": "End-to-end corporate events"
+    },
+    "titlePre": {
+      "id": "Acara korporat yang",
+      "en": "Corporate events that"
+    },
+    "titleMark": {
+      "id": "menghasilkan.",
+      "en": "deliver."
+    },
+    "lead": {
+      "id": "Peluncuran produk, summit, townhall internal, atau roadshow — satu tim merancang pesan, membangun panggung, dan mengeksekusi hari-H. Anggaran Anda diarahkan penuh pada tujuan bisnis.",
+      "en": "Product launches, summits, internal townhalls, or roadshows — one team crafts the message, builds the stage, and runs show day. Your budget is aimed fully at the business outcome."
+    },
+    "chips": [
+      {
+        "icon": "building",
+        "label": {
+          "id": "Launch · summit · internal",
+          "en": "Launches · summits · internal"
+        }
+      },
+      {
+        "icon": "globe",
+        "label": {
+          "id": "Jakarta + seluruh Indonesia",
+          "en": "Jakarta + nationwide"
+        }
+      },
+      {
+        "icon": "calendar",
+        "label": {
+          "id": "6–12 minggu perencanaan",
+          "en": "6–12 week planning window"
+        }
+      }
+    ],
+    "cta": {
+      "id": "Rencanakan acara Anda",
+      "en": "Plan your event"
+    },
+    "ctaSub": {
+      "id": "Lihat karya terkait",
+      "en": "See related work"
+    },
+    "tileGlyph": "Kerja",
+    "tileIndex": "03",
+    "tileIcon": "building",
+    "tileTone": "blue",
+    "visualAlt": {
+      "id": "Panggung peluncuran produk dengan pencahayaan spektakuler di tengah momen.",
+      "en": "A product-launch stage, lit and alive mid-moment."
+    }
+  },
+  "work": {
+    "eyebrow": {
+      "id": "Kenapa diatoer",
+      "en": "Why diatoer"
+    },
+    "title": {
+      "id": "Tiga lapis kemampuan,",
+      "en": "Three layers of craft,"
+    },
+    "mark": {
+      "id": "satu tim.",
+      "en": "one team."
+    },
+    "lead": {
+      "id": "Strategi, produksi, dan eksekusi bekerja sebagai satu entitas — jadi pesan, panggung, dan logistik selalu selaras sejak brief pertama.",
+      "en": "Strategy, production, and execution work as a single entity — so message, stage, and logistics stay aligned from the first brief."
+    },
+    "items": [
+      {
+        "icon": "target",
+        "name": {
+          "id": "Strategi pesan",
+          "en": "Message strategy"
+        },
+        "text": {
+          "id": "Tujuan acara diterjemahkan menjadi konsep, agenda, dan narasi yang bisa diukur.",
+          "en": "The event goal becomes a concept, agenda, and narrative you can measure."
+        }
+      },
+      {
+        "icon": "cube",
+        "name": {
+          "id": "Produksi in-house",
+          "en": "In-house production"
+        },
+        "text": {
+          "id": "Stage, set, AV, dan lighting dikerjakan tim sendiri — biaya efisien, kualitas terkontrol.",
+          "en": "Stage, set, AV, and lighting built by our own crew — efficient cost, controlled quality."
+        }
+      },
+      {
+        "icon": "users",
+        "name": {
+          "id": "Manajemen acara",
+          "en": "Event management"
+        },
+        "text": {
+          "id": "Registrasi, tamu VIP, rundown, dan kru hari-H dalam satu rencana yang jelas.",
+          "en": "Registration, VIP guests, rundown, and show-day crew on one clear plan."
+        }
+      },
+      {
+        "icon": "lightbulb",
+        "name": {
+          "id": "Framing berkinerja tinggi",
+          "en": "High-performance framing"
+        },
+        "text": {
+          "id": "Setiap momen membawa pesan Anda maju — dari sambutan pembuka hingga penutup.",
+          "en": "Every moment carries your message forward — from the opening line to the close."
+        }
+      }
+    ]
+  },
+  "scope": {
+    "eyebrow": {
+      "id": "Ruang lingkup",
+      "en": "Scope of work"
+    },
+    "title": {
+      "id": "Satu modul atau",
+      "en": "One module or"
+    },
+    "mark": {
+      "id": "end-to-end.",
+      "en": "end-to-end."
+    },
+    "lead": {
+      "id": "Mulai dari konsultasi strategi, atau langsung eksekusi — tim yang sama yang Anda kenal dari sesi pertama.",
+      "en": "Start with a strategy consultation, or jump straight to execution — the same team you meet in the first session."
+    },
+    "items": {
+      "id": [
+        "Peluncuran produk & aktivasi brand",
+        "Konferensi, summit & townhall",
+        "Seminar & acara internal perusahaan",
+        "Event hybrid & multi-kota",
+        "Perencanaan & manajemen produksi",
+        "Desain panggung, AV, sound & lighting",
+        "Dokumentasi & konten pasca-acara",
+        "Laporan hasil & rekomendasi lanjutan"
+      ],
+      "en": [
+        "Product launches & brand activations",
+        "Conferences, summits & townhalls",
+        "Seminars & internal company events",
+        "Hybrid & multi-city events",
+        "Planning & production management",
+        "Stage design, AV, sound & lighting",
+        "Documentation & post-event content",
+        "Results report & next-step recommendations"
+      ]
+    }
+  },
+  "journey": {
+    "eyebrow": {
+      "id": "Proses",
+      "en": "Process"
+    },
+    "title": {
+      "id": "Dari brief ke",
+      "en": "From brief to"
+    },
+    "mark": {
+      "id": "hari-H.",
+      "en": "show day."
+    },
+    "steps": [
+      {
+        "icon": "eye",
+        "name": {
+          "id": "Discovery & strategi",
+          "en": "Discovery & strategy"
+        },
+        "text": {
+          "id": "Sesi bersama: tujuan bisnis, audiens, pesan kunci, dan indikator sukses.",
+          "en": "A shared session: business goal, audience, key messages, and success metrics."
+        }
+      },
+      {
+        "icon": "layers",
+        "name": {
+          "id": "Desain & perencanaan",
+          "en": "Design & planning"
+        },
+        "text": {
+          "id": "Konsep kreatif, rundown, dan kebutuhan produksi disusun dengan estimasi yang transparan.",
+          "en": "Creative concept, rundown, and production needs come together on a transparent estimate."
+        }
+      },
+      {
+        "icon": "cube",
+        "name": {
+          "id": "Produksi & rehearsal",
+          "en": "Production & rehearsal"
+        },
+        "text": {
+          "id": "Fabrikasi dan teknis dibangun lalu diuji — setiap detail diperiksa sebelum tamu datang.",
+          "en": "Build and tech are rehearsed and checked — every detail verified before guests arrive."
+        }
+      },
+      {
+        "icon": "target",
+        "name": {
+          "id": "Eksekusi & ukur",
+          "en": "Show day & measure"
+        },
+        "text": {
+          "id": "Hari-H berjalan sesuai rencana; hasil dikumpulkan menjadi laporan untuk langkah berikutnya.",
+          "en": "Show day runs to plan; results are captured into a report for what comes next."
+        }
+      }
+    ],
+    "note": {
+      "id": "Fase bisa disesuaikan dengan jadwal Anda — timeline dengan milestone yang jelas dikirim setelah sesi pertama.",
+      "en": "Phases flex around your calendar — a milestone timeline is sent right after the first session."
+    }
+  },
+  "cases": {
+    "eyebrow": {
+      "id": "Karya",
+      "en": "Work"
+    },
+    "title": {
+      "id": "Kasus terkait",
+      "en": "Related cases"
+    },
+    "mark": {
+      "id": "acara korporat.",
+      "en": "in corporate."
+    },
+    "lead": {
+      "id": "Sebagian kartu adalah karya nyata, sebagian lagi contoh format kerja. Karya berikutnya bisa milik Anda.",
+      "en": "Some cards are real work, others are examples of the formats we deliver. The next one could be yours."
+    },
+    "allLabel": {
+      "id": "Semua karya korporat",
+      "en": "All corporate work"
+    }
+  },
+  "cta": {
+    "eyebrow": {
+      "id": "Rencanakan",
+      "en": "Plan"
+    },
+    "title": {
+      "id": "Mari rancang acara yang",
+      "en": "Let’s design an event that"
+    },
+    "mark": {
+      "id": "menghasilkan.",
+      "en": "delivers."
+    },
+    "lead": {
+      "id": "Balasan pertama datang dalam 1 hari kerja lewat WhatsApp — ringkasan pendekatan, struktur tim, dan estimasi yang transparan.",
+      "en": "The first reply lands within one business day on WhatsApp — approach summary, team structure, and a transparent estimate."
+    },
+    "primary": {
+      "id": "Rencanakan acara Anda",
+      "en": "Plan your event"
+    }
+  }
+}

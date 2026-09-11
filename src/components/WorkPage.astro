@@ -7,15 +7,14 @@ import { Image } from "astro:assets";
 import MediaHero from "./media/MediaHero.astro";
 import Kicker from "./ui/Kicker.astro";
 import Icon from "./common/Icon.astro";
-import { site } from "../copy/site";
+import { getPage, getCases } from "../lib/content";
 import {
-  cases,
   caseLabels,
   caseBadge,
   caseHref,
   type CaseTag,
 } from "../data/portfolio";
-import { photo } from "../data/caseMedia";
+import { photo, resolveImage } from "../data/caseMedia";
 import { routes, type Locale } from "../i18n/ui";
 
 interface Props {
@@ -23,7 +22,9 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const site = await getPage("editorial");
 const w = site.work;
+const cases = await getCases();
 const chapters = cases.filter((c) => c.status === "real");
 const others = cases.filter((c) => c.status === "placeholder");
 const filters: { key: CaseTag | "all"; label: string }[] = [
@@ -53,7 +54,7 @@ const hero = photo("afpi-vida", "04-talkshow-wide");
           class="group relative block h-[68vh] min-h-[440px] overflow-hidden"
         >
           <Image
-            src={c.image!}
+            src={resolveImage(c.image)!}
             alt={c.objective[locale]}
             class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.03]"
             widths={[768, 1280, 1920, 2560]}

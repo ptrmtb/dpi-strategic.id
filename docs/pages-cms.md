@@ -1,0 +1,92 @@
+# Editing content with Pages CMS
+
+This site stores **all copy, case data and case images** as files in this
+repository. [Pages CMS](https://pagescms.org) gives you a friendly web UI for
+editing those files — no Git or code required.
+
+- CMS: <https://app.pagescms.org>
+- Config: [`../.pages.yml`](../.pages.yml) (defines what you can edit)
+- Content: [`../src/content/`](../src/content)
+
+## Connecting (first time)
+
+1. Go to <https://app.pagescms.org> and sign in with GitHub.
+2. Install the **Pages CMS GitHub App** on the account that owns
+   `ptrmtb/dpi-strategic.id`.
+3. Open the repository — Pages CMS reads `.pages.yml` automatically.
+4. To invite an editor **without** a GitHub account: add them as a
+   **collaborator by email** in Pages CMS (only GitHub users with repo access
+   can change `.pages.yml` or manage collaborators).
+
+> Saving in Pages CMS **commits to the repository**, which triggers a rebuild
+> and deploy. Changes appear on the site once that build finishes.
+
+## What you can edit
+
+| In the CMS            | File(s)                                   | Notes                                   |
+| --------------------- | ----------------------------------------- | --------------------------------------- |
+| **Portfolio**         | `src/content/cases/*.json`                | Add, edit, reorder and illustrate cases |
+| **Service pages**     | `src/content/services/*.json`             | The four sub-brand pages                |
+| **Page copy → Home**  | `src/content/pages/home.json`             | Hero, about, services, SEEK, FAQ, CTA…  |
+| **Page copy → Editorial bands** | `src/content/pages/editorial.json` | Home bands + the work/contact headings  |
+| **Page copy → Contact / Work** | `src/content/pages/{contact,work}.json` | |
+| **Case photos**       | `src/media/cases/**`                      | Uploaded through image fields           |
+
+### Bilingual content
+
+Every editable string is a **pair** — edit both languages together:
+
+```
+Text (ID / EN)
+  Bahasa Indonesia:  [ … ]   ← shown at the site root (/)
+  English:           [ … ]   ← shown under /en/
+```
+
+The two languages are intentionally kept side by side so they never drift.
+English is written to read natively — it is never a word-by-word translation.
+
+### Adding a portfolio case
+
+1. Portfolio → **New**.
+2. Fill in **Client**, **Tags**, **Objective**, **Metric**, and the bilingual
+   **Case title / Location / Type**.
+3. Set **Type**:
+   - **Real work** — documented client work. Fill the **URL slug** (e.g.
+     `nusantara-launch-2026`) and the **Detail page** fields; it gets a detail
+     page at `/karya/<slug>` (EN: `/en/work/<slug>`).
+   - **Format example** — a placeholder/template. It links to the contact form
+     instead of opening a detail page.
+4. Upload the **Cover image** and (optionally) a **Gallery**.
+5. Real cases you are still writing: set **Copy state** to `mock`; switch it to
+   `final` once the client approves the text.
+
+### Uploading images
+
+- Case photos go to **`src/media/cases/<case-folder>/`**. The **Cover image**
+  is the first gallery photo; the rest make up the detail-page gallery.
+- Prefer **web-sized** photos (roughly ≤ 2000 px on the long edge). The host
+  rejects files larger than **25 MiB**.
+- Filenames are slugified on upload (`rename: safe`).
+
+## Not editable (yet)
+
+These are intentionally kept in code for now and are the natural next step:
+
+- **Navigation, footer and contact-form chrome** — `src/i18n/ui.ts`
+  (the contact form reads its labels in the browser, so it stays in code).
+- **Section photo slots** — which photo fills a given hero/band is chosen in
+  the components (e.g. `photo("afpi-vida", "talkshow-wide")`).
+- **Contact details** (email / WhatsApp / Instagram) — `src/i18n/ui.ts`.
+
+## For developers
+
+Content is stored in **Astro Content Collections**:
+
+- Schema + loaders: [`../src/content.config.ts`](../src/content.config.ts)
+- Accessors: [`../src/lib/content.ts`](../src/lib/content.ts)
+  (`getPage`, `getService`, `getCases`, `getRealCases`, `pick`)
+- CMS media path → optimized image: `resolveImage()` in
+  [`../src/data/caseMedia.ts`](../src/data/caseMedia.ts)
+
+Run `npm run build` after changes; a Zod schema error (e.g. a missing required
+field or an invalid icon/route) will fail the build with a clear message.

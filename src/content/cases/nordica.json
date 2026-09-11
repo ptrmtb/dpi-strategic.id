@@ -1,0 +1,30 @@
+{
+  "status": "placeholder",
+  "glyph": "Nordica",
+  "tags": [
+    "strategic",
+    "kerja",
+    "production"
+  ],
+  "client": "Nordica (wellness)",
+  "location": {
+    "id": "Jakarta",
+    "en": "Jakarta"
+  },
+  "type": {
+    "id": "Market entry + peluncuran",
+    "en": "Market entry + launch"
+  },
+  "objective": {
+    "id": "Masuk dengan aman: kejelasan regulasi, visibilitas pemerintah, dan peluncuran yang membuktikan brand.",
+    "en": "Enter safely and credibly: regulatory clarity, government visibility, and a launch that proves the brand."
+  },
+  "metric": {
+    "id": "3 briefing G2B · 12 meeting distributor",
+    "en": "3 G2B briefings · 12 distributor meetings"
+  },
+  "visualNeeded": {
+    "id": "Meeting delegasi + panggung peluncuran — dari entry sampai showtime.",
+    "en": "Delegation meeting + launch stage — one partner from entry to showtime."
+  }
+}

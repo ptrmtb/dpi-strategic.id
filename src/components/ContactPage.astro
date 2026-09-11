@@ -8,8 +8,7 @@ import Kicker from "./ui/Kicker.astro";
 import Icon from "./common/Icon.astro";
 import ContactForm from "./common/ContactForm.astro";
 import FaqSection from "./home/FaqSection.astro";
-import { contactPage, pick } from "../copy/pages";
-import { site } from "../copy/site";
+import { getPage, pick } from "../lib/content";
 import { photo } from "../data/caseMedia";
 import { contact, waLink, formFields, type Locale } from "../i18n/ui";
 
@@ -18,6 +17,8 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const contactPage = await getPage("contact");
+const site = await getPage("editorial");
 const cp = contactPage;
 const ff = formFields[locale];
 const image = photo("afpi-vida", "02-banner");
