@@ -77,7 +77,7 @@ export function localizedHref(routeKey: RouteKey, locale: Locale): string {
 
 /* ---- Contact constants (real, from SITE_PLAN answers) ---- */
 export const contact = {
-  email: "operation@dpi-strategic.id",
+  email: "operations@dpi-strategic.id",
   waDisplay: "+62 812-1896-6916",
   waIntl: "6281218966916",
   instagram: "@diatoerproject.id",

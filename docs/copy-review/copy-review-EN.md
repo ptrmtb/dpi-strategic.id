@@ -40,7 +40,7 @@ order it appears on the site. The Indonesian version is a separate document
 - **Column titles:** "Explore" · "Services" · "Contact"
 - **Sub-brand list title:** "Our sub-brands" (links: DPI Strategic, Diatoer Kerja, Diatoer Personal, Diatoer Production)
 - **Bottom row:** "© 2026 Diatoer Project Indonesia. All rights reserved." · "Privacy Policy"
-- **Footer contact:** WhatsApp +62 812-1896-6916 · operation@dpi-strategic.id · @diatoerproject.id
+- **Footer contact:** WhatsApp +62 812-1896-6916 · operations@dpi-strategic.id · @diatoerproject.id
 
 ---
 
@@ -475,7 +475,7 @@ Cards show: category label · client · location · event type · objective · _
 ### 5.3 Direct channels — _Prefer to reach out directly?_
 
 - **WhatsApp:** +62 812-1896-6916
-- **Email:** operation@dpi-strategic.id
+- **Email:** operations@dpi-strategic.id
 - **Instagram:** @diatoerproject.id
 - Note: "Tell us briefly what you need — our team is ready to help."
 

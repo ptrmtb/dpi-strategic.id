@@ -46,7 +46,7 @@
 ## Open questions before build
 
 - Transparent/vector logo (both files are JPG with baked backgrounds) + sub-brand logos — do they exist?
-- Contact email / WhatsApp number / socials for footer + form destination. Answer: operation@dpi-strategic.id and 081218966916 for WhatsApp number, the IG is @diatoerproject.id
+- Contact email / WhatsApp number / socials for footer + form destination. Answer: operations@dpi-strategic.id and 081218966916 for WhatsApp number, the IG is @diatoerproject.id
 - Real stat-band numbers (v1 ships with `+__` placeholders).
 - Form backend preference: email-only (mailto/Formspree), WhatsApp deep-link, or proper endpoint later? Answer: WhatsApp deep-link
 
@@ -56,17 +56,17 @@ The site moved from a single "SaaS-style" landing page to a classic multi-page,
 media-first structure: full-screen heroes, parallax photo bands, editorial work
 chapters, and a highlighted event film.
 
-| Page | ID | EN |
-| ---- | -- | -- |
-| Home | `/` | `/en/` |
-| Work | `/karya` | `/en/work` |
-| Case detail | `/karya/[slug]` | `/en/work/[slug]` |
-| Service — Corporate | `/layanan/acara-korporat` | `/en/services/corporate-events` |
-| Service — Market entry | `/layanan/market-entry` | `/en/services/market-entry` |
-| Service — Personal | `/layanan/acara-pribadi` | `/en/services/personal-events` |
-| Service — Production | `/layanan/produksi` | `/en/services/production` |
-| About | `/tentang` | `/en/about` |
-| Contact | `/kontak` | `/en/contact` |
+| Page                   | ID                        | EN                              |
+| ---------------------- | ------------------------- | ------------------------------- |
+| Home                   | `/`                       | `/en/`                          |
+| Work                   | `/karya`                  | `/en/work`                      |
+| Case detail            | `/karya/[slug]`           | `/en/work/[slug]`               |
+| Service — Corporate    | `/layanan/acara-korporat` | `/en/services/corporate-events` |
+| Service — Market entry | `/layanan/market-entry`   | `/en/services/market-entry`     |
+| Service — Personal     | `/layanan/acara-pribadi`  | `/en/services/personal-events`  |
+| Service — Production   | `/layanan/produksi`       | `/en/services/production`       |
+| About                  | `/tentang`                | `/en/about`                     |
+| Contact                | `/kontak`                 | `/en/contact`                   |
 
 - Nav: Home · Services (dropdown → the 4 child pages) · Work · About · Contact.
 - Legacy URLs 301-redirect via `public/_redirects`.
