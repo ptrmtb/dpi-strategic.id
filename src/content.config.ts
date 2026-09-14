@@ -49,6 +49,7 @@ const icon = z.enum([
   "globe",
   "message",
   "play",
+  "pause",
   "send",
   "shield",
   "instagram",

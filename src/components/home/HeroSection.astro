@@ -1,9 +1,9 @@
 ---
-/** Hero — full-screen opening image with the promise + primary CTA. */
-import MediaHero from "../media/MediaHero.astro";
+/** Hero — the rotating opening frame, the promise, and the primary CTA. */
+import MediaHero, { type HeroSlide } from "../media/MediaHero.astro";
 import Icon from "../common/Icon.astro";
 import { getPage } from "../../lib/content";
-import { photo } from "../../data/caseMedia";
+import { photo, resolveImage } from "../../data/caseMedia";
 import { routes, type Locale } from "../../i18n/ui";
 
 interface Props {
@@ -13,11 +13,41 @@ interface Props {
 const { locale } = Astro.props;
 const home = await getPage("home");
 const hero = home.hero;
-const image = photo("afpi-vida", "talkshow-wide");
+
+/* Photo slots live in the component (see docs/pages-cms.md); each frame's
+   caption + alt text comes from `hero.slides`, so editors can swap them
+   without a deploy. An empty or partial block falls back to these slots,
+   and extra CMS slides are honoured. */
+const slotPicks = [
+  { slug: "afpi-vida", key: "talkshow-wide" },
+  { slug: "botasupal", key: "13-audience" },
+  { slug: "afpi-vida", key: "audience-landscape" },
+  { slug: "botasupal", key: "04-signed-raised" },
+  { slug: "botasupal", key: "03-signing-group" },
+];
+const cmsSlides = Array.isArray(hero.slides) ? hero.slides : [];
+const frames: HeroSlide[] = Array.from(
+  { length: Math.max(slotPicks.length, cmsSlides.length) },
+  (_, i) => {
+    const cms = cmsSlides[i];
+    const slot = slotPicks[i] ?? slotPicks[0]!;
+    return {
+      src: resolveImage(cms?.image) ?? photo(slot.slug, slot.key)!,
+      alt: cms?.visualAlt?.[locale] ?? hero.visualAlt[locale],
+      kicker: cms?.kicker?.[locale] ?? "",
+    };
+  },
+);
+const still = photo("afpi-vida", "talkshow-wide");
 ---
 
-<MediaHero src={image!} alt={hero.visualAlt[locale]}>
-  <div class="max-w-4xl">
+<MediaHero
+  src={still!}
+  alt={hero.visualAlt[locale]}
+  slides={frames}
+  locale={locale}
+>
+  <div class="max-w-4xl" data-enter>
     <p class="eyebrow text-gold-soft">{hero.eyebrow}</p>
     <h1 class="display-1 mt-6 text-[clamp(2.5rem,7vw,5.4rem)] text-balance">
       {hero.titlePre[locale]}

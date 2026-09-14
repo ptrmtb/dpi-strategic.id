@@ -51,6 +51,14 @@ const ogLocale = locale === "id" ? "id_ID" : "en_US";
       name="generator"
       content={Astro.generator}
     />
+    {
+      /* Set before first paint so the JS-driven reveals ([data-reveal] in
+         global.css) only hide content when there is a script to show it
+         again. Without JS the frames simply render in place. */
+    }
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
     <title>{title}</title>
     <meta
       name="description"
@@ -154,6 +162,42 @@ const ogLocale = locale === "id" ? "id_ID" : "en_US";
         easing: "ease-out-cubic",
         disable: prefersReduced,
       });
+    </script>
+
+    <script>
+      /* Scroll reveal — adds .is-revealed once so the clip-path entrance
+         in global.css can unroll a [data-reveal] frame (full-bleed work
+         chapters). Fires once per element; skipped for reduced-motion.
+
+         NOTE: threshold MUST stay 0. A frame is clipped to nothing until
+         it is revealed, and `clip-path` pins intersectionRatio at 0 — so
+         any threshold above 0 can never be met and the frame would stay
+         invisible forever. With threshold 0 the observer fires on the
+         isIntersecting flag, which is unaffected by the clip. The
+         negative bottom margin is what delays the cue until the frame is
+         properly in view. */
+      const revealFrames =
+        document.querySelectorAll<HTMLElement>("[data-reveal]");
+      if (revealFrames.length) {
+        const calm = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        if (calm || !("IntersectionObserver" in window)) {
+          revealFrames.forEach((el) => el.classList.add("is-revealed"));
+        } else {
+          const revealObserver = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add("is-revealed");
+                revealObserver.unobserve(entry.target);
+              }
+            },
+            { rootMargin: "0px 0px -12% 0px", threshold: 0 },
+          );
+          revealFrames.forEach((el) => revealObserver.observe(el));
+        }
+      }
     </script>
 
     <script>

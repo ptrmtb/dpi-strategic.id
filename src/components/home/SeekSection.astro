@@ -41,7 +41,11 @@ const s = home.seek;
     >
       {
         s.steps.map((st, i) => (
-          <li class="bg-navy p-8 hover:bg-amber-50 group transition-colors ease-in duration-300">
+          <li
+            class="bg-navy p-8 hover:bg-amber-50 group transition-colors ease-in duration-300"
+            data-aos="fade-up"
+            data-aos-delay={i * 90}
+          >
             <p class="font-display text-3xl text-yellow">0{i + 1}</p>
             <p class="mt-5 font-display text-xl text-white group-hover:text-black">
               {st.name[locale]}

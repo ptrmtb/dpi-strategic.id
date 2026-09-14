@@ -27,7 +27,7 @@ editing those files — no Git or code required.
 | --------------------- | ----------------------------------------- | --------------------------------------- |
 | **Portfolio**         | `src/content/cases/*.json`                | Add, edit, reorder and illustrate cases |
 | **Service pages**     | `src/content/services/*.json`             | The four sub-brand pages                |
-| **Page copy → Home**  | `src/content/pages/home.json`             | Hero, about, services, SEEK, FAQ, CTA…  |
+| **Page copy → Home**  | `src/content/pages/home.json`             | Hero (+ hero slides), about, services, SEEK, FAQ, CTA… |
 | **Page copy → Editorial bands** | `src/content/pages/editorial.json` | Home bands + the work/contact headings  |
 | **Page copy → Contact / Work** | `src/content/pages/{contact,work}.json` | |
 | **Case photos**       | `src/media/cases/**`                      | Uploaded through image fields           |
@@ -60,6 +60,22 @@ English is written to read natively — it is never a word-by-word translation.
 5. Real cases you are still writing: set **Copy state** to `mock`; switch it to
    `final` once the client approves the text.
 
+### The home hero slides
+
+The opening on `/` (and `/en/`) rotates through a set of frames, crossfading
+one into the next every ~5.5s.
+
+1. Page copy → **Home** → **Hero** → **Hero slides**.
+2. Each entry has an **Image**, an **Alt text** pair and a **Caption** pair.
+3. The **caption** is the short line in the top-right of the hero
+   (e.g. "VIDA × AFPI · Talkshow & industry panel"). It crossfades with the
+   frame — keep it to roughly 40 characters so it stays on one or two lines.
+4. **Order matters** — the first slide is also what search engines and social
+   previews see, so put the strongest (and lightest) image first.
+5. Two or more entries turn the carousel on; **one or zero** falls back to the
+   single still frame built into the component. Visitors who prefer reduced
+   motion get slide 1 only, with manual controls.
+
 ### Uploading images
 
 - Case photos go to **`src/media/cases/<case-folder>/`**. The **Cover image**
@@ -74,8 +90,10 @@ These are intentionally kept in code for now and are the natural next step:
 
 - **Navigation, footer and contact-form chrome** — `src/i18n/ui.ts`
   (the contact form reads its labels in the browser, so it stays in code).
-- **Section photo slots** — which photo fills a given hero/band is chosen in
-  the components (e.g. `photo("afpi-vida", "talkshow-wide")`).
+- **Section photo slots** — which photo fills a given band is chosen in
+  the components (e.g. `photo("afpi-vida", "talkshow-wide")`). The **home hero
+  is the exception** … it reads its frames from `hero.slides` (see above),
+  falling back to the slots in `HeroSection.astro`.
 - **Contact details** (email / WhatsApp / Instagram) — `src/i18n/ui.ts`.
 
 ## For developers

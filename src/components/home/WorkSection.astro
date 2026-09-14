@@ -41,6 +41,7 @@ const chapters = await getRealCases();
         <a
           href={caseHref(locale, c)}
           class="group relative block h-[64vh] min-h-[420px] overflow-hidden"
+          data-reveal
         >
           <Image
             src={resolveImage(c.image)!}

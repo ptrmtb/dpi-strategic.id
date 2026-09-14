@@ -21,14 +21,63 @@
       "id": "Lihat karya kami",
       "en": "See our work"
     },
-    "chipTitle": {
-      "id": "Satu tim akuntabel",
-      "en": "One accountable team"
-    },
-    "chipSub": {
-      "id": "dari strategi ke showtime",
-      "en": "from strategy to showtime"
-    },
+    "slides": [
+      {
+        "image": "/media/cases/afpi-vida/04-talkshow-wide.jpg",
+        "visualAlt": {
+          "id": "Sesi talkshow VIDA × AFPI Lending Day dengan panelis di atas panggung.",
+          "en": "The VIDA × AFPI Lending Day talkshow with panellists on stage."
+        },
+        "kicker": {
+          "id": "VIDA × AFPI · Talkshow & panel industri",
+          "en": "VIDA × AFPI · Talkshow & industry panel"
+        }
+      },
+      {
+        "image": "/media/cases/botasupal/13-audience.jpg",
+        "visualAlt": {
+          "id": "Audiens forum BOTASUPAL Bank Indonesia Kaltara memenuhi ruangan.",
+          "en": "Attendees fill the room at the BOTASUPAL Bank Indonesia Kaltara forum."
+        },
+        "kicker": {
+          "id": "BOTASUPAL · Forum Bank Indonesia Kaltara",
+          "en": "BOTASUPAL · Bank Indonesia Kaltara forum"
+        }
+      },
+      {
+        "image": "/media/cases/afpi-vida/08-audience-landscape.jpg",
+        "visualAlt": {
+          "id": "Peserta menyimak sesi dari barisan audiens Lending Day.",
+          "en": "Attendees watch a session from the Lending Day audience."
+        },
+        "kicker": {
+          "id": "Lending Day · Dari panggung ke audiens",
+          "en": "Lending Day · From stage to audience"
+        }
+      },
+      {
+        "image": "/media/cases/botasupal/04-signed-raised.jpg",
+        "visualAlt": {
+          "id": "Perwakilan kedua pihak mengangkat dokumen kerja sama yang telah ditandatangani.",
+          "en": "Representatives from both sides raise the signed partnership document."
+        },
+        "kicker": {
+          "id": "BOTASUPAL · Momen penandatanganan",
+          "en": "BOTASUPAL · The signing moment"
+        }
+      },
+      {
+        "image": "/media/cases/botasupal/03-signing-group.jpg",
+        "visualAlt": {
+          "id": "Foto bersama setelah penandatanganan kerja sama BOTASUPAL.",
+          "en": "A group photo after the BOTASUPAL partnership signing."
+        },
+        "kicker": {
+          "id": "BOTASUPAL · Satu tim, satu komitmen",
+          "en": "BOTASUPAL · One team, one commitment"
+        }
+      }
+    ],
     "visualAlt": {
       "id": "Suasana acara korporat diatoer — panggung, pencahayaan, dan audiens.",
       "en": "A diatoer corporate event — stage, lighting, and audience."

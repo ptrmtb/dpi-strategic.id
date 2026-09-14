@@ -65,7 +65,7 @@ components:
         [arrow-left, arrow-right, arrow-up-right, check, chevron-down,
          chevron-right, close, menu, eye, mail, phone, map-pin, calendar,
          building, users, spark, target, layers, cube, lightbulb, heart,
-         globe, message, play, send, shield, instagram]
+         globe, message, play, pause, send, shield, instagram]
 
   # Internal page link (mirrors RouteKey).
   route:
@@ -325,9 +325,21 @@ content:
               - { name: lead, label: Lead, component: biText }
               - { name: ctaPrimary, label: Primary button, component: bi }
               - { name: ctaSecondary, label: Secondary button, component: bi }
-              - { name: chipTitle, label: Chip title, component: bi }
-              - { name: chipSub, label: Chip subtitle, component: bi }
-              - { name: visualAlt, label: Alt text, component: bi }
+              # The opening rotates through these frames. Caption + alt text
+              # are edited here; leaving the list empty falls back to the
+              # frames built into HeroSection.astro.
+              - name: slides
+                label: Hero slides (2+ rotate automatically)
+                type: object
+                list: true
+                fields:
+                  - name: image
+                    label: Image
+                    type: image
+                    options: { media: cases, rename: safe }
+                  - { name: visualAlt, label: Alt text, component: bi }
+                  - { name: kicker, label: Caption (rotates with the frame), component: bi }
+              - { name: visualAlt, label: Alt text (fallback), component: bi }
           - name: trust
             label: Trust stats
             type: object
