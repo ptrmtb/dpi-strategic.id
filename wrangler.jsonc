@@ -6,6 +6,10 @@
   },
 "routes": [
     {
+      "pattern": "dpi-strategic.id",
+      "custom_domain": true
+    },
+    {
       "pattern": "staging.dpi-strategic.id",
       "custom_domain": true
     }
