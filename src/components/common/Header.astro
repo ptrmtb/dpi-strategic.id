@@ -30,13 +30,15 @@ const linkCls =
 const linkActive =
   "opacity-100 underline decoration-yellow decoration-1 underline-offset-[6px]";
 
-const idHref = locale === "id" ? routes.id[routeKey] : (altHref ?? routes.id[routeKey]);
-const enHref = locale === "en" ? routes.en[routeKey] : (altHref ?? routes.en[routeKey]);
+const idHref =
+  locale === "id" ? routes.id[routeKey] : (altHref ?? routes.id[routeKey]);
+const enHref =
+  locale === "en" ? routes.en[routeKey] : (altHref ?? routes.en[routeKey]);
 ---
 
 <header
   id="site-header"
-  class="site-header fixed inset-x-0 top-0 z-50"
+  class="site-header fixed inset-x-0 top-0 z-50 transition-colors duration-150 ease-in"
   data-header
 >
   <div class="shell flex h-20 items-center justify-between gap-6">
@@ -55,7 +57,10 @@ const enHref = locale === "en" ? routes.en[routeKey] : (altHref ?? routes.en[rou
       {
         t.nav.map((item) =>
           item.children ? (
-            <div class="relative" data-dropdown>
+            <div
+              class="relative"
+              data-dropdown
+            >
               <button
                 type="button"
                 class:list={[linkCls, "inline-flex items-center gap-1.5"]}
@@ -64,7 +69,11 @@ const enHref = locale === "en" ? routes.en[routeKey] : (altHref ?? routes.en[rou
                 data-dropdown-toggle
               >
                 {item.label}
-                <Icon name="chevron-down" size={14} sw={2} />
+                <Icon
+                  name="chevron-down"
+                  size={14}
+                  sw={2}
+                />
               </button>
               <div
                 class="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-4 opacity-0 transition-all duration-200"
@@ -149,8 +158,20 @@ const enHref = locale === "en" ? routes.en[routeKey] : (altHref ?? routes.en[rou
         data-open-label={t.openMenu}
         data-close-label={t.closeMenu}
       >
-        <span id="icon-open"><Icon name="menu" size={22} /></span>
-        <span id="icon-close" class="hidden"><Icon name="close" size={22} /></span>
+        <span id="icon-open"
+          ><Icon
+            name="menu"
+            size={22}
+          /></span
+        >
+        <span
+          id="icon-close"
+          class="hidden"
+          ><Icon
+            name="close"
+            size={22}
+          /></span
+        >
       </button>
     </div>
   </div>
@@ -172,7 +193,10 @@ const enHref = locale === "en" ? routes.en[routeKey] : (altHref ?? routes.en[rou
           <details class="border-b border-white/10">
             <summary class="flex cursor-pointer list-none items-center justify-between py-5 font-display text-2xl">
               {item.label}
-              <Icon name="chevron-down" size={18} />
+              <Icon
+                name="chevron-down"
+                size={18}
+              />
             </summary>
             <ul class="pb-3">
               {item.children.map((c) => (
@@ -218,7 +242,9 @@ const enHref = locale === "en" ? routes.en[routeKey] : (altHref ?? routes.en[rou
   window.addEventListener("scroll", onScroll, { passive: true });
 
   document.querySelectorAll<HTMLElement>("[data-dropdown]").forEach((dd) => {
-    const toggle = dd.querySelector<HTMLButtonElement>("[data-dropdown-toggle]");
+    const toggle = dd.querySelector<HTMLButtonElement>(
+      "[data-dropdown-toggle]",
+    );
     const panel = dd.querySelector<HTMLElement>("[data-dropdown-panel]");
     if (!toggle || !panel) return;
     const open = (v: boolean) => {
@@ -245,7 +271,9 @@ const enHref = locale === "en" ? routes.en[routeKey] : (altHref ?? routes.en[rou
       mtoggle.setAttribute("aria-expanded", String(o));
       mtoggle.setAttribute(
         "aria-label",
-        o ? (mtoggle.dataset.closeLabel ?? "") : (mtoggle.dataset.openLabel ?? ""),
+        o
+          ? (mtoggle.dataset.closeLabel ?? "")
+          : (mtoggle.dataset.openLabel ?? ""),
       );
       menu.classList.toggle("hidden", !o);
       menu.setAttribute("aria-hidden", String(!o));
