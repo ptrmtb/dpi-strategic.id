@@ -31,7 +31,7 @@ const filters: { key: CaseTag | "all"; label: string }[] = [
   { key: "all", label: w.all[locale] },
   ...caseLabels(locale).map((f) => ({ key: f.tag, label: f.label })),
 ];
-const hero = photo("afpi-vida", "04-talkshow-wide");
+const hero = photo("afpi-vida", "talkshow-wide");
 ---
 
 <MediaHero short src={hero!} alt={w.title[locale]}>

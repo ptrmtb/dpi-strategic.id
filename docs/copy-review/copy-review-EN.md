@@ -17,7 +17,6 @@ order it appears on the site. The Indonesian version is a separate document
 > **Markers used:**
 >
 > - Text in _italic quotes_ = part of a heading rendered with a distinct accent on the site.
-> - `+__` = placeholder figure awaiting real data (see Appendix A).
 > - All case-study copy is **illustrative for now** (see Appendix A).
 
 ---
@@ -60,7 +59,6 @@ order it appears on the site. The Indonesian version is a separate document
 | Figure | Label                                                   |
 | ------ | ------------------------------------------------------- |
 | 1      | Accountable team — strategy to showtime                 |
-| `+__`  | Events delivered _(placeholder — awaiting real figure)_ |
 | 4      | Service lines, one partner                              |
 
 ### 2.3 About — _One group, three capabilities, one standard._
@@ -512,10 +510,9 @@ Cards show: category label · client · location · event type · objective · _
 
 Awaiting real data before full launch:
 
-1. **Event count (Home trust stats):** `+__` for "Events delivered".
-2. **Case-study photos:** none of the six case cards has a real photo yet — they currently render as branded tiles. Each case has photo direction ready (e.g. "Wide shot, stage + crowd mid-moment.").
-3. **Case content is illustrative:** the clients, figures, and metrics in Section 4 are _format examples_ (clients are anonymized) for review — not claims of real client work. As projects get documented, cards will be swapped for real case studies (photo + metric + client quote).
-4. **"Privacy Policy"** in the footer links to a policy page that has not been created yet.
+1. **Case-study photos:** none of the six case cards has a real photo yet — they currently render as branded tiles. Each case has photo direction ready (e.g. "Wide shot, stage + crowd mid-moment.").
+2. **Case content is illustrative:** the clients, figures, and metrics in Section 4 are _format examples_ (clients are anonymized) for review — not claims of real client work. As projects get documented, cards will be swapped for real case studies (photo + metric + client quote).
+3. **"Privacy Policy"** in the footer links to a policy page that has not been created yet.
 
 ## Appendix B — Service page meta (SEO titles & descriptions)
 

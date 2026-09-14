@@ -21,7 +21,8 @@ const entries = Object.entries(files)
 
 /** slug → images, in filename order. */
 const bySlug: Record<string, ImageMetadata[]> = {};
-/** slug → short key → image (key = filename minus "NN-" prefix/extension). */
+/** slug → short key → image (key = filename minus "NN-" prefix/extension).
+ *  Lookups strip the prefix, so "04-talkshow-wide" also matches. */
 const keyBySlug: Record<string, Record<string, ImageMetadata>> = {};
 /** CMS media path ("/media/cases/…") → image, for collection-driven cases. */
 const byPath: Record<string, ImageMetadata> = {};
@@ -59,12 +60,23 @@ export function getCaseCover(slug: string): ImageMetadata | undefined {
   return bySlug[slug]?.[0];
 }
 
-/** One photo by short key, e.g. getCaseImage("afpi-vida", "talkshow-wide"). */
+/**
+ * One photo by short key, e.g. getCaseImage("afpi-vida", "talkshow-wide").
+ * The zero-padded gallery-order prefix is optional — "04-talkshow-wide"
+ * resolves to the same file — so a prefixed key can never silently fall
+ * through to the case cover. A miss is reported in dev instead.
+ */
 export function getCaseImage(
   slug: string,
   key: string,
 ): ImageMetadata | undefined {
-  return keyBySlug[slug]?.[key];
+  const hit = keyBySlug[slug]?.[key.replace(/^\d+-/, "")];
+  if (!hit && import.meta.env.DEV) {
+    console.warn(
+      `[caseMedia] no photo "${key}" in "${slug}" — check the key or the filename.`,
+    );
+  }
+  return hit;
 }
 
 /** Every case photo, in case then filename order (strips / collage). */

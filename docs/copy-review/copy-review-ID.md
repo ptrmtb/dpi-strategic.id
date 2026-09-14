@@ -18,7 +18,6 @@ terpisah (`copy-review-EN.md`).
 > **Penanda yang dipakai:**
 >
 > - Teks dalam _tanda kutip miring_ = bagian judul yang ditampilkan dengan aksen berbeda di situs.
-> - `+__` = placeholder angka yang menunggu data riil (lihat Lampiran A).
 > - Semua teks studi kasus bersifat **ilustratif sementara** (lihat Lampiran A).
 
 ---
@@ -61,7 +60,6 @@ terpisah (`copy-review-EN.md`).
 | Angka | Label                                                             |
 | ----- | ----------------------------------------------------------------- |
 | 1     | Tim akuntabel — strategi hingga hari-H                            |
-| `+__` | Acara telah diselenggarakan _(placeholder — menunggu angka riil)_ |
 | 4     | Lini layanan, satu partner                                        |
 
 ### 2.3 Tentang — _Satu grup, tiga kemampuan, satu standar._
@@ -513,10 +511,9 @@ Kartu menampilkan: label kategori · klien · lokasi · jenis acara · tujuan ·
 
 Yang masih menunggu data riil sebelum situs diluncurkan penuh:
 
-1. **Angka acara (statistik Beranda):** nilai `+__` untuk "Acara telah diselenggarakan".
-2. **Foto studi kasus:** keenam kartu kasus belum punya foto asli — kini dirender sebagai tile bermerek. Setiap kasus sudah punya arahan foto (mis. "Wide shot panggung + kerumunan di tengah momen.").
-3. **Konten kasus bersifat ilustratif:** angka, klien, dan metrik pada Bagian 4 adalah _contoh format_ (klien diberi nama samaran) untuk direview — bukan klaim pekerjaan nyata. Saat proyek terdokumentasi, kartu diganti studi kasus riil (foto + metrik + kutipan klien).
-4. **Teks "Kebijakan Privasi"** di footer terhubung ke halaman kebijakan yang belum dibuat.
+1. **Foto studi kasus:** keenam kartu kasus belum punya foto asli — kini dirender sebagai tile bermerek. Setiap kasus sudah punya arahan foto (mis. "Wide shot panggung + kerumunan di tengah momen.").
+2. **Konten kasus bersifat ilustratif:** angka, klien, dan metrik pada Bagian 4 adalah _contoh format_ (klien diberi nama samaran) untuk direview — bukan klaim pekerjaan nyata. Saat proyek terdokumentasi, kartu diganti studi kasus riil (foto + metrik + kutipan klien).
+3. **Teks "Kebijakan Privasi"** di footer terhubung ke halaman kebijakan yang belum dibuat.
 
 ## Lampiran B — Meta halaman layanan (judul & deskripsi SEO)
 

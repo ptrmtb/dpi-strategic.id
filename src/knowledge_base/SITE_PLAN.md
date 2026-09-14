@@ -47,7 +47,7 @@
 
 - Transparent/vector logo (both files are JPG with baked backgrounds) + sub-brand logos — do they exist?
 - Contact email / WhatsApp number / socials for footer + form destination. Answer: operations@dpi-strategic.id and 081218966916 for WhatsApp number, the IG is @diatoerproject.id
-- Real stat-band numbers (v1 ships with `+__` placeholders).
+- ~~Real stat-band numbers~~ — resolved: the "Events delivered" figure was dropped rather than shipped as a `+__` placeholder. The band now carries two stats (1 accountable team · 4 service lines); a real count can be added again via Pages CMS.
 - Form backend preference: email-only (mailto/Formspree), WhatsApp deep-link, or proper endpoint later? Answer: WhatsApp deep-link
 
 ## IA v2 — media-first rebuild (2026)

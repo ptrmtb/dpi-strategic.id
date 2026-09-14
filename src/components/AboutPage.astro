@@ -26,8 +26,8 @@ const ctaTitle = {
   id: "Mari bangun acara berikutnya bersama kami.",
   en: "Let’s build your next event together.",
 }[locale];
-const heroImg = photo("botasupal", "14-group-day1");
-const breakImg = photo("afpi-vida", "05-speaker");
+const heroImg = photo("botasupal", "group-day1");
+const breakImg = photo("afpi-vida", "speaker");
 ---
 
 <MediaHero src={heroImg!} alt={a.visualAlt[locale]}>
@@ -141,7 +141,7 @@ const breakImg = photo("afpi-vida", "05-speaker");
 </section>
 
 <section class="border-y border-hairline bg-white">
-  <dl class="shell grid gap-10 py-16 sm:grid-cols-3 sm:py-20">
+  <dl class="shell grid gap-10 py-16 sm:grid-cols-2 sm:py-20">
     {
       trust.stats.map((s) => (
         <div>

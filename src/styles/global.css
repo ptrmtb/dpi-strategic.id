@@ -390,3 +390,35 @@
 		}
 	}
 }
+
+/* ---- Short viewports (≤700px tall) -----------------------------
+   Small laptops (minus browser chrome) and short phones: the hero's
+   rail + copy can outgrow the viewport, which pushes the primary CTA
+   off the first screen. Tighten the opening there only.
+
+   Deliberately OUTSIDE Tailwind's layers — not an oversight. A later
+   cascade layer beats an earlier one *regardless of selector
+   specificity*, so inside `@layer components` every declaration below
+   would lose to the `pt-24`/`pb-16`/`mt-6` utilities it corrects.
+   Unlayered rules outrank all layers, which is why none of this needs
+   `!important`. */
+@media (max-height: 700px) {
+	.hero-rail {
+		padding-top: 3.5rem;
+	}
+	.hero-copy {
+		padding-bottom: 2.5rem;
+	}
+	.hero-copy .hero-title {
+		margin-top: 1rem;
+	}
+	.hero-copy .hero-lead {
+		margin-top: 1.25rem;
+		font-size: 1rem;
+		line-height: 1.4;
+	}
+	.hero-copy .hero-cta {
+		margin-top: 1.5rem;
+		row-gap: 0.75rem;
+	}
+}
