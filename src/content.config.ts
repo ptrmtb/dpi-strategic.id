@@ -8,9 +8,9 @@
 
    Pages CMS maps these files 1:1 via ./.pages.yml.
    ============================================================ */
-import { defineCollection } from "astro:content";
-import { z } from "astro/zod";
 import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+import { defineCollection } from "astro:content";
 
 /* ---- Shared validators ------------------------------------- */
 
@@ -68,7 +68,12 @@ const route = z.enum([
 ]);
 
 /** Mirrors CaseTag in src/data/portfolio.ts. */
-const tag = z.enum(["kerja", "strategic", "personal", "production"]);
+const tag = z.enum([
+  "kerja",
+  "dpi_strategic_and_production",
+  "personal",
+  "production",
+]);
 
 /** Mirrors TileTone in src/components/common/BrandTile.astro. */
 const tone = z.enum(["navy", "blue", "amber", "sun"]);

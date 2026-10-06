@@ -17,9 +17,13 @@
 
 import type { CollectionEntry } from "astro:content";
 import type { Locale } from "../i18n/ui";
-import { routes, caseDetailRoute } from "../i18n/ui";
+import { caseDetailRoute, routes } from "../i18n/ui";
 
-export type CaseTag = "kerja" | "strategic" | "personal" | "production";
+export type CaseTag =
+  | "kerja"
+  | "dpi_strategic_and_production"
+  | "personal"
+  | "production";
 export type CaseStatus = "real" | "placeholder";
 /** Copy approval state for a real case ("mock" = stand-in text). */
 export type CopyStatus = "mock" | "final";
@@ -33,7 +37,10 @@ export type PortfolioCase = CollectionEntry<"cases">["data"];
 
 export const tagLabel: Record<CaseTag, { id: string; en: string }> = {
   kerja: { id: "Kerja", en: "Corporate" },
-  strategic: { id: "Strategic", en: "Strategic" },
+  dpi_strategic_and_production: {
+    id: "DPI Strategic & DPI Production",
+    en: "DPI Strategic & DPI Production",
+  },
   personal: { id: "Personal", en: "Personal" },
   production: { id: "Production", en: "Production" },
 };

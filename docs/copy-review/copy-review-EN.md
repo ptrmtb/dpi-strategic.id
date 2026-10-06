@@ -31,7 +31,7 @@ order it appears on the site. The Indonesian version is a separate document
   - Process → link to the Process section on Home
   - Work → Portfolio page
   - Contact → Contact page
-- **Header button:** "Plan your event"
+- **Header button:** "Let's Connect"
 
 ### 1.2 Footer (every page)
 
@@ -39,7 +39,7 @@ order it appears on the site. The Indonesian version is a separate document
 - **Column titles:** "Explore" · "Services" · "Contact"
 - **Sub-brand list title:** "Our sub-brands" (links: DPI Strategic, Diatoer Kerja, Diatoer Personal, Diatoer Production)
 - **Bottom row:** "© 2026 Diatoer Project Indonesia. All rights reserved." · "Privacy Policy"
-- **Footer contact:** WhatsApp +62 812-1896-6916 · operations@dpi-strategic.id · @diatoerproject.id
+- **Footer contact:** WhatsApp +62 812-1896-6916 · bd@dpi-strategic.id · @diatoerproject.id
 
 ---
 
@@ -50,16 +50,16 @@ order it appears on the site. The Indonesian version is a separate document
 - **Kicker:** Strategic Event & Market Activation Partner
 - **Headline:** "From first idea to _final applause._"
 - **Paragraph:** "One partner end to end — strategy, in-house production, and day-of delivery. One accountable team that keeps your budget and goals aligned, from first brief to final applause."
-- **Primary button:** "Plan your event"
+- **Primary button:** "Let's Connect"
 - **Secondary button:** "See our work"
 - **Small card:** "One accountable team — from strategy to showtime"
 
 ### 2.2 Trust stats
 
-| Figure | Label                                                   |
-| ------ | ------------------------------------------------------- |
-| 1      | Accountable team — strategy to showtime                 |
-| 4      | Service lines, one partner                              |
+| Figure | Label                                   |
+| ------ | --------------------------------------- |
+| 1      | Accountable team — strategy to showtime |
+| 4      | Service lines, one partner              |
 
 ### 2.3 About — _One group, three capabilities, one standard._
 
@@ -218,7 +218,7 @@ never word-by-word translations.
 - Headline: "Corporate events that _deliver._"
 - Paragraph: "Product launches, summits, internal townhalls, or roadshows — one team crafts the message, builds the stage, and runs show day. Your budget is aimed fully at the business outcome."
 - Quick points: Launches · summits · internal | Jakarta + nationwide | 6–12 week planning window
-- Button: "Plan your event" · secondary link "See related work"
+- Button: "Let's Connect" · secondary link "See related work"
 
 **Why diatoer — _Three layers of craft, one team._**
 "Strategy, production, and execution work as a single entity — so message, stage, and logistics stay aligned from the first brief."
@@ -253,7 +253,7 @@ Note: "Phases flex around your calendar — a milestone timeline is sent right a
 "Six case studies stand in as examples — your real work can be the next one." · Button: "All corporate work"
 
 **CTA — _Let’s design an event that delivers._**
-"The first reply lands within one business day on WhatsApp — approach summary, team structure, and a transparent estimate." · Button: "Plan your event"
+"The first reply lands within one business day on WhatsApp — approach summary, team structure, and a transparent estimate." · Button: "Let's Connect"
 
 ### 3.2 DPI Strategic — Market entry (`/en/market-entry`)
 
@@ -473,7 +473,7 @@ Cards show: category label · client · location · event type · objective · _
 ### 5.3 Direct channels — _Prefer to reach out directly?_
 
 - **WhatsApp:** +62 812-1896-6916
-- **Email:** operations@dpi-strategic.id
+- **Email:** bd@dpi-strategic.id
 - **Instagram:** @diatoerproject.id
 - Note: "Tell us briefly what you need — our team is ready to help."
 

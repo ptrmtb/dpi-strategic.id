@@ -1,6 +1,6 @@
 {
   "route": "market-entry",
-  "tag": "strategic",
+  "tag": "dpi_strategic_and_production",
   "tipe": "market-entry",
   "brand": {
     "id": "DPI Strategic",
@@ -64,7 +64,7 @@
       "id": "Lihat studi kasus",
       "en": "See the case study"
     },
-    "tileGlyph": "Strategic",
+    "tileGlyph": "DPI Strategic & DPI Production",
     "tileIndex": "01",
     "tileIcon": "target",
     "tileTone": "navy",

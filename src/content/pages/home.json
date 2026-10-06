@@ -15,7 +15,7 @@
     },
     "ctaPrimary": {
       "id": "Rencanakan acara Anda",
-      "en": "Plan your event"
+      "en": "Let's Connect"
     },
     "ctaSecondary": {
       "id": "Lihat karya kami",
@@ -322,8 +322,8 @@
   },
   "seek": {
     "eyebrow": {
-      "id": "Proses",
-      "en": "Process"
+      "id": "Core Value",
+      "en": "Core Value"
     },
     "title": {
       "id": "SEEK — Anda selalu tahu",

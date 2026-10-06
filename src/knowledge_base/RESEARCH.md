@@ -159,7 +159,7 @@ Primary audience: corporate teams planning an event (Market C). The hero speaks 
 
 Why this order: promise (hero) → credible setup (about + trust strip) → prove capability (process + why us) → show evidence (portfolio) → catch everyone else (segmented paths) → remove doubts (FAQ) → convert (contact).
 
-1. Nav + Hero — value promise for corporate event planners + ONE primary CTA ("Plan your event"). Trust strip below: placeholder stats (one accountable team · in-house production · +\_\_ events).
+1. Nav + Hero — value promise for corporate event planners + ONE primary CTA ("Let's Connect"). Trust strip below: placeholder stats (one accountable team · in-house production · +\_\_ events).
 2. About — who the group is + vertical integration (advisory → execution → production). Short and credible.
 3. Services / Pillars — DPI Strategic, Diatoer Kerja, Diatoer Production (+ Diatoer Personal as a lighter card). Each: one-line promise, 3–4 features, its own "learn more" path.
 4. Process — SEEK (See, Empathize, Elevate, Katalyze) as a 4-step timeline. Purpose: "you will always know the next step" = risk reduction.
@@ -195,7 +195,7 @@ Why this order: promise (hero) → credible setup (about + trust strip) → prov
     Warm but professional (decided): friendly plain language, zero jargon, zero corporate filler.
     Language (DECIDED): BILINGUAL, INDONESIAN-PRIMARY. Default routes serve Bahasa Indonesia; English is the secondary locale (needed for Market A foreign entrants). Every page ships ID-first with an EN variant; EN copy should read natively, not word-by-word translated. Keyword sets above apply per locale — ID set to research (e.g. "event organizer Jakarta", "jasa event korporat", "wedding organizer Jakarta", "konsultan market entry Indonesia").
     What should the CTA say? (DECIDED: segmented per audience, one primary; ID-primary / EN-secondary)
-    Primary hero CTA (Market C / corporate events): ID "Rencanakan acara Anda" / EN "Plan your event"
+    Primary hero CTA (Market C / corporate events): ID "Rencanakan acara Anda" / EN "Let's Connect"
     Segmented CTAs further down the page:
     Market A & B → DPI Strategic: ID "Konsultasi market entry" / EN "Talk to the market-entry team"
     Market D → Diatoer Personal: ID "Wujudkan acara impian" / EN "Plan your celebration"

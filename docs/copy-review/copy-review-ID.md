@@ -40,7 +40,7 @@ terpisah (`copy-review-EN.md`).
 - **Judul kolom:** "Jelajahi" · "Layanan" · "Kontak"
 - **Judul daftar sub-brand:** "Sub-brand kami" (tautan: DPI Strategic, Diatoer Kerja, Diatoer Personal, Diatoer Production)
 - **Baris bawah:** "© 2026 Diatoer Project Indonesia. Hak cipta dilindungi." · "Kebijakan Privasi"
-- **Kontak di footer:** WhatsApp +62 812-1896-6916 · operations@dpi-strategic.id · @diatoerproject.id
+- **Kontak di footer:** WhatsApp +62 812-1896-6916 · bd@dpi-strategic.id · @diatoerproject.id
 
 ---
 
@@ -57,10 +57,10 @@ terpisah (`copy-review-EN.md`).
 
 ### 2.2 Statistik kepercayaan
 
-| Angka | Label                                                             |
-| ----- | ----------------------------------------------------------------- |
-| 1     | Tim akuntabel — strategi hingga hari-H                            |
-| 4     | Lini layanan, satu partner                                        |
+| Angka | Label                                  |
+| ----- | -------------------------------------- |
+| 1     | Tim akuntabel — strategi hingga hari-H |
+| 4     | Lini layanan, satu partner             |
 
 ### 2.3 Tentang — _Satu grup, tiga kemampuan, satu standar._
 
@@ -474,7 +474,7 @@ Kartu menampilkan: label kategori · klien · lokasi · jenis acara · tujuan ·
 ### 5.3 Kanal kontak langsung — _Lebih suka langsung?_
 
 - **WhatsApp:** +62 812-1896-6916
-- **Email:** operations@dpi-strategic.id
+- **Email:** bd@dpi-strategic.id
 - **Instagram:** @diatoerproject.id
 - Catatan: "Ceritakan kebutuhan singkat Anda — tim kami siap membantu."
 

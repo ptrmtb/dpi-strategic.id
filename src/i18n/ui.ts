@@ -77,7 +77,7 @@ export function localizedHref(routeKey: RouteKey, locale: Locale): string {
 
 /* ---- Contact constants (real, from SITE_PLAN answers) ---- */
 export const contact = {
-  email: "operations@dpi-strategic.id",
+  email: "bd@dpi-strategic.id",
   waDisplay: "+62 812-1896-6916",
   waIntl: "6281218966916",
   instagram: "@diatoerproject.id",
@@ -136,8 +136,9 @@ export const ui: Record<Locale, Ui> = {
     },
     nav: [
       { label: "Beranda", href: "/" },
+      { label: "Tentang", href: "/tentang" },
       {
-        label: "Layanan",
+        label: "DPI Strategic & DPI Production",
         children: [
           { label: "Acara Korporat", href: "/layanan/acara-korporat" },
           { label: "Market Entry", href: "/layanan/market-entry" },
@@ -146,7 +147,6 @@ export const ui: Record<Locale, Ui> = {
         ],
       },
       { label: "Karya", href: "/karya" },
-      { label: "Tentang", href: "/tentang" },
       { label: "Kontak", href: "/kontak" },
     ],
     navCta: "Rencanakan acara Anda",
@@ -178,8 +178,9 @@ export const ui: Record<Locale, Ui> = {
     },
     nav: [
       { label: "Home", href: "/en/" },
+      { label: "About", href: "/en/about" },
       {
-        label: "Services",
+        label: "DPI Strategic & DPI Production",
         children: [
           { label: "Corporate events", href: "/en/services/corporate-events" },
           { label: "Market entry", href: "/en/services/market-entry" },
@@ -188,10 +189,9 @@ export const ui: Record<Locale, Ui> = {
         ],
       },
       { label: "Work", href: "/en/work" },
-      { label: "About", href: "/en/about" },
       { label: "Contact", href: "/en/contact" },
     ],
-    navCta: "Plan your event",
+    navCta: "Let's Connect",
     footer: {
       about:
         "Diatoer Project Indonesia is a strategic partner for corporate events and market entry — strategy, in-house production, and flawless execution under one accountable team.",
