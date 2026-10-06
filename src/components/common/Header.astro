@@ -4,6 +4,8 @@
  * turns solid (paper + blur) once the page scrolls. Services is a
  * dropdown on desktop; the mobile menu is a navy overlay accordion.
  */
+import logoWhite from "../../assets/diatoer-logo-white.png";
+import logoBlue from "../../assets/diatoer-logo-blue.png";
 import Icon from "./Icon.astro";
 import { ui, routes, type Locale, type RouteKey } from "../../i18n/ui";
 
@@ -38,21 +40,34 @@ const enHref =
 
 <header
   id="site-header"
-  class="site-header fixed inset-x-0 top-0 z-50 transition-colors duration-150 ease-in"
+  class="site-header group fixed inset-x-0 top-0 z-50 transition-colors duration-150 ease-in"
   data-header
 >
-  <div class="shell flex h-20 items-center justify-between gap-6">
+  <div class="shell relative flex h-20 items-center justify-between gap-6">
     <a
       href={routes[locale].home}
-      class="font-display text-2xl font-semibold leading-none tracking-tight"
+      class="relative inline-flex h-20 aspect-9/2 items-center"
       aria-label={t.brand.name}
     >
-      diatoer<span class="text-yellow">.</span>
+      <img
+        src={logoWhite.src}
+        alt=""
+        width="144"
+        height="32"
+        class="logo-on-light absolute inset-0 h-full w-auto transition-opacity duration-150 ease-in group-data-solid:opacity-0"
+      />
+      <img
+        src={logoBlue.src}
+        alt=""
+        width="144"
+        height="32"
+        class="logo-on-dark absolute inset-0 h-full w-auto opacity-0 transition-opacity duration-150 ease-in group-data-solid:opacity-100"
+      />
     </a>
 
     <nav
       aria-label="Primary"
-      class="hidden items-center gap-8 lg:flex"
+      class="absolute left-1/2 -translate-x-1/2 hidden items-center gap-8 lg:flex"
     >
       {
         t.nav.map((item) =>
