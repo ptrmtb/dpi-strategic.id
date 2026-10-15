@@ -138,7 +138,7 @@ export const ui: Record<Locale, Ui> = {
       { label: "Beranda", href: "/" },
       { label: "Tentang", href: "/tentang" },
       {
-        label: "DPI Strategic & DPI Production",
+        label: "Layanan",
         children: [
           { label: "Acara Korporat", href: "/layanan/acara-korporat" },
           { label: "Market Entry", href: "/layanan/market-entry" },
@@ -180,7 +180,7 @@ export const ui: Record<Locale, Ui> = {
       { label: "Home", href: "/en/" },
       { label: "About", href: "/en/about" },
       {
-        label: "DPI Strategic & DPI Production",
+        label: "Services",
         children: [
           { label: "Corporate events", href: "/en/services/corporate-events" },
           { label: "Market entry", href: "/en/services/market-entry" },

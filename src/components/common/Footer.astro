@@ -1,15 +1,16 @@
 ---
 /** Footer — full-bleed navy footer with the big wordmark. */
-import Icon from "./Icon.astro";
+import logoWhite from "../../assets/diatoer-logo-white.png";
 import {
-  ui,
+  contact,
   routes,
   serviceKeys,
-  contact,
+  ui,
   waLink,
   type Locale,
   type RouteKey,
 } from "../../i18n/ui";
+import Icon from "./Icon.astro";
 
 interface Props {
   locale: Locale;
@@ -62,9 +63,19 @@ const socials = [
   <div class="shell py-20 md:py-24">
     <div class="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
       <div>
-        <p class="font-display text-4xl font-semibold leading-none tracking-tight">
-          diatoer<span class="text-yellow">.</span>
-        </p>
+        <a
+          href={routes[locale].home}
+          class="relative inline-flex h-20 aspect-9/2 items-center"
+          aria-label={t.brand.name}
+        >
+          <img
+            src={logoWhite.src}
+            alt=""
+            width="144"
+            height="32"
+            class="logo-on-light absolute inset-0 h-full w-auto transition-opacity duration-150 ease-in group-data-solid:opacity-0"
+          />
+        </a>
         <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
           {t.footer.about}
         </p>
@@ -75,11 +86,18 @@ const socials = [
                 <a
                   href={s.href}
                   target={s.href.startsWith("http") ? "_blank" : undefined}
-                  rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  rel={
+                    s.href.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
                   aria-label={s.label}
                   class="flex h-11 w-11 items-center justify-center border border-white/20 transition-colors hover:border-yellow hover:bg-yellow hover:text-navy"
                 >
-                  <Icon name={s.icon} size={18} />
+                  <Icon
+                    name={s.icon}
+                    size={18}
+                  />
                 </a>
               </li>
             ))
@@ -136,7 +154,9 @@ const socials = [
           </li>
           <li>
             <a
-              href={waLink("Halo diatoer! Saya ingin bertanya tentang layanan Anda.")}
+              href={waLink(
+                "Halo diatoer! Saya ingin bertanya tentang layanan Anda.",
+              )}
               target="_blank"
               rel="noopener noreferrer"
               class="transition-colors hover:text-yellow"
