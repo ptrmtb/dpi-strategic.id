@@ -214,7 +214,7 @@
           "id": "Jelajahi DPI Strategic",
           "en": "Explore DPI Strategic"
         },
-        "route": "market-entry"
+        "service": "market-entry"
       },
       {
         "icon": "building",
@@ -248,7 +248,7 @@
           "id": "Jelajahi Diatoer Kerja",
           "en": "Explore Diatoer Kerja"
         },
-        "route": "corporate"
+        "service": "corporate"
       },
       {
         "icon": "heart",
@@ -282,7 +282,7 @@
           "id": "Jelajahi Diatoer Personal",
           "en": "Explore Diatoer Personal"
         },
-        "route": "personal"
+        "service": "personal"
       },
       {
         "icon": "cube",
@@ -316,7 +316,7 @@
           "id": "Jelajahi Diatoer Production",
           "en": "Explore Diatoer Production"
         },
-        "route": "production"
+        "service": "production"
       }
     ]
   },
@@ -518,7 +518,7 @@
           "id": "Konsultasi market entry",
           "en": "Talk to the market-entry team"
         },
-        "route": "market-entry"
+        "service": "market-entry"
       },
       {
         "icon": "heart",
@@ -538,7 +538,7 @@
           "id": "Wujudkan acara impian",
           "en": "Plan your celebration"
         },
-        "route": "personal"
+        "service": "personal"
       },
       {
         "icon": "cube",
@@ -558,7 +558,7 @@
           "id": "Minta penawaran produksi",
           "en": "Get a production quote"
         },
-        "route": "production"
+        "service": "production"
       }
     ]
   },

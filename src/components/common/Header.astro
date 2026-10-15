@@ -7,18 +7,41 @@
 import logoWhite from "../../assets/diatoer-logo-white.png";
 import logoBlue from "../../assets/diatoer-logo-blue.png";
 import Icon from "./Icon.astro";
-import { ui, routes, type Locale, type RouteKey } from "../../i18n/ui";
+import {
+  ui,
+  routes,
+  serviceHref,
+  type Locale,
+  type NavItem,
+  type RouteKey,
+} from "../../i18n/ui";
+import { getServiceNav } from "../../lib/content";
 
 interface Props {
   locale: Locale;
-  routeKey: RouteKey;
-  /** Alternate-locale URL for dynamic routes (case detail pages) */
+  /** Static IA key. Omit on content-driven routes (they pass altHref). */
+  routeKey?: RouteKey;
+  /** Alternate-locale URL for dynamic routes (case + service pages) */
   altHref?: string;
 }
 
 const { locale, routeKey, altHref } = Astro.props;
 const t = ui[locale];
 const currentPath = Astro.url.pathname;
+
+/** Service links come from the collection, so a new page appears here. */
+const services = await getServiceNav();
+const nav: NavItem[] = t.nav.map((item) =>
+  item.dynamic === "services"
+    ? {
+        ...item,
+        children: services.map((s) => ({
+          label: s.nav.label[locale],
+          href: serviceHref(locale, s.url),
+        })),
+      }
+    : item,
+);
 
 const isActive = (href?: string) => {
   if (!href) return false;
@@ -33,9 +56,13 @@ const linkActive =
   "opacity-100 underline decoration-yellow decoration-1 underline-offset-[6px]";
 
 const idHref =
-  locale === "id" ? routes.id[routeKey] : (altHref ?? routes.id[routeKey]);
+  locale === "id"
+    ? currentPath
+    : (altHref ?? (routeKey ? routes.id[routeKey] : routes.id.home));
 const enHref =
-  locale === "en" ? routes.en[routeKey] : (altHref ?? routes.en[routeKey]);
+  locale === "en"
+    ? currentPath
+    : (altHref ?? (routeKey ? routes.en[routeKey] : routes.en.home));
 ---
 
 <header
@@ -70,7 +97,7 @@ const enHref =
       class="absolute left-1/2 -translate-x-1/2 hidden items-center gap-8 lg:flex"
     >
       {
-        t.nav.map((item) =>
+        nav.map((item) =>
           item.children ? (
             <div
               class="relative"
@@ -203,7 +230,7 @@ const enHref =
     class="shell flex h-full flex-col gap-1 overflow-y-auto pb-12 pt-28"
   >
     {
-      t.nav.map((item) =>
+      nav.map((item) =>
         item.children ? (
           <details class="border-b border-white/10">
             <summary class="flex cursor-pointer list-none items-center justify-between py-5 font-display text-2xl">

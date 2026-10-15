@@ -1,58 +1,66 @@
 ---
 /**
- * ServicePage — one media-first template for the four sub-brand pages
+ * ServicePage — one media-first template for every sub-brand page
  * (Diatoer Kerja / DPI Strategic / Diatoer Personal / Diatoer
- * Production). All copy comes from the `services` content collection.
+ * Production, plus any page added later). All copy and both photo
+ * slots come from the `services` content collection.
  */
+import { photo, resolveImage } from "../../data/caseMedia";
+import { caseHref } from "../../data/portfolio";
+import { contact, routes, waLink, type Locale } from "../../i18n/ui";
+import { getCases, pick, type ServiceContent } from "../../lib/content";
+import Icon from "../common/Icon.astro";
 import MediaHero from "../media/MediaHero.astro";
 import ParallaxImage from "../media/ParallaxImage.astro";
 import Kicker from "../ui/Kicker.astro";
-import Icon from "../common/Icon.astro";
-import { getService, getCases, pick, type ServiceKey } from "../../lib/content";
-import { caseHref } from "../../data/portfolio";
-import { photo, resolveImage } from "../../data/caseMedia";
-import { routes, contact, waLink, type Locale } from "../../i18n/ui";
 
 interface Props {
   locale: Locale;
-  serviceKey: ServiceKey;
+  /** The service entry (from the `services` collection). */
+  service: ServiceContent;
 }
 
-const { locale, serviceKey } = Astro.props;
-const s = await getService(serviceKey);
+const { locale, service: s } = Astro.props;
 const hero = s.hero;
-const tagHref = `${routes[locale].work}?tag=${s.tag}`;
-const related = (await getCases())
-  .filter((c) => c.tags.includes(s.tag))
-  .slice(0, 3);
 
-const heroPick: Record<ServiceKey, { slug: string; key: string }> = {
-  corporate: { slug: "botasupal", key: "group-final" },
-  "market-entry": { slug: "afpi-vida", key: "talkshow-wide" },
-  personal: { slug: "afpi-vida", key: "cover" },
-  production: { slug: "botasupal", key: "mc-01" },
-};
-const breakPick: Record<ServiceKey, { slug: string; key: string }> = {
-  corporate: { slug: "botasupal", key: "group-day1" },
-  "market-entry": { slug: "afpi-vida", key: "speaker" },
-  personal: { slug: "afpi-vida", key: "audience-landscape" },
-  production: { slug: "botasupal", key: "mc-02" },
-};
-const image = photo(heroPick[serviceKey].slug, heroPick[serviceKey].key);
-const breakImage = photo(
-  breakPick[serviceKey].slug,
-  breakPick[serviceKey].key,
-);
+/** Related work is driven by the optional `tag` — hidden when unset. */
+const tag = s.tag;
+const tagHref = tag ? `${routes[locale].work}?tag=${tag}` : routes[locale].work;
+const related = tag
+  ? (await getCases()).filter((c) => c.tags.includes(tag)).slice(0, 3)
+  : [];
+
+/** The two photo slots are CMS-picked (see `media` in the entry). */
+const image = photo(s.media.hero.slug, s.media.hero.key);
+const breakImage = photo(s.media.break.slug, s.media.break.key);
 
 const channels = [
-  { icon: "mail" as const, label: contact.email, href: `mailto:${contact.email}` },
-  { icon: "message" as const, label: contact.waDisplay, href: waLink("Halo diatoer!") },
-  { icon: "instagram" as const, label: contact.instagram, href: contact.instagramUrl },
+  {
+    icon: "mail" as const,
+    label: contact.email,
+    href: `mailto:${contact.email}`,
+  },
+  {
+    icon: "message" as const,
+    label: contact.waDisplay,
+    href: waLink("Halo diatoer!"),
+  },
+  {
+    icon: "instagram" as const,
+    label: contact.instagram,
+    href: contact.instagramUrl,
+  },
 ];
 ---
 
-<MediaHero src={image!} alt={pick(hero.visualAlt, locale)}>
-  <div class="max-w-4xl" data-enter>
+<MediaHero
+  src={image!}
+  alt={pick(hero.visualAlt, locale)}
+>
+  <div
+    class="max-w-4xl"
+    data-enter
+  >
     <p class="eyebrow text-gold-soft">{pick(hero.badge, locale)}</p>
     <h1 class="display-1 mt-5 text-[clamp(2.2rem,5.5vw,4rem)] text-balance">
       {pick(hero.titlePre, locale)}
@@ -66,7 +74,12 @@ const channels = [
       {
         hero.chips.map((c) => (
           <li class="inline-flex items-center gap-2 text-sm text-white/80">
-            <Icon name={c.icon} size={16} sw={2} class="text-gold-soft" />
+            <Icon
+              name={c.icon}
+              size={16}
+              sw={2}
+              class="text-gold-soft"
+            />
             {pick(c.label, locale)}
           </li>
         ))
@@ -77,7 +90,11 @@ const channels = [
       class="mt-10 inline-flex items-center gap-2 bg-white px-7 py-4 text-sm font-semibold text-navy transition-colors hover:bg-yellow"
     >
       {pick(hero.cta, locale)}
-      <Icon name="arrow-right" size={18} sw={2} />
+      <Icon
+        name="arrow-right"
+        size={18}
+        sw={2}
+      />
     </a>
   </div>
 </MediaHero>
@@ -88,7 +105,9 @@ const channels = [
     <div class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
       <Kicker text={pick(s.work.eyebrow, locale)} />
       <div>
-        <h2 class="display-1 text-[clamp(1.8rem,3.8vw,3.1rem)] text-navy text-balance">
+        <h2
+          class="display-1 text-[clamp(1.8rem,3.8vw,3.1rem)] text-navy text-balance"
+        >
           {pick(s.work.title, locale)}
           {" "}
           <span class="mark">{pick(s.work.mark, locale)}</span>
@@ -96,11 +115,18 @@ const channels = [
         <p class="prose-body measure mt-6">{pick(s.work.lead, locale)}</p>
       </div>
     </div>
-    <div class="mt-16 grid gap-px border border-hairline bg-hairline sm:grid-cols-2">
+    <div
+      class="mt-16 grid gap-px border border-hairline bg-hairline sm:grid-cols-2"
+    >
       {
         s.work.items.map((it) => (
           <div class="bg-cream p-8">
-            <Icon name={it.icon} size={26} sw={1.8} class="text-yellow" />
+            <Icon
+              name={it.icon}
+              size={26}
+              sw={1.8}
+              class="text-yellow"
+            />
             <h3 class="mt-5 font-display text-xl text-navy">
               {pick(it.name, locale)}
             </h3>
@@ -130,7 +156,9 @@ const channels = [
   <div class="shell band grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
     <div>
       <Kicker text={pick(s.scope.eyebrow, locale)} />
-      <h2 class="display-1 mt-6 text-[clamp(1.6rem,3vw,2.4rem)] text-navy text-balance">
+      <h2
+        class="display-1 mt-6 text-[clamp(1.6rem,3vw,2.4rem)] text-navy text-balance"
+      >
         {pick(s.scope.title, locale)}
         {" "}
         <span class="mark">{pick(s.scope.mark, locale)}</span>
@@ -153,7 +181,10 @@ const channels = [
 <section class="bg-navy text-white">
   <div class="shell band">
     <div class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
-      <Kicker text={pick(s.journey.eyebrow, locale)} tone="dark" />
+      <Kicker
+        text={pick(s.journey.eyebrow, locale)}
+        tone="dark"
+      />
       <div>
         <h2 class="display-1 text-[clamp(1.8rem,3.8vw,3.1rem)] text-balance">
           {pick(s.journey.title, locale)}
@@ -192,8 +223,7 @@ const channels = [
           <Kicker text={pick(s.cases.eyebrow, locale)} />
           <div>
             <h2 class="display-1 text-[clamp(1.6rem,3vw,2.4rem)] text-navy text-balance">
-              {pick(s.cases.title, locale)}
-              {" "}
+              {pick(s.cases.title, locale)}{" "}
               <span class="mark">{pick(s.cases.mark, locale)}</span>
             </h2>
             <p class="prose-body mt-6">{pick(s.cases.lead, locale)}</p>
@@ -201,7 +231,10 @@ const channels = [
         </div>
         <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((c) => (
-            <a href={caseHref(locale, c)} class="group block">
+            <a
+              href={caseHref(locale, c)}
+              class="group block"
+            >
               <span class="block overflow-hidden">
                 {c.image ? (
                   <img
@@ -232,7 +265,11 @@ const channels = [
           class="link-line mt-10 inline-flex text-sm font-medium text-blue"
         >
           {pick(s.cases.allLabel, locale)}
-          <Icon name="arrow-right" size={15} sw={2} />
+          <Icon
+            name="arrow-right"
+            size={15}
+            sw={2}
+          />
         </a>
       </div>
     </section>
@@ -243,10 +280,15 @@ const channels = [
 <section class="relative overflow-hidden bg-navy text-white">
   <div class="shell relative py-24 text-center md:py-32">
     <p class="eyebrow flex items-center justify-center gap-3 text-gold-soft">
-      <span class="h-px w-8 bg-gold-soft/70" aria-hidden="true"></span>
+      <span
+        class="h-px w-8 bg-gold-soft/70"
+        aria-hidden="true"
+      ></span>
       {pick(s.cta.eyebrow, locale)}
     </p>
-    <h2 class="display-1 mx-auto mt-6 max-w-3xl text-[clamp(1.9rem,4.4vw,3.2rem)] text-balance">
+    <h2
+      class="display-1 mx-auto mt-6 max-w-3xl text-[clamp(1.9rem,4.4vw,3.2rem)] text-balance"
+    >
       {pick(s.cta.title, locale)}
       {" "}
       <span class="mark">{pick(s.cta.mark, locale)}</span>
@@ -259,19 +301,30 @@ const channels = [
       class="mt-10 inline-flex items-center gap-2 bg-white px-8 py-4 text-sm font-semibold text-navy transition-colors hover:bg-yellow"
     >
       {pick(s.cta.primary, locale)}
-      <Icon name="arrow-right" size={18} sw={2} />
+      <Icon
+        name="arrow-right"
+        size={18}
+        sw={2}
+      />
     </a>
-    <ul class="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-white/50">
+    <ul
+      class="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-white/50"
+    >
       {
         channels.map((ch) => (
           <li>
             <a
               href={ch.href}
               target={ch.href.startsWith("http") ? "_blank" : undefined}
-              rel={ch.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              rel={
+                ch.href.startsWith("http") ? "noopener noreferrer" : undefined
+              }
               class="inline-flex items-center gap-2 transition-colors hover:text-white"
             >
-              <Icon name={ch.icon} size={15} />
+              <Icon
+                name={ch.icon}
+                size={15}
+              />
               {ch.label}
             </a>
           </li>

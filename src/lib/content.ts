@@ -25,24 +25,40 @@ export async function getPage(id: PageId) {
   return entry.data;
 }
 
-/** All four sub-brand service pages. */
+/** Every service page (any order). */
 export async function getServices() {
   return (await getCollection("services")).map((e) => e.data);
 }
 
-/** One service page by its content id (corporate · market-entry · …). */
-export async function getService(id: string) {
-  const entry = await getEntry("services", id);
-  if (!entry) throw new Error(`[content] missing service: ${id}`);
-  return entry.data;
+/** All service pages in nav order (header dropdown + footer). */
+export async function getServiceNav() {
+  return (await getCollection("services"))
+    .map((e) => e.data)
+    .sort((a, b) => a.nav.order - b.nav.order);
+}
+
+/** One service page by its `key`, or undefined. */
+export async function getServiceByKey(key: string) {
+  return (await getCollection("services"))
+    .map((e) => e.data)
+    .find((s) => s.key === key);
+}
+
+/** One service page by its per-locale URL segment, or undefined. */
+export async function getServiceByUrl(locale: Lang, segment: string) {
+  return (await getCollection("services"))
+    .map((e) => e.data)
+    .find((s) => s.url[locale] === segment);
+}
+
+/** One service page by its `key` (throws when missing). */
+export async function getService(key: string) {
+  const s = await getServiceByKey(key);
+  if (!s) throw new Error(`[content] missing service: ${key}`);
+  return s;
 }
 
 export type ServiceContent = CollectionEntry<"services">["data"];
-export type ServiceKey =
-  | "corporate"
-  | "market-entry"
-  | "personal"
-  | "production";
 
 /** Every portfolio case, in content order. */
 export async function getCases() {

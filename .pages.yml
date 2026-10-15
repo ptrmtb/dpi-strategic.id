@@ -62,18 +62,42 @@ components:
     type: select
     options:
       values:
-        [arrow-left, arrow-right, arrow-up-right, check, chevron-down,
-         chevron-right, close, menu, eye, mail, phone, map-pin, calendar,
-         building, users, spark, target, layers, cube, lightbulb, heart,
-         globe, message, play, pause, send, shield, instagram]
+        [
+          arrow-left,
+          arrow-right,
+          arrow-up-right,
+          check,
+          chevron-down,
+          chevron-right,
+          close,
+          menu,
+          eye,
+          mail,
+          phone,
+          map-pin,
+          calendar,
+          building,
+          users,
+          spark,
+          target,
+          layers,
+          cube,
+          lightbulb,
+          heart,
+          globe,
+          message,
+          play,
+          pause,
+          send,
+          shield,
+          instagram,
+        ]
 
-  # Internal page link (mirrors RouteKey).
+  # Internal page link (mirrors RouteKey — services are content-driven).
   route:
     type: select
     options:
-      values:
-        [home, work, about, contact, corporate, market-entry, personal,
-         production]
+      values: [home, work, about, contact]
 
   # A small icon + text block (about/why/journey items).
   iconItem:
@@ -122,21 +146,30 @@ content:
           values:
             - { name: real, label: "Real work (has a detail page)" }
             - { name: placeholder, label: "Format example (links to /kontak)" }
-      - { name: copy, label: Copy state, type: select, options: { values: [mock, final] } }
+      - {
+          name: copy,
+          label: Copy state,
+          type: select,
+          options: { values: [mock, final] },
+        }
       - { name: slug, label: URL slug (real cases), type: string }
       - { name: media, label: Media folder (real cases), type: string }
       - name: tags
         label: Tags
         type: select
         options:
-          values: [kerja, strategic, personal, production]
+          values: [kerja, dpi_strategic_and_production, personal, production]
           multiple: true
       - { name: title, label: Case title, component: bi }
       - { name: location, label: Location, component: bi }
       - { name: type, label: Type, component: bi }
       - { name: objective, label: Objective, component: biText }
       - { name: metric, label: Headline metric, component: bi }
-      - { name: visualNeeded, label: "Internal note: photo to source", component: bi }
+      - {
+          name: visualNeeded,
+          label: "Internal note: photo to source",
+          component: bi,
+        }
       - name: image
         label: Cover image
         type: image
@@ -144,7 +177,8 @@ content:
       - name: gallery
         label: Gallery (detail page)
         type: image
-        options: { media: cases, multiple: { max: 40 }, unique: true, rename: safe }
+        options:
+          { media: cases, multiple: { max: 40 }, unique: true, rename: safe }
       - name: video
         label: Video
         type: object
@@ -164,143 +198,184 @@ content:
           - { name: highlight, label: Highlight quote, component: biText }
 
   # ----------------------------------------------------------
-  #  Service pages — the four sub-brand deep-dives.
-  #  (`route`, `tag`, `tipe` are left out on purpose: merge mode
-  #   preserves them untouched.)
+  #  Service pages — the sub-brand deep-dives. Add a new page and
+  #  it gets its own URL (/layanan/… · /en/services/…) plus a
+  #  header-nav and footer entry, in both locales.
+  #  (`tipe` is left out on purpose: merge mode preserves it.)
   # ----------------------------------------------------------
   - name: services
     label: Service pages
-    type: group
-    items:
-      - name: service-corporate
-        label: Diatoer Kerja — Corporate
-        type: file
-        path: src/content/services/corporate.json
-        format: json
-        fields: &serviceFields
-          - { name: brand, label: Sub-brand name, component: bi }
-          - name: meta
-            label: SEO
-            type: object
-            fields:
-              - name: id
-                label: Bahasa Indonesia
-                type: object
-                fields:
-                  - { name: title, label: Title, type: string }
-                  - { name: description, label: Description, type: text }
-              - name: en
-                label: English
-                type: object
-                fields:
-                  - { name: title, label: Title, type: string }
-                  - { name: description, label: Description, type: text }
+    type: collection
+    path: src/content/services
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: key
+    fields:
+      - name: key
+        label: Key (file name — do not change)
+        type: string
+        required: true
+      - { name: brand, label: Sub-brand name, component: bi }
+      - name: nav
+        label: Navigation
+        type: object
+        fields:
+          - { name: label, label: Menu label, component: bi }
+          - { name: order, label: "Sort order (1, 2, 3 …)", type: number }
+      - name: url
+        label: URL slug
+        type: object
+        fields:
+          - {
+              name: id,
+              label: Indonesian (/layanan/…),
+              type: string,
+              required: true,
+            }
+          - {
+              name: en,
+              label: English (/en/services/…),
+              type: string,
+              required: true,
+            }
+      - name: media
+        label: Page photos
+        type: object
+        fields:
           - name: hero
-            label: Hero
+            label: Hero image
             type: object
             fields:
-              - { name: badge, label: Badge, component: bi }
-              - { name: titlePre, label: Title (start), component: bi }
-              - { name: titleMark, label: Title (highlight), component: bi }
-              - { name: lead, label: Lead, component: biText }
-              - name: chips
-                label: Chips
-                type: object
-                list: true
-                fields:
-                  - { name: icon, component: icon }
-                  - { name: label, component: bi }
-              - { name: cta, label: CTA label, component: bi }
-              - { name: ctaSub, label: Secondary CTA label, component: bi }
-              - { name: tileGlyph, label: Tile glyph, type: string }
-              - { name: tileIndex, label: Tile index, type: string }
-              - { name: tileIcon, label: Tile icon, component: icon }
-              - name: tileTone
-                label: Tile tone
-                type: select
-                options: { values: [navy, blue, amber, sun] }
-              - { name: visualAlt, label: Alt text, component: bi }
-          - name: work
-            label: Capabilities
+              - {
+                  name: slug,
+                  label: "Case folder (e.g. botasupal)",
+                  type: string,
+                }
+              - {
+                  name: key,
+                  label: "Photo key (e.g. group-final)",
+                  type: string,
+                }
+          - name: break
+            label: Section image
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: mark, label: Title highlight, component: bi }
-              - { name: lead, label: Lead, component: biText }
-              - name: items
-                label: Items
-                type: object
-                list: true
-                fields:
-                  - { name: icon, component: icon }
-                  - { name: name, label: Name, component: bi }
-                  - { name: text, label: Description, component: biText }
-          - name: scope
-            label: Scope of work
+              - {
+                  name: slug,
+                  label: "Case folder (e.g. botasupal)",
+                  type: string,
+                }
+              - {
+                  name: key,
+                  label: "Photo key (e.g. group-day1)",
+                  type: string,
+                }
+      - name: tag
+        label: Related cases tag (optional)
+        type: select
+        options:
+          values: [kerja, dpi_strategic_and_production, personal, production]
+      - name: meta
+        label: SEO
+        type: object
+        fields:
+          - name: id
+            label: Bahasa Indonesia
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: mark, label: Title highlight, component: bi }
-              - { name: lead, label: Lead, component: biText }
-              - { name: items, label: Lines, component: biList }
-          - name: journey
-            label: Process
+              - { name: title, label: Title, type: string }
+              - { name: description, label: Description, type: text }
+          - name: en
+            label: English
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: mark, label: Title highlight, component: bi }
-              - name: steps
-                label: Steps
-                type: object
-                list: true
-                fields:
-                  - { name: icon, component: icon }
-                  - { name: name, label: Name, component: bi }
-                  - { name: text, label: Description, component: biText }
-              - { name: note, label: Note, component: biText }
-          - name: cases
-            label: Related cases heading
+              - { name: title, label: Title, type: string }
+              - { name: description, label: Description, type: text }
+      - name: hero
+        label: Hero
+        type: object
+        fields:
+          - { name: badge, label: Badge, component: bi }
+          - { name: titlePre, label: Title (start), component: bi }
+          - { name: titleMark, label: Title (highlight), component: bi }
+          - { name: lead, label: Lead, component: biText }
+          - name: chips
+            label: Chips
             type: object
+            list: true
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: mark, label: Title highlight, component: bi }
-              - { name: lead, label: Lead, component: biText }
-              - { name: allLabel, label: All-work link label, component: bi }
-          - name: cta
-            label: Closing CTA
+              - { name: icon, component: icon }
+              - { name: label, component: bi }
+          - { name: cta, label: CTA label, component: bi }
+          - { name: ctaSub, label: Secondary CTA label, component: bi }
+          - { name: tileGlyph, label: Tile glyph, type: string }
+          - { name: tileIndex, label: Tile index, type: string }
+          - { name: tileIcon, label: Tile icon, component: icon }
+          - name: tileTone
+            label: Tile tone
+            type: select
+            options: { values: [navy, blue, amber, sun] }
+          - { name: visualAlt, label: Alt text, component: bi }
+      - name: work
+        label: Capabilities
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, component: bi }
+          - { name: title, label: Title, component: bi }
+          - { name: mark, label: Title highlight, component: bi }
+          - { name: lead, label: Lead, component: biText }
+          - name: items
+            label: Items
             type: object
+            list: true
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: mark, label: Title highlight, component: bi }
-              - { name: lead, label: Lead, component: biText }
-              - { name: primary, label: Button label, component: bi }
-
-      - name: service-market-entry
-        label: DPI Strategic — Market entry
-        type: file
-        path: src/content/services/market-entry.json
-        format: json
-        fields: *serviceFields
-
-      - name: service-personal
-        label: Diatoer Personal
-        type: file
-        path: src/content/services/personal.json
-        format: json
-        fields: *serviceFields
-
-      - name: service-production
-        label: Diatoer Production
-        type: file
-        path: src/content/services/production.json
-        format: json
-        fields: *serviceFields
-
+              - { name: icon, component: icon }
+              - { name: name, label: Name, component: bi }
+              - { name: text, label: Description, component: biText }
+      - name: scope
+        label: Scope of work
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, component: bi }
+          - { name: title, label: Title, component: bi }
+          - { name: mark, label: Title highlight, component: bi }
+          - { name: lead, label: Lead, component: biText }
+          - { name: items, label: Lines, component: biList }
+      - name: journey
+        label: Process
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, component: bi }
+          - { name: title, label: Title, component: bi }
+          - { name: mark, label: Title highlight, component: bi }
+          - name: steps
+            label: Steps
+            type: object
+            list: true
+            fields:
+              - { name: icon, component: icon }
+              - { name: name, label: Name, component: bi }
+              - { name: text, label: Description, component: biText }
+          - { name: note, label: Note, component: biText }
+      - name: cases
+        label: Related cases heading
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, component: bi }
+          - { name: title, label: Title, component: bi }
+          - { name: mark, label: Title highlight, component: bi }
+          - { name: lead, label: Lead, component: biText }
+          - { name: allLabel, label: All-work link label, component: bi }
+      - name: cta
+        label: Closing CTA
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, component: bi }
+          - { name: title, label: Title, component: bi }
+          - { name: mark, label: Title highlight, component: bi }
+          - { name: lead, label: Lead, component: biText }
+          - { name: primary, label: Button label, component: bi }
 
   # ----------------------------------------------------------
   #  Page copy — home, the editorial bands, contact and work.
@@ -338,7 +413,11 @@ content:
                     type: image
                     options: { media: cases, rename: safe }
                   - { name: visualAlt, label: Alt text, component: bi }
-                  - { name: kicker, label: Caption (rotates with the frame), component: bi }
+                  - {
+                      name: kicker,
+                      label: Caption (rotates with the frame),
+                      component: bi,
+                    }
               - { name: visualAlt, label: Alt text (fallback), component: bi }
           - name: trust
             label: Trust stats
@@ -387,7 +466,11 @@ content:
                   - { name: promise, label: Promise, component: biText }
                   - { name: features, label: Features, component: biList }
                   - { name: linkLabel, label: Link label, component: bi }
-                  - { name: route, label: Page link, component: route }
+                  - {
+                      name: service,
+                      label: "Page link (service key)",
+                      type: string,
+                    }
           - name: seek
             label: SEEK process
             type: object
@@ -450,7 +533,11 @@ content:
                   - { name: title, label: Title, component: bi }
                   - { name: lead, label: Lead, component: biText }
                   - { name: cta, label: CTA label, component: bi }
-                  - { name: route, label: Page link, component: route }
+                  - {
+                      name: service,
+                      label: "Page link (service key)",
+                      type: string,
+                    }
           - name: faq
             label: FAQ
             type: object
@@ -476,7 +563,11 @@ content:
               - { name: title, label: Title, component: bi }
               - { name: mark, label: Title highlight, component: bi }
               - { name: lead, label: Lead, component: biText }
-              - { name: expectTitle, label: 'Expect list: title', component: bi }
+              - {
+                  name: expectTitle,
+                  label: "Expect list: title",
+                  component: bi,
+                }
               - name: expect
                 label: Expect list
                 type: object
@@ -521,11 +612,11 @@ content:
               - { name: eyebrow, label: Eyebrow, component: bi }
               - { name: title, label: Title, component: bi }
               - { name: lead, label: Lead, component: biText }
-              - { name: realLabel, label: 'Badge: real work', component: bi }
+              - { name: realLabel, label: "Badge: real work", component: bi }
               - { name: moreTitle, label: Examples title, component: bi }
               - { name: moreLead, label: Examples lead, component: biText }
               - { name: filterLabel, label: Filter label, component: bi }
-              - { name: all, label: 'Filter: all', component: bi }
+              - { name: all, label: "Filter: all", component: bi }
               - { name: cta, label: CTA label, component: bi }
           - name: contact
             label: Contact band

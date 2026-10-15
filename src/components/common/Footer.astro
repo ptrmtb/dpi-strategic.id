@@ -4,12 +4,12 @@ import logoWhite from "../../assets/diatoer-logo-white.png";
 import {
   contact,
   routes,
-  serviceKeys,
+  serviceHref,
   ui,
   waLink,
   type Locale,
-  type RouteKey,
 } from "../../i18n/ui";
+import { getServiceNav } from "../../lib/content";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -21,17 +21,6 @@ const t = ui[locale];
 const year = new Date().getFullYear();
 const L = (id: string, en: string) => (locale === "id" ? id : en);
 
-const labels: Record<RouteKey, { id: string; en: string }> = {
-  home: { id: "Beranda", en: "Home" },
-  work: { id: "Karya", en: "Work" },
-  about: { id: "Tentang", en: "About" },
-  contact: { id: "Kontak", en: "Contact" },
-  corporate: { id: "Acara Korporat", en: "Corporate events" },
-  "market-entry": { id: "Market Entry", en: "Market entry" },
-  personal: { id: "Acara Pribadi", en: "Personal events" },
-  production: { id: "Produksi", en: "Production" },
-};
-
 const explore: { label: string; href: string }[] = [
   { label: L("Beranda", "Home"), href: routes[locale].home },
   { label: L("Karya", "Work"), href: routes[locale].work },
@@ -39,9 +28,10 @@ const explore: { label: string; href: string }[] = [
   { label: L("Kontak", "Contact"), href: routes[locale].contact },
 ];
 
-const services = serviceKeys.map((k) => ({
-  label: labels[k][locale],
-  href: routes[locale][k],
+/** Service links come from the collection, so a new page appears here. */
+const services = (await getServiceNav()).map((s) => ({
+  label: s.nav.label[locale],
+  href: serviceHref(locale, s.url),
 }));
 
 const socials = [

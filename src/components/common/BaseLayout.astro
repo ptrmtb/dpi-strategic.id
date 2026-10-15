@@ -11,7 +11,8 @@ import { ui, routes, type Locale, type RouteKey } from "../../i18n/ui";
 
 interface Props {
   locale: Locale;
-  routeKey: RouteKey;
+  /** Static IA key. Omit on content-driven routes (they pass canonicalPath). */
+  routeKey?: RouteKey;
   title: string;
   description: string;
   /** Page bg tone that the (light) header sits on */
@@ -34,8 +35,10 @@ const {
   altHref,
 } = Astro.props;
 const t = ui[locale];
-const canonical = new URL(canonicalPath ?? routes[locale][routeKey], Astro.site)
-  .href;
+const canonical = new URL(
+  canonicalPath ?? (routeKey ? routes[locale][routeKey] : Astro.url.pathname),
+  Astro.site,
+).href;
 const ogLocale = locale === "id" ? "id_ID" : "en_US";
 ---
 
@@ -210,7 +213,9 @@ const ogLocale = locale === "id" ? "id_ID" : "en_US";
     <script>
       /* Parallax — translates each [data-parallax-media] inside its
          [data-parallax] frame. Skipped for reduced-motion + touch. */
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduce = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       const coarse = window.matchMedia("(pointer: coarse)").matches;
       if (!reduce && !coarse) {
         const items = Array.from(
@@ -220,7 +225,9 @@ const ogLocale = locale === "id" ? "id_ID" : "en_US";
         const update = () => {
           const vh = window.innerHeight;
           for (const el of items) {
-            const media = el.querySelector<HTMLElement>("[data-parallax-media]");
+            const media = el.querySelector<HTMLElement>(
+              "[data-parallax-media]",
+            );
             if (!media) continue;
             const rect = el.getBoundingClientRect();
             if (rect.bottom < -240 || rect.top > vh + 240) continue;

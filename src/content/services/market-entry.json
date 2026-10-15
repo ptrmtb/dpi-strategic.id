@@ -1,6 +1,27 @@
 {
-  "route": "market-entry",
+  "key": "market-entry",
+  "url": {
+    "id": "market-entry",
+    "en": "market-entry"
+  },
+  "nav": {
+    "label": {
+      "id": "Market Entry",
+      "en": "Market entry"
+    },
+    "order": 2
+  },
   "tag": "dpi_strategic_and_production",
+  "media": {
+    "hero": {
+      "slug": "afpi-vida",
+      "key": "talkshow-wide"
+    },
+    "break": {
+      "slug": "afpi-vida",
+      "key": "speaker"
+    }
+  },
   "tipe": "market-entry",
   "brand": {
     "id": "DPI Strategic",

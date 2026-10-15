@@ -10,17 +10,10 @@ export type Locale = (typeof locales)[number];
 export const isLocale = (v: string): v is Locale =>
   (locales as readonly string[]).includes(v);
 
-/* ---- Route map (1:1 per page key) ---- */
-export const routeKeys = [
-  "home",
-  "work",
-  "about",
-  "contact",
-  "corporate",
-  "market-entry",
-  "personal",
-  "production",
-] as const;
+/* ---- Route map (1:1 per static page key) ----
+   Service pages are deliberately NOT here: they are content-driven and
+   their URLs come from each entry's `slug` — see serviceHref() below. */
+export const routeKeys = ["home", "work", "about", "contact"] as const;
 export type RouteKey = (typeof routeKeys)[number];
 
 export const routes: Record<Locale, Record<RouteKey, string>> = {
@@ -29,30 +22,14 @@ export const routes: Record<Locale, Record<RouteKey, string>> = {
     work: "/karya",
     about: "/tentang",
     contact: "/kontak",
-    corporate: "/layanan/acara-korporat",
-    "market-entry": "/layanan/market-entry",
-    personal: "/layanan/acara-pribadi",
-    production: "/layanan/produksi",
   },
   en: {
     home: "/en/",
     work: "/en/work",
     about: "/en/about",
     contact: "/en/contact",
-    corporate: "/en/services/corporate-events",
-    "market-entry": "/en/services/market-entry",
-    personal: "/en/services/personal-events",
-    production: "/en/services/production",
   },
 };
-
-/** Service pages in nav order (header dropdown + footer). */
-export const serviceKeys: RouteKey[] = [
-  "corporate",
-  "market-entry",
-  "personal",
-  "production",
-];
 
 export function route(routeKey: RouteKey, locale: Locale): string {
   return routes[locale][routeKey];
@@ -64,6 +41,17 @@ export function route(routeKey: RouteKey, locale: Locale): string {
  */
 export function caseDetailRoute(locale: Locale, slug: string): string {
   return locale === "en" ? `/en/work/${slug}` : `/karya/${slug}`;
+}
+
+/** A per-locale URL segment pair, e.g. { id: "acara-korporat", en: "corporate-events" }. */
+export type BiUrl = { id: string; en: string };
+
+/**
+ * Service-page route from a content URL pair (dynamic).
+ * ID → /layanan/<url.id>, EN → /en/services/<url.en>.
+ */
+export function serviceHref(locale: Locale, url: BiUrl): string {
+  return locale === "en" ? `/en/services/${url.en}` : `/layanan/${url.id}`;
 }
 
 export function otherLocale(locale: Locale): Locale {
@@ -93,6 +81,8 @@ export function waLink(message: string): string {
 export interface NavItem {
   label: string;
   href?: string;
+  /** Filled at render time from the services collection (header nav). */
+  dynamic?: "services";
   children?: { label: string; href: string }[];
 }
 
@@ -137,15 +127,7 @@ export const ui: Record<Locale, Ui> = {
     nav: [
       { label: "Beranda", href: "/" },
       { label: "Tentang", href: "/tentang" },
-      {
-        label: "Layanan",
-        children: [
-          { label: "Acara Korporat", href: "/layanan/acara-korporat" },
-          { label: "Market Entry", href: "/layanan/market-entry" },
-          { label: "Acara Pribadi", href: "/layanan/acara-pribadi" },
-          { label: "Produksi", href: "/layanan/produksi" },
-        ],
-      },
+      { label: "Layanan", dynamic: "services" },
       { label: "Karya", href: "/karya" },
       { label: "Kontak", href: "/kontak" },
     ],
@@ -179,15 +161,7 @@ export const ui: Record<Locale, Ui> = {
     nav: [
       { label: "Home", href: "/en/" },
       { label: "About", href: "/en/about" },
-      {
-        label: "Services",
-        children: [
-          { label: "Corporate events", href: "/en/services/corporate-events" },
-          { label: "Market entry", href: "/en/services/market-entry" },
-          { label: "Personal events", href: "/en/services/personal-events" },
-          { label: "Production", href: "/en/services/production" },
-        ],
-      },
+      { label: "Services", dynamic: "services" },
       { label: "Work", href: "/en/work" },
       { label: "Contact", href: "/en/contact" },
     ],

@@ -8,6 +8,10 @@ editing those files — no Git or code required.
 - Config: [`../.pages.yml`](../.pages.yml) (defines what you can edit)
 - Content: [`../src/content/`](../src/content)
 
+> **Sharing this with an editor?** Send them
+> [`pages-cms-guide.md`](pages-cms-guide.md) — a plain-English walkthrough for
+> collaborators who do not use GitHub.
+
 ## Connecting (first time)
 
 1. Go to <https://app.pagescms.org> and sign in with GitHub.
@@ -23,14 +27,14 @@ editing those files — no Git or code required.
 
 ## What you can edit
 
-| In the CMS            | File(s)                                   | Notes                                   |
-| --------------------- | ----------------------------------------- | --------------------------------------- |
-| **Portfolio**         | `src/content/cases/*.json`                | Add, edit, reorder and illustrate cases |
-| **Service pages**     | `src/content/services/*.json`             | The four sub-brand pages                |
-| **Page copy → Home**  | `src/content/pages/home.json`             | Hero (+ hero slides), about, services, SEEK, FAQ, CTA… |
-| **Page copy → Editorial bands** | `src/content/pages/editorial.json` | Home bands + the work/contact headings  |
-| **Page copy → Contact / Work** | `src/content/pages/{contact,work}.json` | |
-| **Case photos**       | `src/media/cases/**`                      | Uploaded through image fields           |
+| In the CMS                      | File(s)                                 | Notes                                                  |
+| ------------------------------- | --------------------------------------- | ------------------------------------------------------ |
+| **Portfolio**                   | `src/content/cases/*.json`              | Add, edit, reorder and illustrate cases                |
+| **Service pages**               | `src/content/services/*.json`           | Add, edit and reorder the sub-brand pages              |
+| **Page copy → Home**            | `src/content/pages/home.json`           | Hero (+ hero slides), about, services, SEEK, FAQ, CTA… |
+| **Page copy → Editorial bands** | `src/content/pages/editorial.json`      | Home bands + the work/contact headings                 |
+| **Page copy → Contact / Work**  | `src/content/pages/{contact,work}.json` |                                                        |
+| **Case photos**                 | `src/media/cases/**`                    | Uploaded through image fields                          |
 
 ### Bilingual content
 
@@ -60,6 +64,39 @@ English is written to read natively — it is never a word-by-word translation.
 5. Real cases you are still writing: set **Copy state** to `mock`; switch it to
    `final` once the client approves the text.
 
+### Adding a service page
+
+A new service page gets its own two URLs **and** its own entry in the header
+dropdown and footer, in both languages — no developer needed.
+
+1. Service pages → **New**.
+2. **Key** — a short, permanent file name (`workshops`). **Set it once and do
+   not change it later**: it names the file.
+3. **Sub-brand name** — the bilingual display name.
+4. **Navigation → Menu label** (+ **Sort order**) — the label and position in
+   the header dropdown and footer. `1, 2, 3 …` order the list; use e.g. `5` to
+   put a new page last.
+5. **URL slug** — the two URL segments:
+   - Indonesian → `dpi-strategic.id/layanan/<id>`
+   - English → `dpi-strategic.id/en/services/<en>`
+
+   Use lowercase words joined by hyphens (`workshops`, `team-building`).
+
+6. **Page photos** — pick the hero and section image by **case folder**
+   (e.g. `botasupal`) and **photo key** (e.g. `group-final`). The key is the
+   file name in `src/media/cases/<folder>/` without its `NN-` prefix and
+   extension.
+7. **Related cases tag** _(optional)_ — filters the “related work” cards at the
+   bottom of the page. Leave it empty and that section is hidden.
+8. Fill the **SEO**, **Hero**, **Capabilities**, **Scope**, **Process**,
+   **Related cases heading** and **Closing CTA** groups — every text field is
+   a bilingual pair.
+9. **Publish.** The page appears in the navigation in both languages on the
+   next deploy.
+
+**Renaming a URL later** breaks any existing link to the old address. If you
+must change it, tell your developer so a redirect can be added.
+
 ### The home hero slides
 
 The opening on `/` (and `/en/`) rotates through a set of frames, crossfading
@@ -88,8 +125,11 @@ one into the next every ~5.5s.
 
 These are intentionally kept in code for now and are the natural next step:
 
-- **Navigation, footer and contact-form chrome** — `src/i18n/ui.ts`
-  (the contact form reads its labels in the browser, so it stays in code).
+- **The site-navigation shell and contact-form chrome** — `src/i18n/ui.ts`.
+  The _service_ links in the header and footer are content-driven (see
+  "Adding a service page"); the top-level items (Home, About, Work, Contact)
+  and the contact-form labels are not — the form reads its labels in the
+  browser, so it stays in code.
 - **Section photo slots** — which photo fills a given band is chosen in
   the components (e.g. `photo("afpi-vida", "talkshow-wide")`). The **home hero
   is the exception** … it reads its frames from `hero.slides` (see above),
@@ -102,9 +142,10 @@ Content is stored in **Astro Content Collections**:
 
 - Schema + loaders: [`../src/content.config.ts`](../src/content.config.ts)
 - Accessors: [`../src/lib/content.ts`](../src/lib/content.ts)
-  (`getPage`, `getService`, `getCases`, `getRealCases`, `pick`)
+  (`getPage`, `getServices`, `getService`, `getServiceNav`, `getServiceByUrl`,
+  `getCases`, `getRealCases`, `pick`)
 - CMS media path → optimized image: `resolveImage()` in
   [`../src/data/caseMedia.ts`](../src/data/caseMedia.ts)
 
 Run `npm run build` after changes; a Zod schema error (e.g. a missing required
-field or an invalid icon/route) will fail the build with a clear message.
+field or an invalid icon or URL slug) will fail the build with a clear message.

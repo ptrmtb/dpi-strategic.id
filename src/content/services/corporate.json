@@ -1,6 +1,27 @@
 {
-  "route": "corporate",
+  "key": "corporate",
+  "url": {
+    "id": "acara-korporat",
+    "en": "corporate-events"
+  },
+  "nav": {
+    "label": {
+      "id": "Acara Korporat",
+      "en": "Corporate events"
+    },
+    "order": 1
+  },
   "tag": "kerja",
+  "media": {
+    "hero": {
+      "slug": "botasupal",
+      "key": "group-final"
+    },
+    "break": {
+      "slug": "botasupal",
+      "key": "group-day1"
+    }
+  },
   "tipe": "corporate",
   "brand": {
     "id": "Diatoer Kerja",

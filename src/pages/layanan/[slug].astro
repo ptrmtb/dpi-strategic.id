@@ -1,0 +1,35 @@
+---
+/**
+ * Service page — Indonesian. One route for every entry in the
+ * `services` collection (URL segment = `slug.id`).
+ *
+ * Add a page in Pages CMS and it appears here, in the header nav and
+ * in the footer automatically — no code change needed.
+ */
+import BaseLayout from "../../components/common/BaseLayout.astro";
+import ServicePage from "../../components/services/ServicePage.astro";
+import { serviceHref } from "../../i18n/ui";
+import { getServices } from "../../lib/content";
+
+export async function getStaticPaths() {
+  return (await getServices()).map((service) => ({
+    params: { slug: service.url.id },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+---
+
+<BaseLayout
+  locale="id"
+  title={service.meta.id.title}
+  description={service.meta.id.description}
+  canonicalPath={serviceHref("id", service.url)}
+  altHref={serviceHref("en", service.url)}
+>
+  <ServicePage
+    locale="id"
+    service={service}
+  />
+</BaseLayout>

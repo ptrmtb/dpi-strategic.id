@@ -1,6 +1,27 @@
 {
-  "route": "personal",
+  "key": "personal",
+  "url": {
+    "id": "acara-pribadi",
+    "en": "personal-events"
+  },
+  "nav": {
+    "label": {
+      "id": "Acara Pribadi",
+      "en": "Personal events"
+    },
+    "order": 3
+  },
   "tag": "personal",
+  "media": {
+    "hero": {
+      "slug": "afpi-vida",
+      "key": "cover"
+    },
+    "break": {
+      "slug": "afpi-vida",
+      "key": "audience-landscape"
+    }
+  },
   "tipe": "personal",
   "brand": {
     "id": "Diatoer Personal",

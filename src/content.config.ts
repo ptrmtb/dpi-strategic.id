@@ -55,18 +55,6 @@ const icon = z.enum([
   "instagram",
 ]);
 
-/** Mirrors RouteKey in src/i18n/ui.ts. */
-const route = z.enum([
-  "home",
-  "work",
-  "about",
-  "contact",
-  "corporate",
-  "market-entry",
-  "personal",
-  "production",
-]);
-
 /** Mirrors CaseTag in src/data/portfolio.ts. */
 const tag = z.enum([
   "kerja",
@@ -91,8 +79,9 @@ const pages = defineCollection({
 });
 
 /* ---- services ---------------------------------------------
-   One file per sub-brand page (Diatoer Kerja / DPI Strategic /
-   Diatoer Personal / Diatoer Production).
+   One file per sub-brand page. Add a file (via Pages CMS) and the
+   page — plus its header/footer nav entry — appears in both locales.
+   `key` = file name (write-once), `slug` = per-locale URL segment.
    ------------------------------------------------------------ */
 const metaShape = z.object({
   title: z.string(),
@@ -102,10 +91,22 @@ const metaShape = z.object({
 const services = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/services" }),
   schema: z.object({
-    route,
-    tag,
+    /** Stable file identity (the content id). Write-once. */
+    key: z.string(),
+    /** Per-locale URL segment: /layanan/<id> · /en/services/<en>.
+     *  (Not `slug`: Astro's glob loader reserves that key for entry ids.) */
+    url: z.object({ id: z.string(), en: z.string() }),
+    /** Header dropdown + footer entry, sorted by `order`. */
+    nav: z.object({ label: bi, order: z.number() }),
+    /** Related-cases filter. Optional — a new service may match no tag. */
+    tag: tag.optional(),
     tipe: z.string(),
     brand: bi,
+    /** The two photo slots this page renders (CMS-picked, no code change). */
+    media: z.object({
+      hero: z.object({ slug: z.string(), key: z.string() }),
+      break: z.object({ slug: z.string(), key: z.string() }),
+    }),
     meta: z.object({ id: metaShape, en: metaShape }),
     hero: z.object({
       badge: bi,

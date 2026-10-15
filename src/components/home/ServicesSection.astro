@@ -1,11 +1,11 @@
 ---
 /** Services — the four sub-brands as large editorial rows (not cards). */
 import { Image } from "astro:assets";
+import { photo } from "../../data/caseMedia";
+import { serviceHref, type Locale } from "../../i18n/ui";
+import { getPage, getServiceNav } from "../../lib/content";
 import Icon from "../common/Icon.astro";
 import Kicker from "../ui/Kicker.astro";
-import { getPage } from "../../lib/content";
-import { photo } from "../../data/caseMedia";
-import { routes, type Locale } from "../../i18n/ui";
 
 interface Props {
   locale: Locale;
@@ -14,6 +14,16 @@ interface Props {
 const { locale } = Astro.props;
 const home = await getPage("home");
 const s = home.services;
+
+/** Cards link by service `key` — a typo fails the build, never a dead link. */
+const servicePages = await getServiceNav();
+const hrefFor = (key: string) => {
+  const svc = servicePages.find((x) => x.key === key);
+  if (!svc) {
+    throw new Error(`[home] service card links unknown service: ${key}`);
+  }
+  return serviceHref(locale, svc.url);
+};
 const images = [
   photo("botasupal", "group-final"),
   photo("afpi-vida", "talkshow-wide"),
@@ -22,7 +32,10 @@ const images = [
 ];
 ---
 
-<section id="layanan" class="bg-cream">
+<section
+  id="layanan"
+  class="bg-cream"
+>
   <div class="shell band">
     <div
       class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-20"
@@ -30,7 +43,9 @@ const images = [
     >
       <Kicker text={s.eyebrow[locale]} />
       <div>
-        <h2 class="display-1 text-[clamp(1.8rem,3.8vw,3.1rem)] text-navy text-balance">
+        <h2
+          class="display-1 text-[clamp(1.8rem,3.8vw,3.1rem)] text-navy text-balance"
+        >
           {s.title[locale]}
           {" "}
           <span class="mark">{s.mark[locale]}</span>
@@ -47,7 +62,7 @@ const images = [
             data-aos="fade-up"
           >
             <a
-              href={routes[locale][c.route]}
+              href={hrefFor(c.service)}
               class:list={[
                 "block overflow-hidden",
                 i % 2 === 1 && "md:order-2",
@@ -87,11 +102,15 @@ const images = [
                 ))}
               </ul>
               <a
-                href={routes[locale][c.route]}
+                href={hrefFor(c.service)}
                 class="link-line mt-8 inline-flex text-sm font-medium text-blue"
               >
                 {c.linkLabel[locale]}
-                <Icon name="arrow-right" size={15} sw={2} />
+                <Icon
+                  name="arrow-right"
+                  size={15}
+                  sw={2}
+                />
               </a>
             </div>
           </article>

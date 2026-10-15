@@ -1,6 +1,27 @@
 {
-  "route": "production",
+  "key": "production",
+  "url": {
+    "id": "produksi",
+    "en": "production"
+  },
+  "nav": {
+    "label": {
+      "id": "Produksi",
+      "en": "Production"
+    },
+    "order": 4
+  },
   "tag": "production",
+  "media": {
+    "hero": {
+      "slug": "botasupal",
+      "key": "mc-01"
+    },
+    "break": {
+      "slug": "botasupal",
+      "key": "mc-02"
+    }
+  },
   "tipe": "production",
   "brand": {
     "id": "Diatoer Production",
