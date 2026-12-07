@@ -3,7 +3,7 @@
 import { Image } from "astro:assets";
 import { photo } from "../../data/caseMedia";
 import { serviceHref, type Locale } from "../../i18n/ui";
-import { getPage, getServiceNav } from "../../lib/content";
+import { getPage, getServiceNav, resolveService } from "../../lib/content";
 import Icon from "../common/Icon.astro";
 import Kicker from "../ui/Kicker.astro";
 
@@ -15,12 +15,15 @@ const { locale } = Astro.props;
 const home = await getPage("home");
 const s = home.services;
 
-/** Cards link by service `key` — a typo fails the build, never a dead link. */
+/** Cards link by service file name — a typo fails the build, never a dead link. */
 const servicePages = await getServiceNav();
-const hrefFor = (key: string) => {
-  const svc = servicePages.find((x) => x.key === key);
+const hrefFor = (ref: string) => {
+  const svc = resolveService(servicePages, ref);
   if (!svc) {
-    throw new Error(`[home] service card links unknown service: ${key}`);
+    const known = servicePages.map((s) => s.id).join(", ");
+    throw new Error(
+      `[home] service card links unknown service: ${ref} (known: ${known})`,
+    );
   }
   return serviceHref(locale, svc.url);
 };

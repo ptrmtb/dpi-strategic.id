@@ -91,7 +91,8 @@ const metaShape = z.object({
 const services = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/services" }),
   schema: z.object({
-    /** Stable file identity (the content id). Write-once. */
+    /** Title shown in the Pages CMS list. Identity comes from the file
+     *  name (`entry.id`) — see `resolveService()` in src/lib/content.ts. */
     key: z.string(),
     /** Per-locale URL segment: /layanan/<id> · /en/services/<en>.
      *  (Not `slug`: Astro's glob loader reserves that key for entry ids.) */

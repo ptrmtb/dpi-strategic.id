@@ -70,8 +70,10 @@ A new service page gets its own two URLs **and** its own entry in the header
 dropdown and footer, in both languages — no developer needed.
 
 1. Service pages → **New**.
-2. **Key** — a short, permanent file name (`workshops`). **Set it once and do
-   not change it later**: it names the file.
+2. **Key** — the title shown in this CMS list (shown in the Service pages
+   list only). The **file name** is what other pages link to, so create the
+   page from a lowercase, hyphenated name (`workshops`, `market-entry`) —
+   after that the Key can be renamed freely.
 3. **Sub-brand name** — the bilingual display name.
 4. **Navigation → Menu label** (+ **Sort order**) — the label and position in
    the header dropdown and footer. `1, 2, 3 …` order the list; use e.g. `5` to

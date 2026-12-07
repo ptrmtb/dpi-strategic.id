@@ -213,7 +213,7 @@ content:
       primary: key
     fields:
       - name: key
-        label: Key (file name — do not change)
+        label: List title (shown in this CMS only)
         type: string
         required: true
       - { name: brand, label: Sub-brand name, component: bi }

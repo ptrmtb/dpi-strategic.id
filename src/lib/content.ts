@@ -25,40 +25,63 @@ export async function getPage(id: PageId) {
   return entry.data;
 }
 
+/** A service page's copy (the entry `data`). */
+export type ServiceContent = CollectionEntry<"services">["data"];
+
+/** A service page plus its identity — the content file name. */
+export type ServiceEntry = ServiceContent & { id: string };
+
+/** Every service entry, tagged with its file name (`market-entry`, …). */
+async function getServiceEntries(): Promise<ServiceEntry[]> {
+  return (await getCollection("services")).map((e) => ({ ...e.data, id: e.id }));
+}
+
 /** Every service page (any order). */
 export async function getServices() {
-  return (await getCollection("services")).map((e) => e.data);
+  return getServiceEntries();
 }
 
-/** All service pages in nav order (header dropdown + footer). */
+/** All service pages in nav order (header dropdown + footer + home cards). */
 export async function getServiceNav() {
-  return (await getCollection("services"))
-    .map((e) => e.data)
-    .sort((a, b) => a.nav.order - b.nav.order);
+  return (await getServiceEntries()).sort(
+    (a, b) => a.nav.order - b.nav.order,
+  );
 }
 
-/** One service page by its `key`, or undefined. */
-export async function getServiceByKey(key: string) {
-  return (await getCollection("services"))
-    .map((e) => e.data)
-    .find((s) => s.key === key);
+/**
+ * Resolve a service reference written in copy (home cards, …) to its entry.
+ *
+ * Identity is the file name (`entry.id`), which Pages CMS never rewrites —
+ * `key` is only the list title an editor may rename. The URL segments are
+ * matched too, so a reference keeps working if the file is ever renamed.
+ * Case- and whitespace-insensitive.
+ */
+export function resolveService(
+  services: ServiceEntry[],
+  ref: string,
+): ServiceEntry | undefined {
+  const want = ref.trim().toLowerCase();
+  return services.find((s) =>
+    [s.id, s.key, s.url.id, s.url.en].some((v) => v.toLowerCase() === want),
+  );
+}
+
+/** One service page by file name, `key`, or URL segment; undefined if none. */
+export async function getServiceByKey(ref: string) {
+  return resolveService(await getServices(), ref);
 }
 
 /** One service page by its per-locale URL segment, or undefined. */
 export async function getServiceByUrl(locale: Lang, segment: string) {
-  return (await getCollection("services"))
-    .map((e) => e.data)
-    .find((s) => s.url[locale] === segment);
+  return (await getServices()).find((s) => s.url[locale] === segment);
 }
 
-/** One service page by its `key` (throws when missing). */
-export async function getService(key: string) {
-  const s = await getServiceByKey(key);
-  if (!s) throw new Error(`[content] missing service: ${key}`);
+/** One service page by its file name / `key` (throws when missing). */
+export async function getService(ref: string) {
+  const s = await getServiceByKey(ref);
+  if (!s) throw new Error(`[content] missing service: ${ref}`);
   return s;
 }
-
-export type ServiceContent = CollectionEntry<"services">["data"];
 
 /** Every portfolio case, in content order. */
 export async function getCases() {
