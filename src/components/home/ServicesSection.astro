@@ -1,9 +1,14 @@
 ---
 /** Services — the four sub-brands as large editorial rows (not cards). */
 import { Image } from "astro:assets";
-import { photo } from "../../data/caseMedia";
+import { allCaseImages, getCaseCover, photo, slotPhoto } from "../../data/caseMedia";
 import { serviceHref, type Locale } from "../../i18n/ui";
-import { getPage, getServiceNav, resolveService } from "../../lib/content";
+import {
+  getPage,
+  getRealCases,
+  getServiceNav,
+  resolveService,
+} from "../../lib/content";
 import Icon from "../common/Icon.astro";
 import Kicker from "../ui/Kicker.astro";
 
@@ -27,12 +32,18 @@ const hrefFor = (ref: string) => {
   }
   return serviceHref(locale, svc.url);
 };
-const images = [
-  photo("botasupal", "group-final"),
-  photo("afpi-vida", "talkshow-wide"),
-  photo("afpi-vida", "cover"),
-  photo("botasupal", "mc-01"),
-];
+/* Row photo: the card's own pick (CMS) → the linked service page's hero photo
+   → the newest case's cover → any case photo. */
+const newest = (await getRealCases())[0];
+const fallbackImage =
+  (newest?.media ? getCaseCover(newest.media) : undefined) ??
+  allCaseImages()[0];
+const imageFor = (card: { service: string; media?: { slug?: string; key?: string } }) => {
+  const pinned = slotPhoto(card.media);
+  if (pinned) return pinned;
+  const svc = resolveService(servicePages, card.service);
+  return (svc && photo(svc.media.hero.slug, svc.media.hero.key)) ?? fallbackImage;
+};
 ---
 
 <section
@@ -73,7 +84,7 @@ const images = [
               aria-label={c.name[locale]}
             >
               <Image
-                src={images[i]!}
+                src={imageFor(c)!}
                 alt={c.name[locale]}
                 class="h-[46vh] w-full object-cover transition-transform duration-[1200ms] hover:scale-[1.03] md:h-[58vh]"
                 widths={[640, 1024, 1440]}

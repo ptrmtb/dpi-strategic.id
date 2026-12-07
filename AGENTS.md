@@ -39,6 +39,10 @@ under `src/content/`, and are edited by clients through **Pages CMS**:
   `resolveService()`.
 - CMS image paths (`/media/...`) are resolved to optimized `ImageMetadata` via
   `resolveImage()` in `src/data/caseMedia.ts`.
+- Cases are **newest first** (`date` field; undated ones last) in `getCases()` /
+  `getRealCases()`. Homepage photo slots are optional `{ slug, key }` picks
+  (`slotPhoto()`), falling back to the newest case — so the home page follows
+  recent work without code changes.
 
 See [`docs/pages-cms.md`](docs/pages-cms.md) for the editor guide (merged: setup,
 bilingual workflow, adding cases/service pages, developer notes).

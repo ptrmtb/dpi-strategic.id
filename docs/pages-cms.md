@@ -84,6 +84,9 @@ Fields are grouped top-to-bottom in the same order they appear on the page.
 1. **Portfolio** → **Add a case**.
 2. Fill in **Client**, **Tags**, and the bilingual **Case title / Location /
    Type / Objective / Headline metric**.
+3. **Event date** — set it and the case jumps to the top of the Work page, the
+   home Work section and every “related work” band (**newest first**). Leave it
+   empty when unknown; undated cases list after dated ones.
 3. Set **Type**:
    - **Real work** — documented client work. Also fill in the **URL slug**
      (`nusantara-launch-2026`) and the **Detail page** group; it gets a page at
@@ -139,7 +142,28 @@ Each card under **Page copy → Home page → Services → Service cards** has a
 list; you cannot type a name. (Previously this was a free-text “service key”,
 which is what let a rename break the home page links.)
 
-## 9. The home hero slides
+## 9. Home page photos (pinned or newest)
+
+Most homepage photos follow your **newest case** automatically. Where a section
+has a **Photo (optional)** field, you can pin a specific shot instead:
+
+| Section                                        | Photo field                                    | Follows when blank        |
+| ---------------------------------------------- | ---------------------------------------------- | ------------------------- |
+| Home → Hero → **Hero slides**                  | each slide's **Image**                         | the 5 newest case covers  |
+| Editorial bands → **Photo band**                | **Photo (optional)**                           | the newest case cover     |
+| Home → **Service cards** → each card            | **Photo (optional)**                           | that service page's photo |
+| Home → **Final CTA**                            | **Photo (optional)**                           | the newest case cover     |
+| Photo strip + Work section + Work page chapters | —                                              | always automatic          |
+
+To pin: choose the **Case** (a picker) and, if you want a specific shot, the
+**Photo key** — the file name without its `NN-` prefix and extension
+(`15-group-final.jpg` → `group-final`). Leave the key empty to use the case
+cover. Leave the whole field empty to let the section follow recent work.
+
+The opening (Hero) is the exception that always starts from its **Hero slides**
+list — reorder that list to choose which frame visitors see first.
+
+## 10. The hero slides
 
 The opening on `/` and `/en/` rotates through frames, crossfading every ~5.5s.
 
@@ -152,7 +176,7 @@ The opening on `/` and `/en/` rotates through frames, crossfading every ~5.5s.
 5. Two or more entries turn the carousel on; one or zero falls back to the single
    still frame built into the component.
 
-## 10. Uploading photos
+## 11. Uploading photos
 
 - Upload straight from an **Image** field (Cover image, Gallery, hero slide, …).
 - Case photos are stored in `src/media/cases/…` and optimised automatically.
@@ -160,7 +184,7 @@ The opening on `/` and `/en/` rotates through frames, crossfading every ~5.5s.
   Straight-from-camera files are far too large and slow the site down.
 - File names are tidied automatically (lowercased, spaces → hyphens).
 
-## 11. Please be careful with these
+## 12. Please be careful with these
 
 | Action                         | Why it matters                                                        |
 | ------------------------------ | --------------------------------------------------------------------- |
@@ -172,7 +196,7 @@ The opening on `/` and `/en/` rotates through frames, crossfading every ~5.5s.
 
 Service pages **cannot be renamed or deleted** from the CMS (by design).
 
-## 12. Troubleshooting
+## 13. Troubleshooting
 
 **I saved but the site still shows the old text.** Wait a minute or two for the
 build, then hard-refresh (`Ctrl`/`Cmd` + `Shift` + `R`).
@@ -189,7 +213,7 @@ spaces/uppercase, or an unknown icon. The error message names the field.
 **A photo on a service page is not showing.** Re-check **Case folder** and **Photo
 key** against the actual file name in the photo library.
 
-## 13. Quick reference
+## 14. Quick reference
 
 | I want to…                          | Go to                                                       |
 | ----------------------------------- | ----------------------------------------------------------- |

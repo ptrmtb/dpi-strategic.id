@@ -23,6 +23,28 @@
     },
     "slides": [
       {
+        "image": "/media/cases/fekdi-ifse-2026/01-cover.jpg",
+        "visualAlt": {
+          "id": "Panggung utama FEKDI × IFSE 2026 di Jakarta International Convention Center dengan audiens memenuhi ruangan.",
+          "en": "The FEKDI × IFSE 2026 main stage at the Jakarta International Convention Center, with the hall full of attendees."
+        },
+        "kicker": {
+          "id": "FEKDI × IFSE 2026 · JICC Jakarta",
+          "en": "FEKDI × IFSE 2026 · JICC Jakarta"
+        }
+      },
+      {
+        "image": "/media/cases/bfn-2026/01-cover.jpg",
+        "visualAlt": {
+          "id": "Peserta Bulan Fintech Nasional 2026 duduk di kursi modul sambil mengikuti sesi.",
+          "en": "Attendees at Bulan Fintech Nasional 2026 on modular seating during a session."
+        },
+        "kicker": {
+          "id": "Bulan Fintech Nasional 2026",
+          "en": "Bulan Fintech Nasional 2026"
+        }
+      },
+      {
         "image": "/media/cases/afpi-vida/04-talkshow-wide.jpg",
         "visualAlt": {
           "id": "Sesi talkshow VIDA × AFPI Lending Day dengan panelis di atas panggung.",
@@ -64,17 +86,6 @@
         "kicker": {
           "id": "BOTASUPAL · Momen penandatanganan",
           "en": "BOTASUPAL · The signing moment"
-        }
-      },
-      {
-        "image": "/media/cases/botasupal/03-signing-group.jpg",
-        "visualAlt": {
-          "id": "Foto bersama setelah penandatanganan kerja sama BOTASUPAL.",
-          "en": "A group photo after the BOTASUPAL partnership signing."
-        },
-        "kicker": {
-          "id": "BOTASUPAL · Satu tim, satu komitmen",
-          "en": "BOTASUPAL · One team, one commitment"
         }
       }
     ],
@@ -209,7 +220,11 @@
           "id": "Jelajahi DPI Strategic",
           "en": "Explore DPI Strategic"
         },
-        "service": "market-entry"
+        "service": "market-entry",
+        "media": {
+          "slug": "fekdi-ifse-2026",
+          "key": "03-panel"
+        }
       },
       {
         "name": {
@@ -238,7 +253,11 @@
           "id": "Jelajahi Diatoer Kerja",
           "en": "Explore Diatoer Kerja"
         },
-        "service": "corporate"
+        "service": "corporate",
+        "media": {
+          "slug": "fekdi-ifse-2026",
+          "key": "06-speakers"
+        }
       },
       {
         "name": {
@@ -296,7 +315,11 @@
           "id": "Jelajahi Diatoer Production",
           "en": "Explore Diatoer Production"
         },
-        "service": "production"
+        "service": "production",
+        "media": {
+          "slug": "bfn-2026",
+          "key": "02-booth"
+        }
       }
     ]
   },
@@ -570,6 +593,10 @@
     "lead": {
       "id": "Ceritakan kebutuhan Anda — balasan pertama datang dalam 1 hari kerja, lewat WhatsApp.",
       "en": "Tell us about your event — the first reply lands within one business day, on WhatsApp."
+    },
+    "media": {
+      "slug": "bfn-2026",
+      "key": "05-tables"
     }
   }
 }

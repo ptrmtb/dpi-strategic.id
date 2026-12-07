@@ -165,6 +165,12 @@ const cases = defineCollection({
     slug: z.string().optional(),
     /** Folder name under src/media/cases (real cases only). */
     media: z.string().optional(),
+    /** Event date, ISO (YYYY-MM-DD) — drives “newest first” ordering.
+     *  Omit when unknown; undated cases sort after dated ones. */
+    date: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD")
+      .optional(),
     status: z.enum(["real", "placeholder"]),
     /** Real cases only — "mock" until the client approves the copy. */
     copy: z.enum(["mock", "final"]).optional(),

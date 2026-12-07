@@ -95,13 +95,17 @@ content:
     create: { label: Add a case }
     view:
       primary: client
-      fields: [client, status, copy, location.id]
+      fields: [client, date, status, copy, location.id]
       search: [client, objective.id]
-      sort: [client, status, copy]
-      default: { sort: client, order: asc }
+      sort: [date, client, status]
+      default: { sort: date, order: desc }
     fields:
       - { name: client, label: Client, type: string, required: true }
       - { name: glyph, label: Fallback tile glyph, type: string }
+      - name: date
+        label: Event date (drives “newest first”)
+        type: date
+        description: Leave empty when unknown — undated cases list after dated ones.
       - name: status
         label: Type
         type: select
@@ -433,6 +437,20 @@ content:
                       collection: services
                       value: '{name}'
                       label: '{fields.key}'
+                  # Row photo: blank = the linked service page's hero photo,
+                  # then the newest case. Pick a case to override.
+                  - name: media
+                    label: Photo (optional)
+                    type: object
+                    fields:
+                      - name: slug
+                        label: Case
+                        type: reference
+                        options:
+                          collection: cases
+                          value: '{fields.media}'
+                          label: '{fields.client}'
+                      - { name: key, label: "Photo key (blank = cover)", type: string }
           - name: seek
             label: SEEK process
             type: object
@@ -498,6 +516,19 @@ content:
               - { name: title, label: Title, type: string, localized: true }
               - { name: mark, label: Title highlight, type: string, localized: true }
               - { name: lead, label: Lead, type: text, localized: true }
+              # Photo: blank = the newest case's cover. Pick a case to pin it.
+              - name: media
+                label: Photo (optional)
+                type: object
+                fields:
+                  - name: slug
+                    label: Case
+                    type: reference
+                    options:
+                      collection: cases
+                      value: '{fields.media}'
+                      label: '{fields.client}'
+                  - { name: key, label: "Photo key (blank = cover)", type: string }
       - name: page-editorial
         label: Editorial bands (home)
         type: file
@@ -517,6 +548,19 @@ content:
             type: object
             fields:
               - { name: caption, label: Caption, type: string, localized: true }
+              # Photo: blank = the newest case's cover. Pick a case to pin it.
+              - name: media
+                label: Photo (optional)
+                type: object
+                fields:
+                  - name: slug
+                    label: Case
+                    type: reference
+                    options:
+                      collection: cases
+                      value: '{fields.media}'
+                      label: '{fields.client}'
+                  - { name: key, label: "Photo key (blank = cover)", type: string }
           - name: film
             label: Film
             type: object

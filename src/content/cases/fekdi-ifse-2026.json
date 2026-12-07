@@ -1,0 +1,70 @@
+{
+  "slug": "fekdi-ifse-2026",
+  "media": "fekdi-ifse-2026",
+  "date": "2026-09-24",
+  "status": "real",
+  "copy": "mock",
+  "glyph": "FEKDI × IFSE",
+  "tags": ["kerja", "production"],
+  "title": {
+    "id": "FEKDI × IFSE 2026",
+    "en": "FEKDI × IFSE 2026"
+  },
+  "client": "FEKDI × IFSE 2026",
+  "location": {
+    "id": "Jakarta",
+    "en": "Jakarta"
+  },
+  "type": {
+    "id": "Forum nasional & pameran fintech (3 hari)",
+    "en": "National forum & fintech expo (3 days)"
+  },
+  "objective": {
+    "id": "Menempatkan kehadiran brand di tengah agenda ekonomi keuangan digital nasional — dari panggung panel hingga area pameran, selama tiga hari penuh.",
+    "en": "Place the brand at the centre of the national digital-finance agenda — from the panel stage to the expo floor, across three full days."
+  },
+  "metric": {
+    "id": "3 hari · JICC Jakarta · 24–26 Sep 2026",
+    "en": "3 days · JICC Jakarta · 24–26 Sep 2026"
+  },
+  "detail": {
+    "dateLabel": {
+      "id": "24–26 September 2026",
+      "en": "24–26 September 2026"
+    },
+    "industry": {
+      "id": "Ekonomi keuangan digital & fintech",
+      "en": "Digital finance & fintech"
+    },
+    "summary": {
+      "id": "Festival Ekonomi Keuangan Digital Indonesia yang digelar bersama Indonesia Fintech Summit & Expo 2026 di Jakarta International Convention Center — mempertemukan pemerintah, bank sentral, otoritas jasa keuangan, dan pelaku industri dalam satu panggung: “Mempererat Sinergi, Memacu Inovasi, Mencetak Talenta Unggul Berdaya Saing Global”.",
+      "en": "The Festival Ekonomi Keuangan Digital Indonesia, held alongside the Indonesia Fintech Summit & Expo 2026 at the Jakarta International Convention Center — bringing government, the central bank, the financial services authority and industry onto one stage: “Stronger synergy, faster innovation, world-class digital talent”."
+    },
+    "whatWeDid": {
+      "id": [
+        "Penataan panggung utama, ruang panel, dan alur sesi",
+        "Koordinasi rundown, moderator, dan pembicara",
+        "Dokumentasi foto menyeluruh selama tiga hari acara"
+      ],
+      "en": [
+        "Main stage, panel area and session flow setup",
+        "Run-of-show, moderator and speaker coordination",
+        "Full photo coverage across all three event days"
+      ]
+    },
+    "highlight": {
+      "id": "Sinergi nasional, satu panggung.",
+      "en": "A national synergy on one stage."
+    }
+  },
+  "image": "/media/cases/fekdi-ifse-2026/01-cover.jpg",
+  "gallery": [
+    "/media/cases/fekdi-ifse-2026/01-cover.jpg",
+    "/media/cases/fekdi-ifse-2026/02-hall.jpg",
+    "/media/cases/fekdi-ifse-2026/03-panel.jpg",
+    "/media/cases/fekdi-ifse-2026/04-panel-wide.jpg",
+    "/media/cases/fekdi-ifse-2026/05-talk-panel.jpg",
+    "/media/cases/fekdi-ifse-2026/06-speakers.jpg",
+    "/media/cases/fekdi-ifse-2026/07-speakers-date.jpg"
+  ]
+}

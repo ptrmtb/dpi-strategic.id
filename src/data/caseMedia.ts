@@ -84,6 +84,19 @@ export function allCaseImages(): ImageMetadata[] {
   return entries.map((e) => e.meta);
 }
 
+/** A CMS photo slot — pick a case (folder) and optionally a photo key. */
+export type PhotoSlot = { slug?: string; key?: string };
+
+/**
+ * Resolve an editor-picked slot: case + photo key → that photo, key empty →
+ * the case cover, nothing picked → undefined (the caller falls back to the
+ * newest case, so a section is never empty).
+ */
+export function slotPhoto(slot?: PhotoSlot): ImageMetadata | undefined {
+  if (!slot?.slug) return undefined;
+  return photo(slot.slug, slot.key ?? "");
+}
+
 /** Photo by key, falling back to the case cover so a slot is never empty. */
 export function photo(
   slug: string,

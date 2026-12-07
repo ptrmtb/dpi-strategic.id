@@ -7,16 +7,27 @@
 
 ## What ships today
 
-Two documented, real cases — `status: "real"`, each with photos, a gallery and a
-detail page at `/karya/<slug>` (`/en/work/<slug>`):
+Four documented, real cases — `status: "real"`, each with photos, a gallery and
+a detail page at `/karya/<slug>` (`/en/work/<slug>`):
 
-| File                                | Title                                                | Client                 | Tags                                                  |
-| ----------------------------------- | ---------------------------------------------------- | ---------------------- | ----------------------------------------------------- |
-| `src/content/cases/botasupal.json`  | BOTASUPAL Forum, Bank Indonesia Kaltara 2026         | Bank Indonesia Kaltara | `kerja` `dpi_strategic_and_production` `production`   |
-| `src/content/cases/afpi-vida.json`  | VIDA × AFPI Lending Day                              | VIDA × AFPI            | `kerja` `production`                                  |
+| File                                    | Title                                           | Client                   | Date       | Tags                                |
+| --------------------------------------- | ----------------------------------------------- | ------------------------ | ---------- | ----------------------------------- |
+| `src/content/cases/fekdi-ifse-2026.json`| FEKDI × IFSE 2026                                | *to confirm*             | 2026-09-24 | `kerja` `production`                |
+| `src/content/cases/bfn-2026.json`       | Bulan Fintech Nasional (BFN) 2026                | *to confirm*             | *unknown*  | `kerja` `production`                |
+| `src/content/cases/botasupal.json`      | BOTASUPAL Forum, Bank Indonesia Kaltara 2026     | Bank Indonesia Kaltara   | —          | `kerja` `dpi_strategic_and_production` `production` |
+| `src/content/cases/afpi-vida.json`      | VIDA × AFPI Lending Day                          | VIDA × AFPI              | —          | `kerja` `production`                |
 
-Both still carry `copy: "mock"` — the on-page write-up is stand-in copy until the
-client approves it (photos and video are real).
+All four carry `copy: "mock"` — the write-up is stand-in copy until the client
+approves it (photos and video are real).
+
+**Still to confirm on the two new ones**
+
+- Commissioning **client** (`client` field) and, for BFN, the **venue/dates**
+  and outcome **metric**.
+- BFN's media keys `06`–`09` and `11`–`14` are unnamed because those frames
+  could not be reviewed when they were imported — rename the files (and the
+  matching `gallery` paths) once someone has looked at them.
+
 
 ## The six fictional cases are gone
 

@@ -2,8 +2,9 @@
 /** Hero — the rotating opening frame, the promise, and the primary CTA. */
 import MediaHero, { type HeroSlide } from "../media/MediaHero.astro";
 import Icon from "../common/Icon.astro";
-import { getPage } from "../../lib/content";
-import { photo, resolveImage } from "../../data/caseMedia";
+import type { ImageMetadata } from "astro";
+import { getPage, getRealCases } from "../../lib/content";
+import { allCaseImages, getCaseCover, resolveImage } from "../../data/caseMedia";
 import { routes, type Locale } from "../../i18n/ui";
 
 interface Props {
@@ -14,31 +15,30 @@ const { locale } = Astro.props;
 const home = await getPage("home");
 const hero = home.hero;
 
-/* Photo slots live in the component (see docs/pages-cms.md); each frame's
-   caption + alt text comes from `hero.slides`, so editors can swap them
-   without a deploy. An empty or partial block falls back to these slots,
-   and extra CMS slides are honoured. */
-const slotPicks = [
-  { slug: "afpi-vida", key: "talkshow-wide" },
-  { slug: "botasupal", key: "audience" },
-  { slug: "afpi-vida", key: "audience-landscape" },
-  { slug: "botasupal", key: "signed-raised" },
-  { slug: "botasupal", key: "signing-group" },
-];
+/* Each frame's photo, alt text and caption come from `hero.slides` (CMS).
+   Where the block is empty or shorter, the remaining frames use the newest
+   cases' covers — so the opening follows recent work with no deploy. */
 const cmsSlides = Array.isArray(hero.slides) ? hero.slides : [];
+const fallbacks = (await getRealCases())
+  .map((c) => (c.media ? getCaseCover(c.media) : undefined))
+  .filter((img): img is ImageMetadata => Boolean(img))
+  .slice(0, 5);
+if (!fallbacks.length) {
+  const any = allCaseImages()[0];
+  if (any) fallbacks.push(any);
+}
 const frames: HeroSlide[] = Array.from(
-  { length: Math.max(slotPicks.length, cmsSlides.length) },
+  { length: Math.max(cmsSlides.length, fallbacks.length) },
   (_, i) => {
     const cms = cmsSlides[i];
-    const slot = slotPicks[i] ?? slotPicks[0]!;
     return {
-      src: resolveImage(cms?.image) ?? photo(slot.slug, slot.key)!,
+      src: resolveImage(cms?.image) ?? fallbacks[i % fallbacks.length]!,
       alt: cms?.visualAlt?.[locale] ?? hero.visualAlt[locale],
       kicker: cms?.kicker?.[locale] ?? "",
     };
   },
 );
-const still = photo("afpi-vida", "talkshow-wide");
+const still = resolveImage(cmsSlides[0]?.image) ?? fallbacks[0]!;
 ---
 
 <MediaHero

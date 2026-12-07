@@ -1,8 +1,8 @@
 ---
 /** ParallaxBand — a full-bleed photo that drifts on scroll. */
 import ParallaxImage from "../media/ParallaxImage.astro";
-import { getPage } from "../../lib/content";
-import { photo } from "../../data/caseMedia";
+import { allCaseImages, getCaseCover, slotPhoto } from "../../data/caseMedia";
+import { getPage, getRealCases } from "../../lib/content";
 import type { Locale } from "../../i18n/ui";
 
 interface Props {
@@ -11,7 +11,13 @@ interface Props {
 
 const { locale } = Astro.props;
 const site = await getPage("editorial");
-const image = photo("botasupal", "group-final");
+/* Band photo: the editor's pick (Editorial bands → Photo band) → else the
+   newest case's cover, so this band follows recent work automatically. */
+const newest = (await getRealCases())[0];
+const image =
+  slotPhoto(site.band.media) ??
+  (newest?.media ? getCaseCover(newest.media) : undefined) ??
+  allCaseImages()[0];
 ---
 
 <section class="bg-cream">

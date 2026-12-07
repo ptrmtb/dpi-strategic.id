@@ -1,0 +1,76 @@
+{
+  "slug": "bfn-2026",
+  "media": "bfn-2026",
+  "status": "real",
+  "copy": "mock",
+  "glyph": "BFN",
+  "tags": ["kerja", "production"],
+  "title": {
+    "id": "Bulan Fintech Nasional (BFN) 2026",
+    "en": "Bulan Fintech Nasional (BFN) 2026"
+  },
+  "client": "Bulan Fintech Nasional 2026",
+  "location": {
+    "id": "Jakarta",
+    "en": "Jakarta"
+  },
+  "type": {
+    "id": "Rangkaian acara industri fintech",
+    "en": "Fintech industry event series"
+  },
+  "objective": {
+    "id": "Menyatukan cerita dan kehadiran brand dalam rangkaian Bulan Fintech Nasional — panggung, tamu, dan dokumentasi berjalan dalam satu alur.",
+    "en": "Tie the brand's story and presence into the Bulan Fintech Nasional line-up — stage, guests and documentation running as one flow."
+  },
+  "metric": {
+    "id": "Rangkaian acara · panggung & area pameran",
+    "en": "Event series · stage & expo floor"
+  },
+  "detail": {
+    "dateLabel": {
+      "id": "2026",
+      "en": "2026"
+    },
+    "industry": {
+      "id": "Teknologi finansial",
+      "en": "Financial technology"
+    },
+    "summary": {
+      "id": "Bagian dari rangkaian Bulan Fintech Nasional 2026 — pertemuan pelaku fintech, regulator, dan mitra dalam satu agenda nasional, lengkap dengan area pameran dan demonstrasi teknologi.",
+      "en": "Part of the Bulan Fintech Nasional 2026 line-up — fintech players, regulators and partners in one national agenda, with an expo floor and technology demonstrations alongside the sessions."
+    },
+    "whatWeDid": {
+      "id": [
+        "Penataan panggung, area sesi, dan alur tamu",
+        "Dukungan area pameran dan demonstrasi teknologi",
+        "Dokumentasi foto sepanjang rangkaian acara"
+      ],
+      "en": [
+        "Stage, session area and guest-flow setup",
+        "Expo-floor and technology-demo support",
+        "Photo coverage across the event series"
+      ]
+    },
+    "highlight": {
+      "id": "Satu bulan, satu agenda industri.",
+      "en": "One month, one industry agenda."
+    }
+  },
+  "image": "/media/cases/bfn-2026/01-cover.jpg",
+  "gallery": [
+    "/media/cases/bfn-2026/01-cover.jpg",
+    "/media/cases/bfn-2026/02-booth.jpg",
+    "/media/cases/bfn-2026/03-expo.jpg",
+    "/media/cases/bfn-2026/04-hall.jpg",
+    "/media/cases/bfn-2026/05-tables.jpg",
+    "/media/cases/bfn-2026/06.jpg",
+    "/media/cases/bfn-2026/07.jpg",
+    "/media/cases/bfn-2026/08.jpg",
+    "/media/cases/bfn-2026/09.jpg",
+    "/media/cases/bfn-2026/10-audience.jpg",
+    "/media/cases/bfn-2026/11.jpg",
+    "/media/cases/bfn-2026/12.jpg",
+    "/media/cases/bfn-2026/13.jpg",
+    "/media/cases/bfn-2026/14.jpg"
+  ]
+}

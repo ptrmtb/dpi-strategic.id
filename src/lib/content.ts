@@ -85,12 +85,20 @@ export async function getService(ref: string) {
 
 /** Every portfolio case, in content order. */
 export async function getCases() {
-  return (await getCollection("cases")).map((e) => e.data);
+  return (await getCollection("cases")).map((e) => e.data).sort(byDateDesc);
 }
 
-/** Documented, real cases only (those with a detail page). */
+/** Newest first; cases without a `date` keep their content order after them. */
+function byDateDesc<T extends { date?: string }>(a: T, b: T) {
+  const da = a.date ? Date.parse(a.date) : 0;
+  const db = b.date ? Date.parse(b.date) : 0;
+  return db - da;
+}
+
+/** Documented, real cases only (those with a detail page), newest first. */
 export async function getRealCases() {
   return (await getCollection("cases"))
     .filter((e) => e.data.status === "real")
-    .map((e) => e.data);
+    .map((e) => e.data)
+    .sort(byDateDesc);
 }
