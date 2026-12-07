@@ -152,7 +152,7 @@ Tiga kemampuan:
 
 **Kicker:** Karya
 
-**Paragraf:** "Enam studi kasus lintas lini: korporat, market entry, personal, dan produksi."
+**Paragraf:** "Studi kasus nyata lintas lini: korporat, market entry, personal, dan produksi."
 
 - Kartu kasus ditampilkan di seksi ini (label metrik diawali _Hasil_); teks lengkap kartu ada di Bagian 4.
 - **Tombol:** "Lihat semua karya"
@@ -251,7 +251,7 @@ kata-per-kata.
 Catatan: "Fase bisa disesuaikan dengan jadwal Anda — timeline dengan milestone yang jelas dikirim setelah sesi pertama."
 
 **Karya — _Kasus terkait acara korporat._**
-"Enam studi kasus dibangun sebagai contoh — karya nyata Anda bisa menjadi yang berikutnya." · Tombol: "Semua karya korporat"
+"Karya nyata yang sudah terdokumentasi — karya nyata Anda bisa menjadi yang berikutnya." · Tombol: "Semua karya korporat"
 
 **CTA — _Mari rancang acara yang menghasilkan._**
 "Balasan pertama datang dalam 1 hari kerja lewat WhatsApp — ringkasan pendekatan, struktur tim, dan estimasi yang transparan." · Tombol: "Rencanakan acara Anda"
@@ -396,7 +396,7 @@ Catatan: "Satu standar mutu untuk semua proyek — baik modul kecil maupun produ
 
 ---
 
-## 4. Halaman Karya / Portofolio (`/portofolio`)
+## 4. Halaman Karya (`/karya`)
 
 **Kicker:** Karya
 
@@ -408,50 +408,33 @@ Catatan: "Satu standar mutu untuk semua proyek — baik modul kecil maupun produ
 
 - Label: "Filter berdasarkan lini layanan"
 - Opsi: Semua · Kerja · Strategic · Personal · Production
-- Keterangan hasil: "6 karya ditampilkan" (jumlah menyesuaikan filter)
 - Pesan kosong: "Belum ada karya untuk filter ini — coba kategori lain."
 
-**Catatan halaman:** "Setiap kartu adalah contoh format pekerjaan. Studi kasus nyata dengan foto dan angka akan melengkapi halaman ini seiring dokumentasi proyek selesai."
+**Seksi contoh format:** hanya dirender selama ada kartu berstatus `placeholder` — saat ini tidak ada, jadi seksi itu disembunyikan.
 
-### 4.1 Kartu studi kasus (konten kartu, urutan tampil)
+### 4.1 Kartu studi kasus (konten kartu)
 
-Kartu menampilkan: label kategori · klien · lokasi · jenis acara · tujuan · _Hasil_ (metrik) · tombol "Selengkapnya". Tombol "Selengkapnya" membuka halaman Kontak dengan kasus terkait sudah terisi di pesan WhatsApp.
+Teks kartu ada di `src/content/cases/*.json` dan diedit lewat Pages CMS — bagian
+ini hanya mencatat apa yang tampil. Ada dua studi kasus terdokumentasi:
 
-**1. Verena** — kategori: _Kerja, Production_
+**1. VIDA × AFPI Lending Day** — kategori: _Kerja, Production_
 
-- Klien: Verena (SaaS) · Lokasi: Jakarta · Jenis: Peluncuran produk
-- Tujuan: "Peluncuran yang menjadi mesin prospek: 300+ kontak enterprise berkualitas."
-- Metrik: "300+ tamu · 45 prospek · liputan 3 media"
+- Klien: VIDA × AFPI · Lokasi: Jakarta · Jenis: Lending Day & sesi panel
+- Tujuan: "Menempatkan brand di tengah percakapan industri fintech lending lewat sesi panel, dengan kehadiran yang terjaga dari banner sampai ruang diskusi."
+- Hasil: "1 hari · 300+ peserta · 1 sesi panel"
+- Halaman detail: `/karya/afpi-vida-lending-day`
 
-**2. Meridian** — kategori: _Kerja, Production_
+**2. Forum BOTASUPAL Bank Indonesia Kaltara 2026** — kategori: _Kerja, DPI Strategic & DPI Production, Production_
 
-- Klien: Meridian Capital · Lokasi: Jakarta · Jenis: Summit 2 hari
-- Tujuan: "Memposisikan Meridian sebagai penyelenggara kawasan dan membangun pipeline kemitraan."
-- Metrik: "1.200 delegasi · 24 pembicara · 8/10 sponsor"
+- Klien: Bank Indonesia Kaltara · Lokasi: Kalimantan Utara · Jenis: Forum daerah & penandatanganan kerja sama
+- Tujuan: "Menghadirkan satu forum bagi pelaku usaha dan pemangku kepentingan daerah, lalu meresmikan kerja sama lewat penandatanganan di panggung utama."
+- Hasil: "2 hari · 300+ peserta · 1 penandatanganan"
+- Halaman detail: `/karya/forum-botasupal-kaltara-2026`
 
-**3. Sinar** — kategori: _Kerja_
-
-- Klien: Sinar Group · Lokasi: Kantor pusat + remote · Jenis: Acara internal hybrid
-- Tujuan: "Pesan kepemimpinan sampai ke seluruh karyawan — anniversary yang terasa hidup."
-- Metrik: "2.500 karyawan terjangkau"
-
-**4. Nordica** — kategori: _Strategic, Kerja, Production_
-
-- Klien: Nordica (wellness) · Lokasi: Jakarta · Jenis: Market entry + peluncuran
-- Tujuan: "Masuk dengan aman: kejelasan regulasi, visibilitas pemerintah, dan peluncuran yang membuktikan brand."
-- Metrik: "3 briefing G2B · 12 meeting distributor"
-
-**5. KILAU** — kategori: _Kerja, Production_
-
-- Klien: KILAU (fashion) · Lokasi: 4 kota · Jenis: Roadshow multi-kota
-- Tujuan: "Kesadaran nasional dan penjualan terukur di empat kota dengan satu anggaran tur."
-- Metrik: "4 kota · 22 ribu pengunjung"
-
-**6. Rani & Aga** — kategori: _Personal, Production_
-
-- Klien: Rani & Aga · Lokasi: Bandung · Jenis: Pernikahan
-- Tujuan: "Akhir pekan tanpa stres untuk pasangan dan 400 tamu — satu tim menggantikan kekacauan multi-vendor."
-- Metrik: "400 tamu · 1 tim (6 vendor → 1)"
+Keduanya masih `copy: "mock"` sampai klien menyetujui teksnya. Enam kartu
+"contoh format" fiktif (Verena, Meridian, Sinar, Nordica, KILAU, Rani & Aga)
+sudah dihapus, sehingga daftar contoh format menyembunyikan dirinya selama belum
+ada kartu berstatus `placeholder`.
 
 ---
 

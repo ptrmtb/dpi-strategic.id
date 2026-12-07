@@ -52,10 +52,6 @@
       "id": "Setiap proyek adalah cerita — panggung, orang, dan momen yang kami kelola dari awal sampai akhir.",
       "en": "Every project is a story — the stage, the people, and the moments we run from start to finish."
     },
-    "realLabel": {
-      "id": "Karya nyata",
-      "en": "Real work"
-    },
     "moreTitle": {
       "id": "Contoh format kerja kami.",
       "en": "Formats of work we deliver."
@@ -71,10 +67,6 @@
     "all": {
       "id": "Semua",
       "en": "All"
-    },
-    "cta": {
-      "id": "Mulai percakapan",
-      "en": "Start a conversation"
     }
   },
   "contact": {

@@ -151,7 +151,7 @@ Three capabilities:
 
 **Kicker:** Work
 
-**Paragraph:** "Six case studies across our lines: corporate, market entry, personal, and production."
+**Paragraph:** "Documented case studies across our lines: corporate, market entry, personal, and production."
 
 - Case cards appear in this section (metric label prefixed with _Result_); full card copy lives in Section 4.
 - **Button:** "View all work"
@@ -250,7 +250,7 @@ never word-by-word translations.
 Note: "Phases flex around your calendar — a milestone timeline is sent right after the first session."
 
 **Work — _Related cases in corporate._**
-"Six case studies stand in as examples — your real work can be the next one." · Button: "All corporate work"
+"Documented real work so far — your real work can be the next one." · Button: "All corporate work"
 
 **CTA — _Let’s design an event that delivers._**
 "The first reply lands within one business day on WhatsApp — approach summary, team structure, and a transparent estimate." · Button: "Let's Connect"
@@ -395,7 +395,7 @@ Note: "One quality standard for every project — from a small module to a multi
 
 ---
 
-## 4. Work / Portfolio page (`/en/portfolio`)
+## 4. Work page (`/en/work`)
 
 **Kicker:** Work
 
@@ -407,50 +407,33 @@ Note: "One quality standard for every project — from a small module to a multi
 
 - Label: "Filter by service line"
 - Options: All · Corporate · Strategic · Personal · Production
-- Count label: "6 cases shown" (number adapts to the filter)
 - Empty message: "No work matches this filter yet — try another category."
 
-**Page note:** "Each card is an example of the work formats we deliver. Real case studies with photos and numbers will fill this page as projects get documented."
+**Examples section:** rendered only while at least one `status: "placeholder"` case exists — currently none, so it is hidden.
 
-### 4.1 Case-study cards (card copy, display order)
+### 4.1 Case-study cards (card copy)
 
-Cards show: category label · client · location · event type · objective · _Result_ (metric) · "Learn more" button. The "Learn more" button opens the Contact page with the relevant case already filled into the WhatsApp message.
+Card copy lives in `src/content/cases/*.json` and is edited in Pages CMS — this
+section only records what ships. Two documented cases exist:
 
-**1. Verena** — categories: _Corporate, Production_
+**1. VIDA × AFPI Lending Day** — categories: _Corporate, Production_
 
-- Client: Verena (SaaS) · Location: Jakarta · Type: Product launch
-- Objective: "A launch that works as a lead engine: 300+ qualified enterprise contacts."
-- Metric: "300+ guests · 45 leads · 3 outlets coverage"
+- Client: VIDA × AFPI · Location: Jakarta · Type: Lending Day & panel session
+- Objective: "Put the brand inside the fintech-lending conversation through a panel session, with a presence that carries from the banner to the discussion room."
+- Metric: "1 day · 300+ attendees · 1 panel session"
+- Detail page: `/en/work/afpi-vida-lending-day`
 
-**2. Meridian** — categories: _Corporate, Production_
+**2. BOTASUPAL Forum, Bank Indonesia Kaltara 2026** — categories: _Corporate, DPI Strategic & DPI Production, Production_
 
-- Client: Meridian Capital · Location: Jakarta · Type: 2-day summit
-- Objective: "Position Meridian as the region’s convenor and build a partnership pipeline."
-- Metric: "1,200 delegates · 24 speakers · 8/10 sponsors renewed"
+- Client: Bank Indonesia Kaltara · Location: North Kalimantan · Type: Regional forum & partnership signing
+- Objective: "Bring regional businesses and stakeholders into one forum, then formalise the partnership with an on-stage signing."
+- Metric: "2 days · 300+ delegates · 1 signing"
+- Detail page: `/en/work/forum-botasupal-kaltara-2026`
 
-**3. Sinar** — categories: _Corporate_
-
-- Client: Sinar Group · Location: HQ + remote · Type: Hybrid internal event
-- Objective: "The leadership message lands and culture gets a genuine beat."
-- Metric: "2,500 employees reached"
-
-**4. Nordica** — categories: _Strategic, Corporate, Production_
-
-- Client: Nordica (wellness) · Location: Jakarta · Type: Market entry + launch
-- Objective: "Enter safely and credibly: regulatory clarity, government visibility, and a launch that proves the brand."
-- Metric: "3 G2B briefings · 12 distributor meetings"
-
-**5. KILAU** — categories: _Corporate, Production_
-
-- Client: KILAU (fashion) · Location: 4 cities · Type: Multi-city roadshow
-- Objective: "National awareness and measurable sales across four cities on one touring budget."
-- Metric: "4 cities · 22k visitors"
-
-**6. Rani & Aga** — categories: _Personal, Production_
-
-- Client: Rani & Aga · Location: Bandung · Type: Wedding
-- Objective: "A flawless, stress-free weekend for the couple and 400 guests — one accountable team."
-- Metric: "400 guests · one team (6 vendors → 1)"
+Both carry `copy: "mock"` until the client approves the write-up. The six
+fictional "format example" cards (Verena, Meridian, Sinar, Nordica, KILAU,
+Rani & Aga) were removed, so the format-example list hides itself while none
+exist.
 
 ---
 

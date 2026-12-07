@@ -8,7 +8,8 @@
 
    • status:"real"        → documented client work (real photos,
                             detail page at /karya/<slug>)
-   • status:"placeholder" → fictional design template (see
+   • status:"placeholder" → fictional design template (links to the
+                            contact form; none ship today — see
                             knowledge_base/PORTFOLIO_CASES.md);
                             never present as real client work.
    Real cases whose write-up is still pending client approval

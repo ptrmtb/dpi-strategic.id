@@ -1,6 +1,13 @@
 # Site Plan — dpi-strategic.id v1
 
-> Status: PLAN ONLY (nothing built yet). Inputs: `RESEARCH.md` (structure, copy, visual), `TARGET_MARKET.md` (market→CTA map), `PORTFOLIO_CASES.md` (6 placeholder cases).
+> Status: PLAN ONLY (nothing built yet). Inputs: `RESEARCH.md` (structure, copy, visual), `TARGET_MARKET.md` (market→CTA map), `PORTFOLIO_CASES.md` (portfolio status).
+>
+> ⚠️ **Partly superseded — trust the code, not this file.** The site shipped and
+> then changed: the portfolio hub is **`/karya`** (not `/portofolio`), it lists
+> **only documented real cases** (the six fictional placeholders were deleted),
+> the “segmented CTA” band and the work-format example list are **not rendered**,
+> and all copy now lives in `src/content/` (Pages CMS) rather than in this plan.
+> See [`docs/pages-cms.md`](../../docs/pages-cms.md) for the current model.
 
 ## Decisions locked
 

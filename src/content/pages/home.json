@@ -441,22 +441,6 @@
     }
   },
   "portfolio": {
-    "eyebrow": {
-      "id": "Karya",
-      "en": "Work"
-    },
-    "title": {
-      "id": "Dari peluncuran hingga pernikahan —",
-      "en": "From launches to weddings —"
-    },
-    "mark": {
-      "id": "bukti kerja kami.",
-      "en": "proof of our work."
-    },
-    "lead": {
-      "id": "Karya nyata berdampingan dengan contoh format kerja kami — lintas korporat, market entry, personal, dan produksi.",
-      "en": "Real work alongside examples of the formats we deliver — across corporate, market entry, personal, and production."
-    },
     "allLabel": {
       "id": "Lihat semua karya",
       "en": "View all work"

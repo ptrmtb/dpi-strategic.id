@@ -469,13 +469,9 @@ content:
               - { name: cta, label: CTA label, type: string, localized: true }
               - { name: visualAlt, label: Alt text, type: string, localized: true }
           - name: portfolio
-            label: Work heading
+            label: Work section link
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
-              - { name: title, label: Title, type: string, localized: true }
-              - { name: mark, label: Title highlight, type: string, localized: true }
-              - { name: lead, label: Lead, type: text, localized: true }
               - { name: allLabel, label: All-work link label, type: string, localized: true }
           - name: faq
             label: FAQ
@@ -540,12 +536,10 @@ content:
               - { name: eyebrow, label: Eyebrow, type: string, localized: true }
               - { name: title, label: Title, type: string, localized: true }
               - { name: lead, label: Lead, type: text, localized: true }
-              - { name: realLabel, label: "Badge: real work", type: string, localized: true }
-              - { name: moreTitle, label: Examples title, type: string, localized: true }
-              - { name: moreLead, label: Examples lead, type: text, localized: true }
+              - { name: moreTitle, label: "Examples title (only if format-example cases exist)", type: string, localized: true }
+              - { name: moreLead, label: "Examples lead (same)", type: text, localized: true }
               - { name: filterLabel, label: Filter label, type: string, localized: true }
               - { name: all, label: "Filter: all", type: string, localized: true }
-              - { name: cta, label: CTA label, type: string, localized: true }
           - name: contact
             label: Contact band
             type: object
@@ -621,6 +615,4 @@ content:
             fields:
               - { name: all, label: All label, type: string, localized: true }
               - { name: label, label: Filter label, type: string, localized: true }
-          - { name: unit, label: Count unit, type: string, localized: true }
-          - { name: empty, label: Empty message, type: text, localized: true }
-          - { name: note, label: Footnote, type: text, localized: true }
+          - { name: empty, label: No-results message, type: text, localized: true }

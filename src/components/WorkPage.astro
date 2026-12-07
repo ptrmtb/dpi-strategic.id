@@ -83,64 +83,70 @@ const hero = photo("afpi-vida", "talkshow-wide");
   </div>
 </section>
 
-<!-- Work-format examples -->
-<section class="bg-cream">
-  <div class="shell band">
-    <div class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
-      <Kicker text={w.moreTitle[locale]} />
-      <div>
-        <p class="prose-body measure">{w.moreLead[locale]}</p>
+<!-- Work-format examples — hidden until a placeholder case exists -->
+{
+  others.length > 0 && (
+    <section class="bg-cream">
+      <div class="shell band">
+        <div class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
+          <Kicker text={w.moreTitle[locale]} />
+          <div>
+            <p class="prose-body measure">{w.moreLead[locale]}</p>
+          </div>
+        </div>
+
+        <div
+          class="mt-12 flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label={w.filterLabel[locale]}
+        >
+          {
+            filters.map((f) => (
+              <button
+                type="button"
+                data-filter={f.key}
+                aria-pressed={f.key === "all"}
+                class="pf-chip border border-hairline px-4 py-2 text-xs font-semibold uppercase tracking-wide text-slate transition-colors hover:border-navy hover:text-navy aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white"
+              >
+                {f.label}
+              </button>
+            ))
+          }
+        </div>
+
+        <ul id="pf-list" class="mt-10 border-t border-hairline">
+          {
+            others.map((c) => (
+              <li
+                data-tags={c.tags.join(" ")}
+                class="border-b border-hairline"
+              >
+                <a
+                  href={caseHref(locale, c)}
+                  class="group grid items-baseline gap-3 py-7 md:grid-cols-[1fr_1.5fr_auto] md:gap-10"
+                >
+                  <h3 class="font-display text-xl text-navy transition-colors group-hover:text-blue md:text-2xl">
+                    {c.title?.[locale] ?? c.client}
+                  </h3>
+                  <p class="text-sm leading-relaxed text-slate">
+                    {c.objective[locale]}
+                  </p>
+                  <span class="text-xs uppercase tracking-wide text-slate md:text-right">
+                    {c.location[locale]}
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p id="pf-empty" class="hidden py-10 text-center text-slate">
+          {w.empty[locale]}
+        </p>
       </div>
-    </div>
-
-    <div
-      class="mt-12 flex flex-wrap items-center gap-2"
-      role="group"
-      aria-label={w.filterLabel[locale]}
-    >
-      {
-        filters.map((f) => (
-          <button
-            type="button"
-            data-filter={f.key}
-            aria-pressed={f.key === "all"}
-            class="pf-chip border border-hairline px-4 py-2 text-xs font-semibold uppercase tracking-wide text-slate transition-colors hover:border-navy hover:text-navy aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white"
-          >
-            {f.label}
-          </button>
-        ))
-      }
-    </div>
-
-    <ul id="pf-list" class="mt-10 border-t border-hairline">
-      {
-        others.map((c) => (
-          <li
-            data-tags={c.tags.join(" ")}
-            class="border-b border-hairline"
-          >
-            <a
-              href={caseHref(locale, c)}
-              class="group grid items-baseline gap-3 py-7 md:grid-cols-[1fr_1.5fr_auto] md:gap-10"
-            >
-              <h3 class="font-display text-xl text-navy transition-colors group-hover:text-blue md:text-2xl">
-                {c.title?.[locale] ?? c.client}
-              </h3>
-              <p class="text-sm leading-relaxed text-slate">
-                {c.objective[locale]}
-              </p>
-              <span class="text-xs uppercase tracking-wide text-slate md:text-right">
-                {c.location[locale]}
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-
-    <p id="pf-empty" class="hidden py-10 text-center text-slate">—</p>
-  </div>
-</section>
+    </section>
+  )
+}
 
 <script>
   const chips = Array.from(
