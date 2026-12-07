@@ -1,0 +1,54 @@
+# Manual "rebuild everything" button in Pages CMS (see .pages.yml → actions).
+# Pages CMS starts this workflow; it only pings the Cloudflare Workers Builds
+# deploy hook — Cloudflare does the actual build of the current commit.
+#
+# One-time setup: add the deploy hook URL as the repository secret
+#   CLOUDFLARE_DEPLOY_HOOK
+name: Rebuild site
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS context (JSON)
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: rebuild-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Workers build
+        env:
+          DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+          PAYLOAD: ${{ inputs.payload }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::error::Repo secret CLOUDFLARE_DEPLOY_HOOK is not set."
+            exit 1
+          fi
+
+          # The Pages CMS payload is untrusted input: read it with jq,
+          # never interpolate it into the shell.
+          echo "Requested by: $(printf '%s' "$PAYLOAD" | jq -r '.triggeredBy.name // "unknown"')"
+
+          status=$(curl -sS -o resp.json -w '%{http_code}' -X POST "$DEPLOY_HOOK")
+          cat resp.json; echo
+          if [ "$status" != "200" ] || ! grep -q '"success": *true' resp.json; then
+            echo "::error::Cloudflare deploy hook failed (HTTP $status)."
+            exit 1
+          fi
+
+          build=$(jq -r '.result.build_uuid // "unknown"' resp.json)
+          branch=$(jq -r '.result.branch // "unknown"' resp.json)
+          {
+            echo "### Cloudflare build triggered"
+            echo "- build: \`$build\`"
+            echo "- branch: \`$branch\`"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -225,8 +225,31 @@ key** against the actual file name in the photo library.
 | Change the home opening slides      | Page copy → Home page → Hero → Hero slides                  |
 | Update the SEO title/description    | The **SEO** group inside the page you are editing           |
 | Add photos to a case                | Portfolio → _case_ → Cover image / Gallery                  |
+| Rebuild the whole site              | Sidebar → **Rebuild site**                                  |
 
 Full CMS documentation: <https://pagescms.org/docs>
+
+---
+
+## 15. Rebuilding the site manually
+
+Saving content already publishes: every save commits and Cloudflare rebuilds.
+The **Rebuild site** button in the sidebar is for the cases where nothing
+changed in the content:
+
+- after a developer changed `.pages.yml`, a workflow or the code;
+- to retry a build that failed on Cloudflare;
+- to force a fresh deploy of the same commit.
+
+How it works: the button runs `.github/workflows/rebuild.yml`, which pings the
+Cloudflare **Workers Builds deploy hook** for `master`. Cloudflare then builds
+the current commit; watch the result in Cloudflare (**Workers & Pages →
+`dpi-strategic-id` → Deployments**) or in Pages CMS → **Actions**.
+
+Requires the repository secret `CLOUDFLARE_DEPLOY_HOOK` (the deploy hook URL).
+If the button errors immediately, that secret or the GitHub Actions permission
+for the Pages CMS app is missing — ask your developer.
+
 
 ---
 

@@ -43,6 +43,11 @@ under `src/content/`, and are edited by clients through **Pages CMS**:
   `getRealCases()`. Homepage photo slots are optional `{ slug, key }` picks
   (`slotPhoto()`), falling back to the newest case — so the home page follows
   recent work without code changes.
+- **Manual rebuild:** the Pages CMS sidebar button (`.pages.yml` → `actions`)
+  runs `.github/workflows/rebuild.yml`, which POSTs to the Cloudflare Workers
+  Builds deploy hook stored in the `CLOUDFLARE_DEPLOY_HOOK` repo secret. Saving
+  content already triggers a build; the button is for config/code changes or
+  retrying a failed build.
 
 See [`docs/pages-cms.md`](docs/pages-cms.md) for the editor guide (merged: setup,
 bilingual workflow, adding cases/service pages, developer notes).

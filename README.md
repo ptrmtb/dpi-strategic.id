@@ -49,6 +49,12 @@ with **[Pages CMS](https://app.pagescms.org)** — see the editor guide in
 [`docs/pages-cms.md`](docs/pages-cms.md). Content lives in `src/content/`
 (Astro Content Collections) and is configured by `.pages.yml`.
 
+The sidebar's **Rebuild site** button triggers a Cloudflare build — it runs
+[`.github/workflows/rebuild.yml`](.github/workflows/rebuild.yml), which calls the
+Workers Builds deploy hook stored in the `CLOUDFLARE_DEPLOY_HOOK` repository
+secret. Saving content already deploys; use the button after config/code changes
+or to retry a failed build.
+
 ## 🎨 Favicon
 
 The browser icon is a **static asset**, not CMS content. It is generated from the

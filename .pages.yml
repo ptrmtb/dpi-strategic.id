@@ -29,6 +29,21 @@ i18n:
   default: id
   locales: [id, en]
 
+# Manual rebuild button in the sidebar (runs .github/workflows/rebuild.yml,
+# which pings the Cloudflare Workers Builds deploy hook).
+# Saving content already deploys; use this after repo/config changes or to
+# retry a failed build.
+actions:
+  - name: rebuild
+    label: Rebuild site
+    icon: Rocket01
+    workflow: rebuild.yml
+    ref: master
+    confirm:
+      title: Rebuild the whole site?
+      message: Starts a fresh Cloudflare build of the current master commit.
+      button: Rebuild
+
 settings:
   # Keep any keys this schema doesn't manage (safe gradual migration).
   content:
