@@ -81,14 +81,6 @@
       "id": "Rencanakan acara Anda",
       "en": "Let's Connect"
     },
-    "ctaSub": {
-      "id": "Lihat karya terkait",
-      "en": "See related work"
-    },
-    "tileGlyph": "Kerja",
-    "tileIndex": "03",
-    "tileIcon": "building",
-    "tileTone": "blue",
     "visualAlt": {
       "id": "Panggung peluncuran produk dengan pencahayaan spektakuler di tengah momen.",
       "en": "A product-launch stage, lit and alive mid-moment."

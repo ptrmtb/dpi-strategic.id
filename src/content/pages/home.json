@@ -183,14 +183,9 @@
     },
     "cards": [
       {
-        "icon": "target",
         "name": {
           "id": "DPI Strategic",
           "en": "DPI Strategic"
-        },
-        "badge": {
-          "id": "Market entry & advisory",
-          "en": "Market entry & advisory"
         },
         "promise": {
           "id": "Masuk pasar Indonesia dengan peta yang jelas — intelijen, relasi, dan langkah terukur.",
@@ -217,14 +212,9 @@
         "service": "market-entry"
       },
       {
-        "icon": "building",
         "name": {
           "id": "Diatoer Kerja",
           "en": "Diatoer Kerja"
-        },
-        "badge": {
-          "id": "Event korporat",
-          "en": "Corporate events"
         },
         "promise": {
           "id": "Eksekusi end-to-end — dari konsep hingga hari-H yang mulus.",
@@ -251,14 +241,9 @@
         "service": "corporate"
       },
       {
-        "icon": "heart",
         "name": {
           "id": "Diatoer Personal",
           "en": "Diatoer Personal"
-        },
-        "badge": {
-          "id": "Pernikahan & perayaan",
-          "en": "Weddings & celebrations"
         },
         "promise": {
           "id": "Disiplin korporat untuk momen paling personal Anda.",
@@ -285,14 +270,9 @@
         "service": "personal"
       },
       {
-        "icon": "cube",
         "name": {
           "id": "Diatoer Production",
           "en": "Diatoer Production"
-        },
-        "badge": {
-          "id": "Produksi & konten",
-          "en": "Production & content"
         },
         "promise": {
           "id": "Kemampuan produksi in-house — kendali biaya dan kualitas.",
@@ -480,87 +460,7 @@
     "allLabel": {
       "id": "Lihat semua karya",
       "en": "View all work"
-    },
-    "metricKicker": {
-      "id": "Hasil",
-      "en": "Result"
     }
-  },
-  "segmented": {
-    "eyebrow": {
-      "id": "Butuh hal lain?",
-      "en": "Something else?"
-    },
-    "title": {
-      "id": "Bukan event korporat?",
-      "en": "Not planning a corporate event?"
-    },
-    "lead": {
-      "id": "Diatoer menaungi lebih dari satu cara bekerja. Pilih jalur yang paling sesuai dengan kebutuhan Anda.",
-      "en": "diatoer covers more than one way of working. Pick the path that fits your need."
-    },
-    "cards": [
-      {
-        "icon": "target",
-        "eyebrow": {
-          "id": "DPI Strategic",
-          "en": "DPI Strategic"
-        },
-        "title": {
-          "id": "Masuk pasar Indonesia dengan langkah terukur.",
-          "en": "Enter Indonesia with measured, confident steps."
-        },
-        "lead": {
-          "id": "Perusahaan asing: kejelasan regulasi, G2B, dan stakeholder. Startup lokal: event yang dirancang di sekitar tujuan bisnis.",
-          "en": "Foreign entrants: regulatory clarity, G2B, and stakeholders. Local startups: events engineered around a business objective."
-        },
-        "cta": {
-          "id": "Konsultasi market entry",
-          "en": "Talk to the market-entry team"
-        },
-        "service": "market-entry"
-      },
-      {
-        "icon": "heart",
-        "eyebrow": {
-          "id": "Diatoer Personal",
-          "en": "Diatoer Personal"
-        },
-        "title": {
-          "id": "Merayakan momen paling personal Anda.",
-          "en": "Celebrating your most personal moments."
-        },
-        "lead": {
-          "id": "Disiplin end-to-end yang sama untuk pernikahan dan perayaan Anda — satu tim yang mengurus semuanya.",
-          "en": "The same end-to-end discipline for your wedding and celebrations — one team taking care of everything."
-        },
-        "cta": {
-          "id": "Wujudkan acara impian",
-          "en": "Plan your celebration"
-        },
-        "service": "personal"
-      },
-      {
-        "icon": "cube",
-        "eyebrow": {
-          "id": "Diatoer Production",
-          "en": "Diatoer Production"
-        },
-        "title": {
-          "id": "Butuh produksi, AV, atau konten saja?",
-          "en": "Need production, AV, or content only?"
-        },
-        "lead": {
-          "id": "Fabrikasi, sistem teknis, dan konten kreatif langsung dari studio internal kami — efisien dan terkontrol penuh.",
-          "en": "Fabrication, technical systems, and creative content straight from our in-house studio — efficient and fully in our control."
-        },
-        "cta": {
-          "id": "Minta penawaran produksi",
-          "en": "Get a production quote"
-        },
-        "service": "production"
-      }
-    ]
   },
   "faq": {
     "eyebrow": {
@@ -686,24 +586,6 @@
     "lead": {
       "id": "Ceritakan kebutuhan Anda — balasan pertama datang dalam 1 hari kerja, lewat WhatsApp.",
       "en": "Tell us about your event — the first reply lands within one business day, on WhatsApp."
-    },
-    "expectTitle": {
-      "id": "Setelah Anda mengirim pesan:",
-      "en": "Right after you send:"
-    },
-    "expect": [
-      {
-        "id": "Balasan via WhatsApp ≤ 1 hari kerja",
-        "en": "A WhatsApp reply within one business day"
-      },
-      {
-        "id": "Sesi klarifikasi singkat & ringkasan pendekatan",
-        "en": "A short discovery chat & approach summary"
-      },
-      {
-        "id": "Estimasi transparan — tanpa komitmen di awal",
-        "en": "A transparent estimate — no early commitment"
-      }
-    ]
+    }
   }
 }

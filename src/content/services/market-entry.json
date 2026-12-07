@@ -81,14 +81,6 @@
       "id": "Konsultasi market entry",
       "en": "Talk to the market-entry team"
     },
-    "ctaSub": {
-      "id": "Lihat studi kasus",
-      "en": "See the case study"
-    },
-    "tileGlyph": "DPI Strategic & DPI Production",
-    "tileIndex": "01",
-    "tileIcon": "target",
-    "tileTone": "navy",
     "visualAlt": {
       "id": "Delegasi perusahaan dalam pertemuan strategis dengan pemangku kepentingan.",
       "en": "A company delegation in a strategic stakeholder meeting."

@@ -1,153 +1,284 @@
 # Editing content with Pages CMS
 
-This site stores **all copy, case data and case images** as files in this
-repository. [Pages CMS](https://pagescms.org) gives you a friendly web UI for
-editing those files — no Git or code required.
+This site stores **all copy, case data and case photos** as files in this
+repository. [Pages CMS](https://pagescms.org) gives you a web UI for editing
+those files — no Git or code required.
 
-- CMS: <https://app.pagescms.org>
-- Config: [`../.pages.yml`](../.pages.yml) (defines what you can edit)
-- Content: [`../src/content/`](../src/content)
+- **CMS:** <https://app.pagescms.org> · repository `ptrmtb/dpi-strategic.id`
+- **Config:** [`../.pages.yml`](../.pages.yml) (defines what you can edit)
+- **Content:** [`../src/content/`](../src/content)
 
-> **Sharing this with an editor?** Send them
-> [`pages-cms-guide.md`](pages-cms-guide.md) — a plain-English walkthrough for
-> collaborators who do not use GitHub.
+You need an invitation. You do **not** need a GitHub account or any software.
 
-## Connecting (first time)
+---
 
-1. Go to <https://app.pagescms.org> and sign in with GitHub.
-2. Install the **Pages CMS GitHub App** on the account that owns
-   `ptrmtb/dpi-strategic.id`.
-3. Open the repository — Pages CMS reads `.pages.yml` automatically.
-4. To invite an editor **without** a GitHub account: add them as a
-   **collaborator by email** in Pages CMS (only GitHub users with repo access
-   can change `.pages.yml` or manage collaborators).
+## 1. Getting started
 
-> Saving in Pages CMS **commits to the repository**, which triggers a rebuild
-> and deploy. Changes appear on the site once that build finishes.
+1. Accept the email invitation to become a collaborator on the website.
+2. Go to <https://app.pagescms.org> and sign in with that email.
+3. Open the **`dpi-strategic.id`** repository. The left sidebar lists
+   everything you can edit.
 
-## What you can edit
+> First time only: if the repository is not listed, sign in with GitHub once and
+> approve the **Pages CMS GitHub App** for the account that owns the repository.
+> After that, email sign-in works.
 
-| In the CMS                      | File(s)                                 | Notes                                                  |
-| ------------------------------- | --------------------------------------- | ------------------------------------------------------ |
-| **Portfolio**                   | `src/content/cases/*.json`              | Add, edit, reorder and illustrate cases                |
-| **Service pages**               | `src/content/services/*.json`           | Add, edit and reorder the sub-brand pages              |
-| **Page copy → Home**            | `src/content/pages/home.json`           | Hero (+ hero slides), about, services, SEEK, FAQ, CTA… |
-| **Page copy → Editorial bands** | `src/content/pages/editorial.json`      | Home bands + the work/contact headings                 |
-| **Page copy → Contact / Work**  | `src/content/pages/{contact,work}.json` |                                                        |
-| **Case photos**                 | `src/media/cases/**`                    | Uploaded through image fields                          |
+## 2. How saving works (please read this first)
 
-### Bilingual content
+- **Save** writes your change into the website's files as a commit.
+- That triggers an automatic **rebuild and deploy**; the change appears on the
+  live site **a minute or two** after saving.
+- There is no separate publish step — **saving is publishing**.
+- Every save is a recorded change, so a developer can always roll it back. If
+  something looks broken, say which section you edited instead of guessing.
 
-Every editable string is a **pair** — edit both languages together:
+## 3. The two languages
 
-```
-Text (ID / EN)
-  Bahasa Indonesia:  [ … ]   ← shown at the site root (/)
-  English:           [ … ]   ← shown under /en/
-```
+The site exists in **Bahasa Indonesia** (`/`) and **English** (`/en/`).
 
-The two languages are intentionally kept side by side so they never drift.
-English is written to read natively — it is never a word-by-word translation.
+Bilingual fields are edited through the **Language** menu in the header:
 
-### Adding a portfolio case
+1. Set **Language** to *Bahasa Indonesia* and fill in the fields you see.
+2. Switch it to *English* and fill in the same fields — each language keeps its
+   own value.
+3. Use **Copy from…** (header menu) to copy the other language as a starting
+   point, then rewrite it; use the same item in a field's menu to copy a single
+   field.
 
-1. Portfolio → **New**.
-2. Fill in **Client**, **Tags**, **Objective**, **Metric**, and the bilingual
-   **Case title / Location / Type**.
+Notes:
+
+- Fields that are not translated (dates, sort order, phone numbers, …) stay the
+  same in every language.
+- All languages are saved together in one commit.
+- **There is no automatic fallback:** a field you leave empty in one language
+  renders empty on that language's pages. Fill in both.
+- Write English as natural English, not a word-for-word translation.
+
+## 4. What you can edit
+
+| Sidebar section                        | What it controls                                                       |
+| -------------------------------------- | ---------------------------------------------------------------------- |
+| **Portfolio**                          | Case studies — add, edit, reorder, add photos                          |
+| **Service pages**                      | The sub-brand pages (one file per service page)                        |
+| **Page copy → Home page**              | Home: hero, hero slides, about, services cards, SEEK, FAQ, closing CTA |
+| **Page copy → Editorial bands (home)** | Full-width photo/film/statement bands and section headings             |
+| **Page copy → Contact page**           | Contact hero, “what happens next”, direct channels                     |
+| **Page copy → Work page**              | Work listing page: hero, filters, footnote                            |
+| **Case photos**                        | Where uploaded images live (`src/media/cases/…`)                       |
+
+Not editable here (ask your developer): the top-level menu items, the logo,
+contact details (email / WhatsApp / Instagram), and the contact form's labels.
+
+## 5. Editing existing text (the most common task)
+
+1. Pick the section in the sidebar — e.g. **Page copy → Home page**.
+2. Expand the group you need (e.g. **Hero**).
+3. Choose the language, edit, switch language, edit again.
+4. **Save**, wait for the build, then hard-refresh the live page
+   (`Ctrl`/`Cmd` + `Shift` + `R`).
+
+Fields are grouped top-to-bottom in the same order they appear on the page.
+
+## 6. Adding a portfolio case
+
+1. **Portfolio** → **Add a case**.
+2. Fill in **Client**, **Tags**, and the bilingual **Case title / Location /
+   Type / Objective / Headline metric**.
 3. Set **Type**:
-   - **Real work** — documented client work. Fill the **URL slug** (e.g.
-     `nusantara-launch-2026`) and the **Detail page** fields; it gets a detail
-     page at `/karya/<slug>` (EN: `/en/work/<slug>`).
-   - **Format example** — a placeholder/template. It links to the contact form
-     instead of opening a detail page.
-4. Upload the **Cover image** and (optionally) a **Gallery**.
-5. Real cases you are still writing: set **Copy state** to `mock`; switch it to
-   `final` once the client approves the text.
+   - **Real work** — documented client work. Also fill in the **URL slug**
+     (`nusantara-launch-2026`) and the **Detail page** group; it gets a page at
+     `/karya/<slug>` (EN `/en/work/<slug>`).
+   - **Format example** — a placeholder that links to the contact form instead of
+     opening a detail page. Never use it for real client work.
+4. Upload a **Cover image** and (optionally) a **Gallery**.
+5. While copy is unapproved set **Copy state** to `mock`; switch to `final` once
+   approved.
+6. **Save.**
 
-### Adding a service page
+Slugs are validated: lowercase letters, numbers and hyphens only.
 
-A new service page gets its own two URLs **and** its own entry in the header
-dropdown and footer, in both languages — no developer needed.
+## 7. Adding a service page
 
-1. Service pages → **New**.
-2. **Key** — the title shown in this CMS list (shown in the Service pages
-   list only). The **file name** is what other pages link to, so create the
-   page from a lowercase, hyphenated name (`workshops`, `market-entry`) —
-   after that the Key can be renamed freely.
+A new service page automatically gets **two URLs** _and_ its own entry in the
+header menu and footer, in both languages.
+
+1. **Service pages** → **Add a service page**.
+2. **List title** — how the page is labelled *inside this CMS list only*. It is
+   safe to rename later.
 3. **Sub-brand name** — the bilingual display name.
-4. **Navigation → Menu label** (+ **Sort order**) — the label and position in
-   the header dropdown and footer. `1, 2, 3 …` order the list; use e.g. `5` to
-   put a new page last.
-5. **URL slug** — the two URL segments:
-   - Indonesian → `dpi-strategic.id/layanan/<id>`
-   - English → `dpi-strategic.id/en/services/<en>`
+4. **Navigation → Menu label** + **Sort order** — the label and position in the
+   “Layanan / Services” dropdown and the footer (`1, 2, 3 …`; use `5` to place a
+   new page last).
+5. **URL slug** — one value per language:
+   - Indonesian → `dpi-strategic.id/layanan/<value>`
+   - English → `dpi-strategic.id/en/services/<value>`
 
-   Use lowercase words joined by hyphens (`workshops`, `team-building`).
+   Lowercase words joined by hyphens (`team-building`).
 
-6. **Page photos** — pick the hero and section image by **case folder**
-   (e.g. `botasupal`) and **photo key** (e.g. `group-final`). The key is the
-   file name in `src/media/cases/<folder>/` without its `NN-` prefix and
-   extension.
-7. **Related cases tag** _(optional)_ — filters the “related work” cards at the
-   bottom of the page. Leave it empty and that section is hidden.
-8. Fill the **SEO**, **Hero**, **Capabilities**, **Scope**, **Process**,
-   **Related cases heading** and **Closing CTA** groups — every text field is
-   a bilingual pair.
-9. **Publish.** The page appears in the navigation in both languages on the
-   next deploy.
+   **Do not change a URL slug after launch** — old links and search results break.
+   Tell your developer so a redirect can be added.
 
-**Renaming a URL later** breaks any existing link to the old address. If you
-must change it, tell your developer so a redirect can be added.
+6. **Page photos** — pick the hero and mid-page image by **case folder**
+   (e.g. `botasupal`) and **photo key** (e.g. `group-final`). The key is the file
+   name in `src/media/cases/<folder>/` without its `NN-` prefix and extension —
+   `15-group-final.jpg` → `group-final`. Ask your developer for a new folder.
+7. **Related cases tag** _(optional)_ — filters the “related work” cards; leave it
+   empty to hide that section.
+8. Fill in **SEO**, **Hero**, **Capabilities**, **Scope of work**, **Process**,
+   **Related cases heading** and **Closing CTA** — in both languages.
+9. **Save.** The page and its menu entry go live on the next deploy.
 
-### The home hero slides
+> The **file name** of a service page is what the home-page cards link to, so
+> renaming and deleting service pages is switched off in the CMS. Ask your
+> developer if a service page must be removed or its address changed.
 
-The opening on `/` (and `/en/`) rotates through a set of frames, crossfading
-one into the next every ~5.5s.
+## 8. Linking home-page cards to a service page
 
-1. Page copy → **Home** → **Hero** → **Hero slides**.
-2. Each entry has an **Image**, an **Alt text** pair and a **Caption** pair.
-3. The **caption** is the short line in the top-right of the hero
-   (e.g. "VIDA × AFPI · Talkshow & industry panel"). It crossfades with the
-   frame — keep it to roughly 40 characters so it stays on one or two lines.
-4. **Order matters** — the first slide is also what search engines and social
-   previews see, so put the strongest (and lightest) image first.
-5. Two or more entries turn the carousel on; **one or zero** falls back to the
-   single still frame built into the component. Visitors who prefer reduced
-   motion get slide 1 only, with manual controls.
+Each card under **Page copy → Home page → Services → Service cards** has a
+**Linked service page** field. It is a **picker** — choose the page from the
+list; you cannot type a name. (Previously this was a free-text “service key”,
+which is what let a rename break the home page links.)
 
-### Uploading images
+## 9. The home hero slides
 
-- Case photos go to **`src/media/cases/<case-folder>/`**. The **Cover image**
-  is the first gallery photo; the rest make up the detail-page gallery.
-- Prefer **web-sized** photos (roughly ≤ 2000 px on the long edge). The host
-  rejects files larger than **25 MiB**.
-- Filenames are slugified on upload (`rename: safe`).
+The opening on `/` and `/en/` rotates through frames, crossfading every ~5.5s.
 
-## Not editable (yet)
+1. **Page copy → Home page → Hero → Hero slides.**
+2. Each entry has an **Image**, **Alt text** and **Caption** (both bilingual).
+3. The caption is the short line in the top-right corner — keep it to roughly 40
+   characters.
+4. **Order matters:** the first slide is what search engines and social previews
+   see, so put the strongest, lightest image first.
+5. Two or more entries turn the carousel on; one or zero falls back to the single
+   still frame built into the component.
 
-These are intentionally kept in code for now and are the natural next step:
+## 10. Uploading photos
 
-- **The site-navigation shell and contact-form chrome** — `src/i18n/ui.ts`.
-  The _service_ links in the header and footer are content-driven (see
-  "Adding a service page"); the top-level items (Home, About, Work, Contact)
-  and the contact-form labels are not — the form reads its labels in the
-  browser, so it stays in code.
-- **Section photo slots** — which photo fills a given band is chosen in
-  the components (e.g. `photo("afpi-vida", "talkshow-wide")`). The **home hero
-  is the exception** … it reads its frames from `hero.slides` (see above),
-  falling back to the slots in `HeroSection.astro`.
-- **Contact details** (email / WhatsApp / Instagram) — `src/i18n/ui.ts`.
+- Upload straight from an **Image** field (Cover image, Gallery, hero slide, …).
+- Case photos are stored in `src/media/cases/…` and optimised automatically.
+- **Upload web-sized images:** ~2000 px on the longest edge and under 25 MB.
+  Straight-from-camera files are far too large and slow the site down.
+- File names are tidied automatically (lowercased, spaces → hyphens).
+
+## 11. Please be careful with these
+
+| Action                         | Why it matters                                                        |
+| ------------------------------ | --------------------------------------------------------------------- |
+| Changing a **URL slug**        | Old links and search results stop working; a redirect is needed.       |
+| Adding a service page          | Its file name becomes the link target for home-page cards.             |
+| Long text in a short field     | **Menu label** fields should stay short (a few words) or layout breaks.|
+| Leaving one language empty     | That language's page shows a gap — there is no fallback.               |
+| Editing `.pages.yml`           | It drives the whole editing UI; ask your developer first.              |
+
+Service pages **cannot be renamed or deleted** from the CMS (by design).
+
+## 12. Troubleshooting
+
+**I saved but the site still shows the old text.** Wait a minute or two for the
+build, then hard-refresh (`Ctrl`/`Cmd` + `Shift` + `R`).
+
+**The site looks broken after my change.** Tell your developer which section you
+edited — every save is a recorded commit and can be reverted.
+
+**A field is missing in one language.** Switch the **Language** menu in the header
+and fill it in. Missing translations never fall back to the other language.
+
+**The site failed to build.** Usually an empty required field, a slug with
+spaces/uppercase, or an unknown icon. The error message names the field.
+
+**A photo on a service page is not showing.** Re-check **Case folder** and **Photo
+key** against the actual file name in the photo library.
+
+## 13. Quick reference
+
+| I want to…                          | Go to                                                       |
+| ----------------------------------- | ----------------------------------------------------------- |
+| Change a headline or paragraph      | Page copy → _(the page)_                                    |
+| Add / edit a case study             | Portfolio                                                   |
+| Add a new service page              | Service pages → Add a service page                          |
+| Reorder the service menu            | Service pages → _page_ → Navigation → Sort order            |
+| Point a home card at a service page | Page copy → Home page → Services → Service cards            |
+| Change the home opening slides      | Page copy → Home page → Hero → Hero slides                  |
+| Update the SEO title/description    | The **SEO** group inside the page you are editing           |
+| Add photos to a case                | Portfolio → _case_ → Cover image / Gallery                  |
+
+Full CMS documentation: <https://pagescms.org/docs>
+
+---
 
 ## For developers
 
-Content is stored in **Astro Content Collections**:
+Content lives in **Astro Content Collections**; `.pages.yml` only describes how
+to edit those same files.
 
 - Schema + loaders: [`../src/content.config.ts`](../src/content.config.ts)
-- Accessors: [`../src/lib/content.ts`](../src/lib/content.ts)
-  (`getPage`, `getServices`, `getService`, `getServiceNav`, `getServiceByUrl`,
-  `getCases`, `getRealCases`, `pick`)
-- CMS media path → optimized image: `resolveImage()` in
+- Accessors: [`../src/lib/content.ts`](../src/lib/content.ts) —
+  `getPage`, `getServices`, `getServiceNav`, `getService`, `getServiceByKey`,
+  `getServiceByUrl`, `resolveService`, `getCases`, `getRealCases`, `pick`
+- CMS media path → optimised image: `resolveImage()` in
   [`../src/data/caseMedia.ts`](../src/data/caseMedia.ts)
 
-Run `npm run build` after changes; a Zod schema error (e.g. a missing required
-field or an invalid icon or URL slug) will fail the build with a clear message.
+### Service identity (do not "simplify" this)
+
+A service page's identity is its **file name** (`market-entry.json` →
+`entry.id === "market-entry"`). The `key` field is only the label Pages CMS shows
+in its list, and editors may rename it. `resolveService()` therefore matches a
+reference against `id` → `key` → `url.id` → `url.en` (case-insensitive), and the
+home cards use a `reference` field that stores `{name}` = the file name.
+
+Consequences: keep `operations: { rename: false, delete: false }` on the
+`services` collection, and never make the linking a free-text field again.
+
+### Bilingual content
+
+Every translated value is stored as an `{ id, en }` object **in the same file**.
+`.pages.yml` encodes that with native localisation:
+
+```yaml
+i18n:
+  default: id
+  locales: [id, en]
+```
+
+plus `i18n: { scheme: fields }` on each collection/file and `localized: true` on
+each translated field (`type: string|text`, add `list: true` for lists). Editors
+then get a **Language** menu instead of duplicated ID/EN inputs. The JSON shape
+does not change, so `pick(value, locale)` and the Zod schema stay as they are.
+
+Rules of thumb:
+
+- One level only — never nest `localized` inside an already-localized object
+  (`services.meta` is a single localized object; `services.url` is one localized
+  string per language).
+- No fallback: the site renders whatever the chosen language holds, so leave
+  `required` off translated fields unless both languages are guaranteed.
+- `label` is the same for both languages; put per-language hints in
+  `description`.
+
+Docs: <https://pagescms.org/docs/configuration/localization/> ·
+<https://pagescms.org/docs/configuration/fields/reference/>
+
+### Editing `.pages.yml`
+
+- `.pages.yml` can be edited in the CMS (Configuration) with autocompletion.
+  Unknown keys warn, wrong types block saving; the YAML keeps its spelling.
+- `settings.content.merge: true` is load-bearing: keys the schema does not
+  describe survive a save (that is how `tipe` and image paths are kept).
+- Validate locally before committing: `npx js-yaml .pages.yml > $null`.
+- New content field → add it to `src/content.config.ts` **and** `.pages.yml`;
+  components never hard-code copy.
+
+### Fields that were removed
+
+`services.hero.{ctaSub,tileGlyph,tileIndex,tileIcon,tileTone}`,
+`home.portfolio.metricKicker`, `home.segmented`, `home.final.expect*`,
+`home.services.cards[].{icon,badge}` were deleted because no component rendered
+them. Bring them back only together with the markup that uses them.
+
+### Other entry points
+
+Pages CMS also exposes a REST API and an MCP server for agent-driven editing, and
+a compact configuration reference aimed at coding agents:
+<https://pagescms.org/docs/api/> · <https://pagescms.org/docs/mcp/>
+
+

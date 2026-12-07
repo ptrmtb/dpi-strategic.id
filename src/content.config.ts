@@ -63,9 +63,6 @@ const tag = z.enum([
   "production",
 ]);
 
-/** Mirrors TileTone in src/components/common/BrandTile.astro. */
-const tone = z.enum(["navy", "blue", "amber", "sun"]);
-
 const stat = z.object({ value: bi, label: bi });
 const iconItem = z.object({ icon, name: bi, text: bi });
 
@@ -116,11 +113,6 @@ const services = defineCollection({
       lead: bi,
       chips: z.array(z.object({ icon, label: bi })),
       cta: bi,
-      ctaSub: bi,
-      tileGlyph: z.string(),
-      tileIndex: z.string(),
-      tileIcon: icon,
-      tileTone: tone,
       visualAlt: bi,
     }),
     work: z.object({

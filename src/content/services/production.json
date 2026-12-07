@@ -81,14 +81,6 @@
       "id": "Minta penawaran produksi",
       "en": "Get a production quote"
     },
-    "ctaSub": {
-      "id": "Lihat studi kasus",
-      "en": "See the case study"
-    },
-    "tileGlyph": "Production",
-    "tileIndex": "04",
-    "tileIcon": "cube",
-    "tileTone": "sun",
     "visualAlt": {
       "id": "Workshop fabrikasi in-house — struktur panggung sedang dibangun dan diuji.",
       "en": "Inside the in-house fabrication workshop — stage structure under build and test."

@@ -26,15 +26,24 @@ Consult these guides before working on related tasks:
 All copy, case data and case images live in **Astro Content Collections**
 under `src/content/`, and are edited by clients through **Pages CMS**:
 
-- CMS config: `.pages.yml` (media, reusable `bi` components, collections).
+- CMS config: `.pages.yml` (media, `i18n`, collections).
 - Schema + loaders: `src/content.config.ts` (Zod; build fails loudly on bad data).
-- Accessors: `src/lib/content.ts` (`getPage`, `getService`, `getCases`,
-  `getRealCases`, `pick`) — components are `async` and `await` these.
+- Accessors: `src/lib/content.ts` (`getPage`, `getService`, `getServiceNav`,
+  `resolveService`, `getCases`, `getRealCases`, `pick`) — components are
+  `async` and `await` these.
 - Bilingual values are always `{ id, en }` objects (edit both sides together).
+  `.pages.yml` expresses them as native localisation — root `i18n` block +
+  `localized: true` per field — so editors get a language switcher.
+- A service page's identity is its **file name** (`entry.id`), not the editable
+  `key` label: link to it with a `reference` field and resolve it with
+  `resolveService()`.
 - CMS image paths (`/media/...`) are resolved to optimized `ImageMetadata` via
   `resolveImage()` in `src/data/caseMedia.ts`.
 
-See [`docs/pages-cms.md`](docs/pages-cms.md) for the editor guide.
+See [`docs/pages-cms.md`](docs/pages-cms.md) for the editor guide (merged: setup,
+bilingual workflow, adding cases/service pages, developer notes).
+Validate `.pages.yml` before committing: `npx js-yaml .pages.yml > $null`.
+Pages CMS also has an MCP server and REST API for agent-driven content edits.
 Do **not** hardcode page copy in components — add a field to the relevant
 `src/content/**` JSON (and `.pages.yml`) instead.
 

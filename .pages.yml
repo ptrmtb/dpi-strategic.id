@@ -8,8 +8,11 @@
 #    • src/content/cases/*.json     → the portfolio (add/remove cases)
 #    • src/media/cases/**           → case photos (uploaded here)
 #
-#  Every bilingual value is an `{ id, en }` object so the two
-#  languages always travel together (see the `bi` component).
+#  Every bilingual value is an `{ id, en }` object stored in the file.
+#  Pages CMS edits them through native localisation (the root `i18n`
+#  block + `localized: true` on each field), which gives editors a
+#  language switcher instead of duplicated ID/EN inputs.
+#  https://pagescms.org/docs/configuration/localization/
 # ============================================================
 
 media:
@@ -19,6 +22,12 @@ media:
     output: /media/cases
     categories: [image]
     rename: safe
+
+# The two site languages. Codes match the `{ id, en }` keys written into
+# every content file, so the stored JSON is unchanged.
+i18n:
+  default: id
+  locales: [id, en]
 
 settings:
   # Keep any keys this schema doesn't manage (safe gradual migration).
@@ -33,29 +42,8 @@ settings:
       rename: "content: rename {oldPath} to {newPath} (via Pages CMS)"
 
 components:
-  # A bilingual string — edit both languages side by side.
-  bi:
-    type: object
-    label: Text (ID / EN)
-    fields:
-      - { name: id, label: Bahasa Indonesia, type: string }
-      - { name: en, label: English, type: string }
-
-  # A bilingual long text (leads, paragraphs).
-  biText:
-    type: object
-    label: Text (ID / EN)
-    fields:
-      - { name: id, label: Bahasa Indonesia, type: text }
-      - { name: en, label: English, type: text }
-
-  # A bilingual list of lines (features, "what we did").
-  biList:
-    type: object
-    label: List (ID / EN)
-    fields:
-      - { name: id, label: Bahasa Indonesia, type: text, list: true }
-      - { name: en, label: English, type: text, list: true }
+  # Bilingual fields are plain fields with `localized: true` (see the root
+  # `i18n` block) — they no longer need a wrapper component.
 
   # The icon set used across the site (mirrors Icon.astro).
   icon:
@@ -93,37 +81,6 @@ components:
           instagram,
         ]
 
-  # Internal page link (mirrors RouteKey — services are content-driven).
-  route:
-    type: select
-    options:
-      values: [home, work, about, contact]
-
-  # A small icon + text block (about/why/journey items).
-  iconItem:
-    type: object
-    label: Item
-    fields:
-      - { name: icon, component: icon }
-      - { name: name, label: Name, component: bi }
-      - { name: text, label: Description, component: biText }
-
-  # A hero chip — icon + short label.
-  chip:
-    type: object
-    label: Chip
-    fields:
-      - { name: icon, component: icon }
-      - { name: label, label: Label, component: bi }
-
-  # A stat-band entry.
-  stat:
-    type: object
-    label: Stat
-    fields:
-      - { name: value, label: Value, component: bi }
-      - { name: label, label: Caption, component: bi }
-
 content:
   # ----------------------------------------------------------
   #  Portfolio — add, edit, reorder and illustrate case studies.
@@ -133,9 +90,15 @@ content:
     type: collection
     path: src/content/cases
     format: json
+    i18n: { scheme: fields }
     filename: "{primary}.json"
+    create: { label: Add a case }
     view:
       primary: client
+      fields: [client, status, copy, location.id]
+      search: [client, objective.id]
+      sort: [client, status, copy]
+      default: { sort: client, order: asc }
     fields:
       - { name: client, label: Client, type: string, required: true }
       - { name: glyph, label: Fallback tile glyph, type: string }
@@ -144,31 +107,41 @@ content:
         type: select
         options:
           values:
-            - { name: real, label: "Real work (has a detail page)" }
-            - { name: placeholder, label: "Format example (links to /kontak)" }
+            - { value: real, label: "Real work (has a detail page)" }
+            - { value: placeholder, label: "Format example (links to /kontak)" }
       - {
           name: copy,
           label: Copy state,
           type: select,
           options: { values: [mock, final] },
         }
-      - { name: slug, label: URL slug (real cases), type: string }
-      - { name: media, label: Media folder (real cases), type: string }
+      - name: slug
+        label: URL slug (real cases)
+        type: string
+        pattern:
+          regex: '^[a-z0-9-]+$'
+          message: Lowercase letters, numbers and hyphens only.
+      - name: media
+        label: Media folder (real cases)
+        type: string
+        pattern:
+          regex: '^[a-z0-9-]+$'
+          message: Lowercase letters, numbers and hyphens only.
       - name: tags
         label: Tags
         type: select
         options:
           values: [kerja, dpi_strategic_and_production, personal, production]
           multiple: true
-      - { name: title, label: Case title, component: bi }
-      - { name: location, label: Location, component: bi }
-      - { name: type, label: Type, component: bi }
-      - { name: objective, label: Objective, component: biText }
-      - { name: metric, label: Headline metric, component: bi }
+      - { name: title, label: Case title, type: string, localized: true }
+      - { name: location, label: Location, type: string, localized: true }
+      - { name: type, label: Type, type: string, localized: true }
+      - { name: objective, label: Objective, type: text, localized: true }
+      - { name: metric, label: Headline metric, type: string, localized: true }
       - {
           name: visualNeeded,
           label: "Internal note: photo to source",
-          component: bi,
+          type: string, localized: true,
         }
       - name: image
         label: Cover image
@@ -186,16 +159,16 @@ content:
           - { name: youtubeId, label: YouTube video ID, type: string }
           - { name: src, label: Direct video URL, type: string }
           - { name: poster, label: Poster path, type: string }
-          - { name: label, label: Label, component: bi }
+          - { name: label, label: Label, type: string, localized: true }
       - name: detail
         label: Detail page
         type: object
         fields:
-          - { name: dateLabel, label: Date, component: bi }
-          - { name: industry, label: Industry, component: bi }
-          - { name: summary, label: Summary, component: biText }
-          - { name: whatWeDid, label: What we did, component: biList }
-          - { name: highlight, label: Highlight quote, component: biText }
+          - { name: dateLabel, label: Date, type: string, localized: true }
+          - { name: industry, label: Industry, type: string, localized: true }
+          - { name: summary, label: Summary, type: text, localized: true }
+          - { name: whatWeDid, label: What we did, type: text, list: true, localized: true }
+          - { name: highlight, label: Highlight quote, type: text, localized: true }
 
   # ----------------------------------------------------------
   #  Service pages — the sub-brand deep-dives. Add a new page and
@@ -208,37 +181,39 @@ content:
     type: collection
     path: src/content/services
     format: json
+    i18n: { scheme: fields }
     filename: "{primary}.json"
+    # The file name is what home-page cards link to (see resolveService in
+    # src/lib/content.ts), so renaming/deleting a page is a developer call.
+    operations: { rename: false, delete: false }
+    create: { label: Add a service page }
     view:
       primary: key
+      fields: [key, url.id, nav.order]
+      search: [key, url.id]
+      sort: [nav.order, key]
+      default: { sort: nav.order, order: asc }
     fields:
       - name: key
         label: List title (shown in this CMS only)
         type: string
         required: true
-      - { name: brand, label: Sub-brand name, component: bi }
+      - { name: brand, label: Sub-brand name, type: string, localized: true }
       - name: nav
         label: Navigation
         type: object
         fields:
-          - { name: label, label: Menu label, component: bi }
+          - { name: label, label: Menu label, type: string, localized: true }
           - { name: order, label: "Sort order (1, 2, 3 …)", type: number }
       - name: url
         label: URL slug
-        type: object
-        fields:
-          - {
-              name: id,
-              label: Indonesian (/layanan/…),
-              type: string,
-              required: true,
-            }
-          - {
-              name: en,
-              label: English (/en/services/…),
-              type: string,
-              required: true,
-            }
+        description: "Indonesian → /layanan/<value> · English → /en/services/<value>"
+        type: string
+        localized: true
+        required: true
+        pattern:
+          regex: '^[a-z0-9-]+$'
+          message: Lowercase letters, numbers and hyphens only.
       - name: media
         label: Page photos
         type: object
@@ -247,11 +222,12 @@ content:
             label: Hero image
             type: object
             fields:
-              - {
-                  name: slug,
-                  label: "Case folder (e.g. botasupal)",
-                  type: string,
-                }
+              - name: slug
+                label: Case folder (e.g. botasupal)
+                type: string
+                pattern:
+                  regex: '^[a-z0-9-]+$'
+                  message: Lowercase letters, numbers and hyphens only.
               - {
                   name: key,
                   label: "Photo key (e.g. group-final)",
@@ -261,11 +237,12 @@ content:
             label: Section image
             type: object
             fields:
-              - {
-                  name: slug,
-                  label: "Case folder (e.g. botasupal)",
-                  type: string,
-                }
+              - name: slug
+                label: Case folder (e.g. botasupal)
+                type: string
+                pattern:
+                  regex: '^[a-z0-9-]+$'
+                  message: Lowercase letters, numbers and hyphens only.
               - {
                   name: key,
                   label: "Photo key (e.g. group-day1)",
@@ -279,103 +256,86 @@ content:
       - name: meta
         label: SEO
         type: object
+        localized: true
         fields:
-          - name: id
-            label: Bahasa Indonesia
-            type: object
-            fields:
-              - { name: title, label: Title, type: string }
-              - { name: description, label: Description, type: text }
-          - name: en
-            label: English
-            type: object
-            fields:
-              - { name: title, label: Title, type: string }
-              - { name: description, label: Description, type: text }
+          - { name: title, label: Title, type: string }
+          - { name: description, label: Description, type: text }
       - name: hero
         label: Hero
         type: object
         fields:
-          - { name: badge, label: Badge, component: bi }
-          - { name: titlePre, label: Title (start), component: bi }
-          - { name: titleMark, label: Title (highlight), component: bi }
-          - { name: lead, label: Lead, component: biText }
+          - { name: badge, label: Badge, type: string, localized: true }
+          - { name: titlePre, label: Title (start), type: string, localized: true }
+          - { name: titleMark, label: Title (highlight), type: string, localized: true }
+          - { name: lead, label: Lead, type: text, localized: true }
           - name: chips
             label: Chips
             type: object
             list: true
             fields:
               - { name: icon, component: icon }
-              - { name: label, component: bi }
-          - { name: cta, label: CTA label, component: bi }
-          - { name: ctaSub, label: Secondary CTA label, component: bi }
-          - { name: tileGlyph, label: Tile glyph, type: string }
-          - { name: tileIndex, label: Tile index, type: string }
-          - { name: tileIcon, label: Tile icon, component: icon }
-          - name: tileTone
-            label: Tile tone
-            type: select
-            options: { values: [navy, blue, amber, sun] }
-          - { name: visualAlt, label: Alt text, component: bi }
+              - { name: label, type: string, localized: true }
+          - { name: cta, label: CTA label, type: string, localized: true }
+          - { name: visualAlt, label: Alt text, type: string, localized: true }
       - name: work
         label: Capabilities
         type: object
         fields:
-          - { name: eyebrow, label: Eyebrow, component: bi }
-          - { name: title, label: Title, component: bi }
-          - { name: mark, label: Title highlight, component: bi }
-          - { name: lead, label: Lead, component: biText }
+          - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+          - { name: title, label: Title, type: string, localized: true }
+          - { name: mark, label: Title highlight, type: string, localized: true }
+          - { name: lead, label: Lead, type: text, localized: true }
           - name: items
             label: Items
             type: object
             list: true
             fields:
               - { name: icon, component: icon }
-              - { name: name, label: Name, component: bi }
-              - { name: text, label: Description, component: biText }
+              - { name: name, label: Name, type: string, localized: true }
+              - { name: text, label: Description, type: text, localized: true }
       - name: scope
         label: Scope of work
         type: object
         fields:
-          - { name: eyebrow, label: Eyebrow, component: bi }
-          - { name: title, label: Title, component: bi }
-          - { name: mark, label: Title highlight, component: bi }
-          - { name: lead, label: Lead, component: biText }
-          - { name: items, label: Lines, component: biList }
+          - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+          - { name: title, label: Title, type: string, localized: true }
+          - { name: mark, label: Title highlight, type: string, localized: true }
+          - { name: lead, label: Lead, type: text, localized: true }
+          - { name: items, label: Lines, type: text, list: true, localized: true }
       - name: journey
         label: Process
         type: object
         fields:
-          - { name: eyebrow, label: Eyebrow, component: bi }
-          - { name: title, label: Title, component: bi }
-          - { name: mark, label: Title highlight, component: bi }
+          - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+          - { name: title, label: Title, type: string, localized: true }
+          - { name: mark, label: Title highlight, type: string, localized: true }
           - name: steps
             label: Steps
             type: object
             list: true
             fields:
               - { name: icon, component: icon }
-              - { name: name, label: Name, component: bi }
-              - { name: text, label: Description, component: biText }
-          - { name: note, label: Note, component: biText }
+              - { name: name, label: Name, type: string, localized: true }
+              - { name: text, label: Description, type: text, localized: true }
+          - { name: note, label: Note, type: text, localized: true }
       - name: cases
         label: Related cases heading
         type: object
         fields:
-          - { name: eyebrow, label: Eyebrow, component: bi }
-          - { name: title, label: Title, component: bi }
-          - { name: mark, label: Title highlight, component: bi }
-          - { name: lead, label: Lead, component: biText }
-          - { name: allLabel, label: All-work link label, component: bi }
+          - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+          - { name: title, label: Title, type: string, localized: true }
+          - { name: mark, label: Title highlight, type: string, localized: true }
+          - { name: lead, label: Lead, type: text, localized: true }
+          - { name: allLabel, label: All-work link label, type: string, localized: true }
       - name: cta
         label: Closing CTA
         type: object
         fields:
-          - { name: eyebrow, label: Eyebrow, component: bi }
-          - { name: title, label: Title, component: bi }
-          - { name: mark, label: Title highlight, component: bi }
-          - { name: lead, label: Lead, component: biText }
-          - { name: primary, label: Button label, component: bi }
+          - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+          - { name: title, label: Title, type: string, localized: true }
+          - { name: mark, label: Title highlight, type: string, localized: true }
+          - { name: lead, label: Lead, type: text, localized: true }
+          - { name: primary, label: Button label, type: string, localized: true }
 
   # ----------------------------------------------------------
   #  Page copy — home, the editorial bands, contact and work.
@@ -389,17 +349,18 @@ content:
         type: file
         path: src/content/pages/home.json
         format: json
+        i18n: { scheme: fields }
         fields:
           - name: hero
             label: Hero
             type: object
             fields:
               - { name: eyebrow, label: Eyebrow, type: string }
-              - { name: titlePre, label: Title (start), component: bi }
-              - { name: titleMark, label: Title (highlight), component: bi }
-              - { name: lead, label: Lead, component: biText }
-              - { name: ctaPrimary, label: Primary button, component: bi }
-              - { name: ctaSecondary, label: Secondary button, component: bi }
+              - { name: titlePre, label: Title (start), type: string, localized: true }
+              - { name: titleMark, label: Title (highlight), type: string, localized: true }
+              - { name: lead, label: Lead, type: text, localized: true }
+              - { name: ctaPrimary, label: Primary button, type: string, localized: true }
+              - { name: ctaSecondary, label: Secondary button, type: string, localized: true }
               # The opening rotates through these frames. Caption + alt text
               # are edited here; leaving the list empty falls back to the
               # frames built into HeroSection.astro.
@@ -412,13 +373,13 @@ content:
                     label: Image
                     type: image
                     options: { media: cases, rename: safe }
-                  - { name: visualAlt, label: Alt text, component: bi }
+                  - { name: visualAlt, label: Alt text, type: string, localized: true }
                   - {
                       name: kicker,
                       label: Caption (rotates with the frame),
-                      component: bi,
+                      type: string, localized: true,
                     }
-              - { name: visualAlt, label: Alt text (fallback), component: bi }
+              - { name: visualAlt, label: Alt text (fallback), type: string, localized: true }
           - name: trust
             label: Trust stats
             type: object
@@ -428,269 +389,238 @@ content:
                 type: object
                 list: true
                 fields:
-                  - { name: value, label: Value, component: bi }
-                  - { name: label, label: Caption, component: bi }
+                  - { name: value, label: Value, type: string, localized: true }
+                  - { name: label, label: Caption, type: string, localized: true }
           - name: about
             label: About
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: mark, label: Title highlight, component: bi }
-              - { name: lead, label: Lead, component: biText }
+              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+              - { name: title, label: Title, type: string, localized: true }
+              - { name: mark, label: Title highlight, type: string, localized: true }
+              - { name: lead, label: Lead, type: text, localized: true }
               - name: steps
                 label: Steps
                 type: object
                 list: true
                 fields:
                   - { name: icon, component: icon }
-                  - { name: name, label: Name, component: bi }
-                  - { name: text, label: Description, component: biText }
-              - { name: visualAlt, label: Alt text, component: bi }
+                  - { name: name, label: Name, type: string, localized: true }
+                  - { name: text, label: Description, type: text, localized: true }
+              - { name: visualAlt, label: Alt text, type: string, localized: true }
           - name: services
             label: Services
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: mark, label: Title highlight, component: bi }
-              - { name: lead, label: Lead, component: biText }
+              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+              - { name: title, label: Title, type: string, localized: true }
+              - { name: mark, label: Title highlight, type: string, localized: true }
+              - { name: lead, label: Lead, type: text, localized: true }
               - name: cards
                 label: Service cards
                 type: object
                 list: true
                 fields:
-                  - { name: icon, component: icon }
-                  - { name: name, label: Name, component: bi }
-                  - { name: badge, label: Badge, component: bi }
-                  - { name: promise, label: Promise, component: biText }
-                  - { name: features, label: Features, component: biList }
-                  - { name: linkLabel, label: Link label, component: bi }
-                  - {
-                      name: service,
-                      label: "Page link (service key)",
-                      type: string,
-                    }
+                  - { name: name, label: Name, type: string, localized: true }
+                  - { name: promise, label: Promise, type: text, localized: true }
+                  - { name: features, label: Features, type: text, list: true, localized: true }
+                  - { name: linkLabel, label: Link label, type: string, localized: true }
+                  - name: service
+                    label: Linked service page
+                    type: reference
+                    required: true
+                    options:
+                      collection: services
+                      value: '{name}'
+                      label: '{fields.key}'
           - name: seek
             label: SEEK process
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: mark, label: Title highlight, component: bi }
-              - { name: lead, label: Lead, component: biText }
+              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+              - { name: title, label: Title, type: string, localized: true }
+              - { name: mark, label: Title highlight, type: string, localized: true }
+              - { name: lead, label: Lead, type: text, localized: true }
               - name: steps
                 label: Steps
                 type: object
                 list: true
                 fields:
                   - { name: icon, component: icon }
-                  - { name: name, label: Name, component: bi }
-                  - { name: desc, label: Description, component: biText }
-              - { name: note, label: Note, component: biText }
+                  - { name: name, label: Name, type: string, localized: true }
+                  - { name: desc, label: Description, type: text, localized: true }
+              - { name: note, label: Note, type: text, localized: true }
           - name: why
             label: Why us
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: mark, label: Title highlight, component: bi }
-              - { name: lead, label: Lead, component: biText }
+              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+              - { name: title, label: Title, type: string, localized: true }
+              - { name: mark, label: Title highlight, type: string, localized: true }
+              - { name: lead, label: Lead, type: text, localized: true }
               - name: items
                 label: Items
                 type: object
                 list: true
                 fields:
                   - { name: icon, component: icon }
-                  - { name: name, label: Name, component: bi }
-                  - { name: text, label: Description, component: biText }
-              - { name: cta, label: CTA label, component: bi }
-              - { name: visualAlt, label: Alt text, component: bi }
+                  - { name: name, label: Name, type: string, localized: true }
+                  - { name: text, label: Description, type: text, localized: true }
+              - { name: cta, label: CTA label, type: string, localized: true }
+              - { name: visualAlt, label: Alt text, type: string, localized: true }
           - name: portfolio
             label: Work heading
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: mark, label: Title highlight, component: bi }
-              - { name: lead, label: Lead, component: biText }
-              - { name: allLabel, label: All-work link label, component: bi }
-              - { name: metricKicker, label: Metric kicker, component: bi }
-          - name: segmented
-            label: Segmented CTA
-            type: object
-            fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: lead, label: Lead, component: biText }
-              - name: cards
-                label: Cards
-                type: object
-                list: true
-                fields:
-                  - { name: icon, component: icon }
-                  - { name: eyebrow, label: Eyebrow, component: bi }
-                  - { name: title, label: Title, component: bi }
-                  - { name: lead, label: Lead, component: biText }
-                  - { name: cta, label: CTA label, component: bi }
-                  - {
-                      name: service,
-                      label: "Page link (service key)",
-                      type: string,
-                    }
+              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+              - { name: title, label: Title, type: string, localized: true }
+              - { name: mark, label: Title highlight, type: string, localized: true }
+              - { name: lead, label: Lead, type: text, localized: true }
+              - { name: allLabel, label: All-work link label, type: string, localized: true }
           - name: faq
             label: FAQ
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: mark, label: Title highlight, component: bi }
+              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+              - { name: title, label: Title, type: string, localized: true }
+              - { name: mark, label: Title highlight, type: string, localized: true }
               - name: items
                 label: Questions
                 type: object
                 list: true
                 fields:
-                  - { name: q, label: Question, component: bi }
-                  - { name: a, label: Answer, component: biText }
-              - { name: stillTitle, label: Closing title, component: bi }
-              - { name: stillText, label: Closing text, component: biText }
-              - { name: stillCta, label: Closing button, component: bi }
+                  - { name: q, label: Question, type: string, localized: true }
+                  - { name: a, label: Answer, type: text, localized: true }
+              - { name: stillTitle, label: Closing title, type: string, localized: true }
+              - { name: stillText, label: Closing text, type: text, localized: true }
+              - { name: stillCta, label: Closing button, type: string, localized: true }
           - name: final
             label: Final CTA
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: mark, label: Title highlight, component: bi }
-              - { name: lead, label: Lead, component: biText }
-              - {
-                  name: expectTitle,
-                  label: "Expect list: title",
-                  component: bi,
-                }
-              - name: expect
-                label: Expect list
-                type: object
-                list: true
-                fields:
-                  - { name: id, label: Bahasa Indonesia, type: string }
-                  - { name: en, label: English, type: string }
+              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+              - { name: title, label: Title, type: string, localized: true }
+              - { name: mark, label: Title highlight, type: string, localized: true }
+              - { name: lead, label: Lead, type: text, localized: true }
       - name: page-editorial
         label: Editorial bands (home)
         type: file
         path: src/content/pages/editorial.json
         format: json
+        i18n: { scheme: fields }
         fields:
           - name: statement
             label: Statement
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: lead, label: Lead, component: biText }
+              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+              - { name: title, label: Title, type: string, localized: true }
+              - { name: lead, label: Lead, type: text, localized: true }
           - name: band
             label: Photo band
             type: object
             fields:
-              - { name: caption, label: Caption, component: bi }
+              - { name: caption, label: Caption, type: string, localized: true }
           - name: film
             label: Film
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: lead, label: Lead, component: biText }
+              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+              - { name: title, label: Title, type: string, localized: true }
+              - { name: lead, label: Lead, type: text, localized: true }
           - name: strip
             label: Photo strip
             type: object
             fields:
-              - { name: caption, label: Caption, component: bi }
+              - { name: caption, label: Caption, type: string, localized: true }
           - name: work
             label: Work section
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: lead, label: Lead, component: biText }
-              - { name: realLabel, label: "Badge: real work", component: bi }
-              - { name: moreTitle, label: Examples title, component: bi }
-              - { name: moreLead, label: Examples lead, component: biText }
-              - { name: filterLabel, label: Filter label, component: bi }
-              - { name: all, label: "Filter: all", component: bi }
-              - { name: cta, label: CTA label, component: bi }
+              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+              - { name: title, label: Title, type: string, localized: true }
+              - { name: lead, label: Lead, type: text, localized: true }
+              - { name: realLabel, label: "Badge: real work", type: string, localized: true }
+              - { name: moreTitle, label: Examples title, type: string, localized: true }
+              - { name: moreLead, label: Examples lead, type: text, localized: true }
+              - { name: filterLabel, label: Filter label, type: string, localized: true }
+              - { name: all, label: "Filter: all", type: string, localized: true }
+              - { name: cta, label: CTA label, type: string, localized: true }
           - name: contact
             label: Contact band
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: lead, label: Lead, component: biText }
+              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+              - { name: title, label: Title, type: string, localized: true }
+              - { name: lead, label: Lead, type: text, localized: true }
       - name: page-contact
         label: Contact page
         type: file
         path: src/content/pages/contact.json
         format: json
+        i18n: { scheme: fields }
         fields:
           - name: hero
             label: Hero
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: titlePre, label: Title (start), component: bi }
-              - { name: titleMark, label: Title (highlight), component: bi }
-              - { name: lead, label: Lead, component: biText }
+              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+              - { name: titlePre, label: Title (start), type: string, localized: true }
+              - { name: titleMark, label: Title (highlight), type: string, localized: true }
+              - { name: lead, label: Lead, type: text, localized: true }
           - name: steps
             label: What happens next
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
+              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
               - name: items
                 label: Steps
                 type: object
                 list: true
                 fields:
                   - { name: icon, component: icon }
-                  - { name: name, label: Name, component: bi }
-                  - { name: text, label: Description, component: biText }
+                  - { name: name, label: Name, type: string, localized: true }
+                  - { name: text, label: Description, type: text, localized: true }
           - name: channels
             label: Direct channels
             type: object
             fields:
-              - { name: title, label: Title, component: bi }
-              - { name: wa, label: WhatsApp label, component: bi }
-              - { name: email, label: Email label, component: bi }
-              - { name: ig, label: Instagram label, component: bi }
-              - { name: note, label: Note, component: biText }
+              - { name: title, label: Title, type: string, localized: true }
+              - { name: wa, label: WhatsApp label, type: string, localized: true }
+              - { name: email, label: Email label, type: string, localized: true }
+              - { name: ig, label: Instagram label, type: string, localized: true }
+              - { name: note, label: Note, type: text, localized: true }
           - name: seeAlso
             label: See also
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: title, label: Title, component: bi }
-              - { name: mark, label: Title highlight, component: bi }
-              - { name: lead, label: Lead, component: biText }
-              - { name: workCta, label: Work button, component: bi }
-              - { name: processCta, label: Process button, component: bi }
+              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+              - { name: title, label: Title, type: string, localized: true }
+              - { name: mark, label: Title highlight, type: string, localized: true }
+              - { name: lead, label: Lead, type: text, localized: true }
+              - { name: workCta, label: Work button, type: string, localized: true }
+              - { name: processCta, label: Process button, type: string, localized: true }
       - name: page-work
         label: Work page
         type: file
         path: src/content/pages/work.json
         format: json
+        i18n: { scheme: fields }
         fields:
           - name: hero
             label: Hero
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, component: bi }
-              - { name: titlePre, label: Title (start), component: bi }
-              - { name: titleMark, label: Title (highlight), component: bi }
-              - { name: lead, label: Lead, component: biText }
+              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
+              - { name: titlePre, label: Title (start), type: string, localized: true }
+              - { name: titleMark, label: Title (highlight), type: string, localized: true }
+              - { name: lead, label: Lead, type: text, localized: true }
           - name: filter
             label: Filter
             type: object
             fields:
-              - { name: all, label: All label, component: bi }
-              - { name: label, label: Filter label, component: bi }
-          - { name: unit, label: Count unit, component: bi }
-          - { name: empty, label: Empty message, component: biText }
-          - { name: note, label: Footnote, component: biText }
+              - { name: all, label: All label, type: string, localized: true }
+              - { name: label, label: Filter label, type: string, localized: true }
+          - { name: unit, label: Count unit, type: string, localized: true }
+          - { name: empty, label: Empty message, type: text, localized: true }
+          - { name: note, label: Footnote, type: text, localized: true }
