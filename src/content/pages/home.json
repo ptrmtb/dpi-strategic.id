@@ -56,7 +56,6 @@
         }
       },
       {
-        "image": "/media/cases/botasupal/13-audience.jpg",
         "visualAlt": {
           "id": "Audiens forum BOTASUPAL Bank Indonesia Kaltara memenuhi ruangan.",
           "en": "Attendees fill the room at the BOTASUPAL Bank Indonesia Kaltara forum."
@@ -64,7 +63,8 @@
         "kicker": {
           "id": "BOTASUPAL · Forum Bank Indonesia Kaltara · 23 - 26 Agustus 2026",
           "en": "BOTASUPAL · Bank Indonesia Kaltara Forum"
-        }
+        },
+        "image": "/media/cases/botasupal/13-audience.jpg"
       },
       {
         "image": "/media/cases/afpi-vida/08-audience-landscape.jpg",
@@ -255,7 +255,7 @@
         },
         "service": "corporate",
         "media": {
-          "slug": "fekdi-ifse-2026",
+          "slug": "botasupal",
           "key": "06-speakers"
         }
       },
