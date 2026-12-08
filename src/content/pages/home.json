@@ -23,35 +23,35 @@
     },
     "slides": [
       {
-        "image": "/media/cases/fekdi-ifse-2026/01-cover.jpg",
         "visualAlt": {
           "id": "Panggung utama FEKDI × IFSE 2026 di Jakarta International Convention Center dengan audiens memenuhi ruangan.",
           "en": "The FEKDI × IFSE 2026 main stage at the Jakarta International Convention Center, with the hall full of attendees."
         },
         "kicker": {
-          "id": "FEKDI × IFSE 2026 · JICC Jakarta",
+          "id": "FEKDI × IFSE 2026 · JICC Jakarta · 24 - 26 September 2026",
           "en": "FEKDI × IFSE 2026 · JICC Jakarta"
-        }
+        },
+        "image": "/media/cases/fekdi-ifse-2026/03-panel.jpg"
       },
       {
-        "image": "/media/cases/bfn-2026/01-cover.jpg",
         "visualAlt": {
           "id": "Peserta Bulan Fintech Nasional 2026 duduk di kursi modul sambil mengikuti sesi.",
           "en": "Attendees at Bulan Fintech Nasional 2026 on modular seating during a session."
         },
         "kicker": {
-          "id": "Bulan Fintech Nasional 2026",
+          "id": "Bulan Fintech Nasional 2026 · Balai Kartini · 26 - 27 November 2026",
           "en": "Bulan Fintech Nasional 2026"
-        }
+        },
+        "image": "/media/cases/bfn-2026/07.jpg"
       },
       {
         "image": "/media/cases/afpi-vida/04-talkshow-wide.jpg",
         "visualAlt": {
-          "id": "Sesi talkshow VIDA × AFPI Lending Day dengan panelis di atas panggung.",
+          "id": "Sesi talkshow VIDA × AFPI Lending Day dengan Panelis di atas Panggung.",
           "en": "The VIDA × AFPI Lending Day talkshow with panellists on stage."
         },
         "kicker": {
-          "id": "VIDA × AFPI · Talkshow & panel industri",
+          "id": "VIDA × AFPI · 20 Agustus 2026",
           "en": "VIDA × AFPI · Talkshow & industry panel"
         }
       },
@@ -62,7 +62,7 @@
           "en": "Attendees fill the room at the BOTASUPAL Bank Indonesia Kaltara forum."
         },
         "kicker": {
-          "id": "BOTASUPAL · Forum Bank Indonesia Kaltara",
+          "id": "BOTASUPAL · Forum Bank Indonesia Kaltara · 23 - 26 Agustus 2026",
           "en": "BOTASUPAL · Bank Indonesia Kaltara forum"
         }
       },
