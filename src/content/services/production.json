@@ -30,7 +30,7 @@
   "meta": {
     "id": {
       "title": "Produksi, Fabrikasi & Konten — Diatoer Production | diatoer.",
-      "description": "Diatoer Production: fabrikasi struktur, AV & lighting, dan konten kreatif dari studio internal. Anggaran langsung membiayai karya — kualitas terkontrol sejak workshop."
+      "description": "Diatoer Production: Fabrikasi Struktur, AV & Lighting, dan Konten Kreatif dari Studio Internal. Anggaran langsung membiayai karya — Kualitas terkontrol sejak Workshop."
     },
     "en": {
       "title": "Production, Fabrication & Content — Diatoer Production | diatoer.",
@@ -39,50 +39,50 @@
   },
   "hero": {
     "badge": {
-      "id": "Fabrikasi, AV & konten kreatif",
+      "id": "Fabrikasi, AV & Konten Kreatif",
       "en": "Fabrication, AV & Creative Content"
     },
     "titlePre": {
-      "id": "Produksi, fabrikasi, dan konten",
+      "id": "Produksi, Fabrikasi, dan Konten",
       "en": "Production, Fabrication & Content"
     },
     "titleMark": {
-      "id": "dari satu studio.",
+      "id": "dari Satu Studio.",
       "en": "from one studio."
     },
     "lead": {
-      "id": "Struktur panggung, sistem AV, booth, hingga konten kreatif — dikerjakan tim internal dengan satu standar workshop. Anggaran Anda langsung membiayai karya, bukan rantai perantara.",
+      "id": "Struktur panggung, Sistem AV, Booth, hingga Konten Kreatif — dikerjakan tim internal dengan satu standar Workshop. Anggaran Anda langsung membiayai karya, bukan rantai perantara",
       "en": "Stage structures, AV Systems, Booths, and Creative Content — all built in-house to one workshop standard. Your budget funds the work itself, not a chain of middlemen."
     },
     "chips": [
       {
         "icon": "cube",
         "label": {
-          "id": "Fabrikasi in-house",
+          "id": "Fabrikasi In House",
           "en": "In-house fabrication"
         }
       },
       {
         "icon": "layers",
         "label": {
-          "id": "AV, sound & lighting",
+          "id": "AV, Sound & Lighting",
           "en": "AV, Sound & Lighting"
         }
       },
       {
         "icon": "spark",
         "label": {
-          "id": "Konten & media studio",
+          "id": "Konten & Media Studio",
           "en": "Content & Media Studio"
         }
       }
     ],
     "cta": {
-      "id": "Minta penawaran produksi",
+      "id": "Minta Penawaran Produksi",
       "en": "Get a Production Quote"
     },
     "visualAlt": {
-      "id": "Workshop fabrikasi in-house — struktur panggung sedang dibangun dan diuji.",
+      "id": "Workshop Fabrikasi in-House — struktur Panggung sedang dibangun dan diuji.",
       "en": "Inside the in-house fabrication workshop — stage structure under build and test."
     }
   },
@@ -100,7 +100,7 @@
       "en": "Controlled Quality."
     },
     "lead": {
-      "id": "Empat kemampuan yang saling terhubung — jadi desain, fabrikasi, teknis, dan konten berangkat dari pemahaman yang sama tentang acara Anda.",
+      "id": "Empat kemampuan yang saling terhubung — jadi Desain, Fabrikasi, Teknis, dan Konten berangkat dari pemahaman yang sama tentang Acara Anda.",
       "en": "Four connected capabilities — so Design, Fabrication, Tech, and Content all start from the same understanding of your Event."
     },
     "items": [
@@ -111,40 +111,40 @@
           "en": "Structural Fabrication"
         },
         "text": {
-          "id": "Panggung, booth, dan instalasi dirancang lalu dibangun di workshop kami — presisi dan kokoh.",
+          "id": "Panggung, Booth, dan Instalasi dirancang lalu dibangun di Workshop kami — Presisi dan Kokoh.",
           "en": "Stages, Booths, and Installations are Designed and Built in our Workshop — Precise and Sturdy."
         }
       },
       {
         "icon": "layers",
         "name": {
-          "id": "Sistem AV & lighting",
+          "id": "Sistem AV & Lighting",
           "en": "AV & Lighting Systems"
         },
         "text": {
-          "id": "Sound, visual, dan pencahayaan diintegrasikan sejak desain — teknis di hari-H terasa ringan.",
+          "id": "Sound, Visual, dan Pencahayaan diintegrasikan sejak desain — Teknis di Hari-H terasa ringan.",
           "en": "Sound, Visuals, and Lighting integrated from the design phase — so Show Day tech feels effortless."
         }
       },
       {
         "icon": "users",
         "name": {
-          "id": "Kru & manajemen",
+          "id": "Kru & Manajemen",
           "en": "Crew & Management"
         },
         "text": {
-          "id": "Kru terkurasi dikelola satu tim — koordinasi dan keselamatan lapangan terjaga.",
+          "id": "Kru terkurasi dikelola satu tim — Koordinasi dan Keselamatan lapangan terjaga.",
           "en": "Curated Crews managed by one team — field coordination and safety in check."
         }
       },
       {
         "icon": "lightbulb",
         "name": {
-          "id": "Studio kreatif",
+          "id": "Studio Kreatif",
           "en": "Creative Studio"
         },
         "text": {
-          "id": "Konten, motion, dan materi visual mendukung acara — dan melanjutkan ceritanya setelah selesai.",
+          "id": "Konten, Motion, dan Materi Visual mendukung Acara — dan melanjutkan ceritanya setelah selesai.",
           "en": "Content, Motion, and Visual Assets support the Event — and carry its story afterward."
         }
       }
@@ -152,7 +152,7 @@
   },
   "scope": {
     "eyebrow": {
-      "id": "Ruang lingkup",
+      "id": "Ruang Lingkup",
       "en": "Scope Of Work"
     },
     "title": {
@@ -160,23 +160,23 @@
       "en": "What you can"
     },
     "mark": {
-      "id": "dari studio kami.",
+      "id": "dari Studio Kami.",
       "en": "order from the Studio."
     },
     "lead": {
-      "id": "Sebagai modul pendukung event Anda, atau sebagai partner produksi penuh — dari konsep hingga bongkar.",
+      "id": "Sebagai Modul pendukung Event Anda, atau sebagai Partner Produksi penuh — dari Konsep hingga Bongkar.",
       "en": "As modules inside your Event, or as a Full Production Partner — from concept to strike."
     },
     "items": {
       "id": [
-        "Fabrikasi panggung, booth & set",
-        "Rigging, sound, lighting & LED",
-        "Workshop craft & quality control",
-        "Konten kreatif, motion & media",
-        "Kru event terkurasi",
-        "Dukungan produksi multi-kota",
-        "Desain teknis & engineering drawing",
-        "Instalasi, operasional & bongkar"
+        "Fabrikasi Panggung, Booth & Set",
+        "Rigging, Sound, Lighting & LED",
+        "Workshop Craft & Quality Control",
+        "Konten Kreatif, Motion & Media",
+        "Kru Event Terkurasi",
+        "Dukungan Produksi Multi Kota",
+        "Desain Teknis & Engineering Drawing",
+        "Instalasi, Operasional & Bongkar"
       ],
       "en": [
         "Stage, Booth & Set Fabrication",
@@ -207,22 +207,22 @@
       {
         "icon": "eye",
         "name": {
-          "id": "Konsultasi teknis",
+          "id": "Konsultasi Teknis",
           "en": "Technical Consultation"
         },
         "text": {
-          "id": "Kebutuhan visual dan teknis didiskusikan — dari gambar jadi hingga sekadar ide awal.",
+          "id": "Kebutuhan Visual dan Teknis didiskusikan — dari gambar jadi hingga sekadar ide awal.",
           "en": "Visual and Technical needs are discussed — from finished drawings to a first idea."
         }
       },
       {
         "icon": "layers",
         "name": {
-          "id": "Desain & engineering",
+          "id": "Desain & Engineering",
           "en": "Design & Engineering"
         },
         "text": {
-          "id": "Dokumen teknis, material, dan jadwal produksi disusun dengan rapi.",
+          "id": "Dokumen Teknis, Material, dan Jadwal Produksi disusun dengan rapi.",
           "en": "Technical Drawings, Materials, and the Production Schedule are set out cleanly."
         }
       },
@@ -233,7 +233,7 @@
           "en": "Fabrication & Testing"
         },
         "text": {
-          "id": "Karya dibangun dan diuji di workshop sebelum dikirim ke lokasi acara.",
+          "id": "Karya dibangun dan diuji di Workshop sebelum dikirim ke lokasi Acara.",
           "en": "The build is made and tested in the workshop before it ships to your venue."
         }
       },
@@ -244,13 +244,13 @@
           "en": "Installation & Show Day"
         },
         "text": {
-          "id": "Instalasi, operasional teknis, dan bongkar ditangani satu kru yang terlatih.",
+          "id": "Instalasi, Operasional Teknis, dan Bongkar ditangani satu Kru yang terlatih.",
           "en": "Installation, Technical Operations, and Strike are handled by one trained Crew."
         }
       }
     ],
     "note": {
-      "id": "Satu standar mutu untuk semua proyek — baik modul kecil maupun produksi multi-kota.",
+      "id": "Satu standar mutu untuk semua Proyek — baik Modul kecil maupun Produksi Multi Kota.",
       "en": "One quality standard for every Project — from a Small Module to a Multi-city Production."
     }
   },
@@ -268,7 +268,7 @@
       "en": "four cities."
     },
     "lead": {
-      "id": "Studi kasus yang menunjukkan kekuatan fabrikasi in-house: satu desain booth yang dibangun, dikirim, dan dipasang berulang.",
+      "id": "Studi kasus yang menunjukkan kekuatan Fabrikasi in-House: satu Desain Booth yang dibangun, Dikirim, dan Dipasang berulang.",
       "en": "A case study that shows In-House Fabrication at scale: one Booth Design Built, Shipped, and Installed again and again."
     },
     "allLabel": {
@@ -278,11 +278,11 @@
   },
   "cta": {
     "eyebrow": {
-      "id": "Minta penawaran",
+      "id": "Minta Penawaran",
       "en": "Request a Quote"
     },
     "title": {
-      "id": "Ceritakan kebutuhan",
+      "id": "Ceritakan Kebutuhan",
       "en": "Tell us about your"
     },
     "mark": {
