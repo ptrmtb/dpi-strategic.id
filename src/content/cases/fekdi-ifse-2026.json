@@ -5,7 +5,10 @@
   "status": "real",
   "copy": "mock",
   "glyph": "FEKDI × IFSE",
-  "tags": ["kerja", "production"],
+  "tags": [
+    "kerja",
+    "production"
+  ],
   "title": {
     "id": "FEKDI × IFSE 2026",
     "en": "FEKDI × IFSE 2026"
@@ -16,7 +19,7 @@
     "en": "Jakarta"
   },
   "type": {
-    "id": "Forum nasional & pameran fintech (3 hari)",
+    "id": "Forum Nasional & Pameran Fintech (3 hari)",
     "en": "National forum & fintech expo (3 days)"
   },
   "objective": {
