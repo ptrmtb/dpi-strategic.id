@@ -4,7 +4,10 @@
   "status": "real",
   "copy": "mock",
   "glyph": "BFN",
-  "tags": ["kerja", "production"],
+  "tags": [
+    "kerja",
+    "production"
+  ],
   "title": {
     "id": "Bulan Fintech Nasional (BFN) 2026",
     "en": "Bulan Fintech Nasional (BFN) 2026"
@@ -72,5 +75,6 @@
     "/media/cases/bfn-2026/12.jpg",
     "/media/cases/bfn-2026/13.jpg",
     "/media/cases/bfn-2026/14.jpg"
-  ]
+  ],
+  "date": "2026-11-26"
 }
