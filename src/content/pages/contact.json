@@ -5,11 +5,11 @@
       "en": "Contact"
     },
     "titlePre": {
-      "id": "Ceritakan kebutuhan",
+      "id": "Ceritakan Kebutuhan",
       "en": "Tell us about"
     },
     "titleMark": {
-      "id": "acara Anda.",
+      "id": "Acara Anda.",
       "en": "your event."
     },
     "lead": {
@@ -48,11 +48,11 @@
       {
         "icon": "target",
         "name": {
-          "id": "Ringkasan pendekatan & estimasi",
+          "id": "Ringkasan Pendekatan & Estimasi",
           "en": "Approach summary & estimate"
         },
         "text": {
-          "id": "Pendekatan, struktur tim, dan estimasi transparan — tanpa komitmen di awal.",
+          "id": "Pendekatan, Struktur tim, dan Estimasi transparan — tanpa komitmen di awal.",
           "en": "Approach, team structure, and a transparent estimate — no early commitment."
         }
       }
@@ -98,7 +98,7 @@
       "en": "Browse work across our service lines, or get to know the SEEK methodology behind every project."
     },
     "workCta": {
-      "id": "Lihat karya kami",
+      "id": "Lihat Karya Kami",
       "en": "Browse our work"
     },
     "processCta": {
