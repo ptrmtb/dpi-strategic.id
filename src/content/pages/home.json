@@ -29,7 +29,7 @@
         },
         "kicker": {
           "id": "FEKDI × IFSE 2026 · JICC Jakarta · 24 - 26 September 2026",
-          "en": "FEKDI × IFSE 2026 · JICC Jakarta"
+          "en": "FEKDI × IFSE 2026 · JICC Jakarta · 24 - 26 September 2026"
         },
         "image": "/media/cases/fekdi-ifse-2026/03-panel.jpg"
       },
@@ -40,7 +40,7 @@
         },
         "kicker": {
           "id": "Bulan Fintech Nasional 2026 · Balai Kartini · 26 - 27 November 2026",
-          "en": "Bulan Fintech Nasional 2026"
+          "en": "Bulan Fintech Nasional 2026 · Balai Kartini · 26 - 27 November 2026"
         },
         "image": "/media/cases/bfn-2026/07.jpg"
       },
@@ -48,11 +48,11 @@
         "image": "/media/cases/afpi-vida/04-talkshow-wide.jpg",
         "visualAlt": {
           "id": "Sesi talkshow VIDA × AFPI Lending Day dengan Panelis di atas Panggung.",
-          "en": "The VIDA × AFPI Lending Day talkshow with panellists on stage."
+          "en": "The VIDA × AFPI Lending Day talkshow with Panellists on Stage."
         },
         "kicker": {
           "id": "VIDA × AFPI · 20 Agustus 2026",
-          "en": "VIDA × AFPI · Talkshow & industry panel"
+          "en": "VIDA × AFPI · 20 August 2026"
         }
       },
       {
@@ -63,7 +63,7 @@
         },
         "kicker": {
           "id": "BOTASUPAL · Forum Bank Indonesia Kaltara · 23 - 26 Agustus 2026",
-          "en": "BOTASUPAL · Bank Indonesia Kaltara forum"
+          "en": "BOTASUPAL · Bank Indonesia Kaltara Forum"
         }
       },
       {
@@ -81,7 +81,7 @@
         "image": "/media/cases/botasupal/04-signed-raised.jpg",
         "visualAlt": {
           "id": "Perwakilan kedua pihak mengangkat dokumen kerja sama yang telah ditandatangani.",
-          "en": "Representatives from both sides raise the signed partnership document."
+          "en": "Representatives from both sides raise the signed Partnership Document."
         },
         "kicker": {
           "id": "BOTASUPAL · Momen penandatanganan",
