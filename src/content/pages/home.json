@@ -11,7 +11,7 @@
     },
     "lead": {
       "id": "Satu partner untuk semuanya — Strategi, Produksi in-House, dan Eksekusi Hari-H. Satu tim akuntabel yang menjaga anggaran dan tujuan Anda tetap selaras — Dari brief pertama hingga tepuk tangan terakhir.",
-      "en": "One partner end to end — strategy, in-house production, and day-of delivery. One accountable team that keeps your budget and goals aligned, from first brief to final applause."
+      "en": "One partner end to end — Strategy, in-House Production, and Day-of Delivery. One accountable team that keeps your budget and goals aligned, from first brief to final applause."
     },
     "ctaPrimary": {
       "id": "Rencanakan Acara Anda",
@@ -19,7 +19,7 @@
     },
     "ctaSecondary": {
       "id": "Lihat Karya Kami",
-      "en": "See our work"
+      "en": "See Our Work"
     },
     "slides": [
       {
@@ -91,7 +91,7 @@
     ],
     "visualAlt": {
       "id": "Suasana acara korporat diatoer — panggung, pencahayaan, dan audiens.",
-      "en": "A diatoer corporate event — stage, lighting, and audience."
+      "en": "A diatoer Corporate Event — Stage, Lighting, and Audience."
     }
   },
   "trust": {
@@ -103,7 +103,7 @@
         },
         "label": {
           "id": "Tim akuntabel — Strategi hingga Hari-H",
-          "en": "Accountable team — strategy to showtime"
+          "en": "Accountable team — Strategy to showtime"
         }
       },
       {
@@ -113,7 +113,7 @@
         },
         "label": {
           "id": "Lini Layanan, Satu Partner",
-          "en": "Service lines, one partner"
+          "en": "Service lines, One partner"
         }
       }
     ]
@@ -133,7 +133,7 @@
     },
     "lead": {
       "id": "Diatoer Project Indonesia menyatukan Advisory, Eksekusi Event, dan Produksi Kreatif dalam satu organisasi. Hasilnya: Strategi dan Eksekusi mengalir dalam satu alur yang utuh — setiap orang tahu perannya, dan satu tim bertanggung jawab atas hasilnya.",
-      "en": "Diatoer Project Indonesia brings advisory, event execution, and creative production together in one organization. The result: strategy and execution flow as one thread — everyone knows their role, and one team owns the outcome."
+      "en": "Diatoer Project Indonesia brings Advisory, Event Execution, and Creative Production together in one Organization. The result: Strategy and Execution flow as one thread — Everyone knows their role, and one team owns the outcome."
     },
     "steps": [
       {
@@ -144,7 +144,7 @@
         },
         "text": {
           "id": "Intelijen Pasar, Relasi G2B, dan Desain aktivasi melalui DPI Strategic.",
-          "en": "Market intelligence, G2B relations, and activation design via DPI Strategic."
+          "en": "Market Intelligence, G2B Relations, and Activation Design via DPI Strategic."
         }
       },
       {
@@ -155,7 +155,7 @@
         },
         "text": {
           "id": "Event Korporat dan Perayaan Pribadi dijalankan end-to-end oleh satu tim.",
-          "en": "Corporate events and private celebrations delivered end-to-end by one team."
+          "en": "Corporate Events and Private Celebrations delivered end-to-end by one team."
         }
       },
       {
@@ -166,13 +166,13 @@
         },
         "text": {
           "id": "Fabrikasi, AV, dan Konten Kreatif in-House — Kontrol kualitas terakhir.",
-          "en": "In-house fabrication, AV, and creative content — the final quality layer."
+          "en": "In-House Fabrication, AV, and Creative Content — the final quality layer."
         }
       }
     ],
     "visualAlt": {
       "id": "Kolase diatoer: panggung, workshop fabrikasi, dan momen tamu.",
-      "en": "A diatoer collage: stage, fabrication workshop, and guest moments."
+      "en": "A diatoer collage: Stage, Fabrication Workshop, and Guest moments."
     }
   },
   "services": {
@@ -190,7 +190,7 @@
     },
     "lead": {
       "id": "Setiap lini berdiri sendiri — atau bekerja bersama lewat satu kontrak, satu tim, satu standar kualitas.",
-      "en": "Each line stands alone — or works together under one contract, one team, one quality standard."
+      "en": "Each line stands alone — or works together under one Contract, One team, One quality standard."
     },
     "cards": [
       {
@@ -200,7 +200,7 @@
         },
         "promise": {
           "id": "Masuk Pasar Indonesia dengan peta yang jelas — Intelijen, Relasi, dan Langkah terukur.",
-          "en": "Enter the Indonesian market with a clear map — intelligence, relationships, and measured steps."
+          "en": "Enter the Indonesian Market with a clear map — Intelligence, Relationships, and Measured steps."
         },
         "features": {
           "id": [
@@ -210,10 +210,10 @@
             "Desain Event Strategis untuk pertumbuhan"
           ],
           "en": [
-            "Market intelligence & landscape reports",
-            "Government relations (G2B)",
-            "Stakeholder mapping & management",
-            "Strategic event design for growth"
+            "Market Intelligence & Landscape Reports",
+            "Government Relations (G2B)",
+            "Stakeholder Mapping & Management",
+            "Strategic Event Design for Growth"
           ]
         },
         "linkLabel": {
@@ -233,7 +233,7 @@
         },
         "promise": {
           "id": "Eksekusi end-to-end — dari Konsep hingga Hari-H yang mulus.",
-          "en": "End-to-end execution — from concept to a flawless show day."
+          "en": "End-to-end Execution — From Concept to a flawless Show Day."
         },
         "features": {
           "id": [
@@ -243,10 +243,10 @@
             "Framing berkinerja tinggi: Dari momen menjadi Hasil"
           ],
           "en": [
-            "Product launches & brand activations",
-            "Conferences, summits & townhalls",
-            "Hybrid & multi-city events",
-            "High-performance framing: from occasion to outcome"
+            "Product Launches & Brand Activations",
+            "Conferences, Summits & Townhalls",
+            "Hybrid & Multi City Events",
+            "High-performance Framing: From Occasion to Outcome"
           ]
         },
         "linkLabel": {
@@ -276,10 +276,10 @@
             "Anda hadir sebagai tamu — Kami yang mengurus sisanya"
           ],
           "en": [
-            "End-to-end weddings & milestones",
-            "One integrated team",
-            "Concept, styling & production",
-            "You arrive as a guest — we handle the rest"
+            "End-to-end Weddings & Milestones",
+            "One Integrated Team",
+            "Concept, Styling & Production",
+            "You arrive as a Guest — we handle the rest"
           ]
         },
         "linkLabel": {
@@ -295,7 +295,7 @@
         },
         "promise": {
           "id": "Kemampuan Produksi in-House — Kendali Biaya dan Kualitas.",
-          "en": "In-house production muscle — cost and quality under control."
+          "en": "In-House Production muscle — Cost and Quality under control."
         },
         "features": {
           "id": [
@@ -305,10 +305,10 @@
             "Creative Media Studio"
           ],
           "en": [
-            "Structural fabrication — stages & booths",
-            "AV, sound & lighting systems",
-            "Workshop craft & quality control",
-            "Creative media studio"
+            "Structural Fabrication — Stages & Booths",
+            "AV, Sound & Lighting Systems",
+            "Workshop Craft & Quality Control",
+            "Creative Media Studio"
           ]
         },
         "linkLabel": {
@@ -338,7 +338,7 @@
     },
     "lead": {
       "id": "Metodologi bersama di semua lini kami. Setiap langkah terlihat dan setiap tahap terencana sejak pertemuan pertama — itulah cara Anda selalu tahu ke mana acara Anda berjalan.",
-      "en": "One methodology across everything we do. Every step is visible and every stage is planned from the very first meeting — that is how you always know where your event is heading."
+      "en": "One Methodology across everything we do. Every step is visible and every stage is planned from the very first meeting — that is how you always know where your event is heading."
     },
     "steps": [
       {
@@ -349,7 +349,7 @@
         },
         "desc": {
           "id": "Memahami tujuan Bisnis dan Konteks acara Anda.",
-          "en": "We see your business goal and event context clearly."
+          "en": "We see your Business Goal and Event Context clearly."
         }
       },
       {
@@ -360,7 +360,7 @@
         },
         "desc": {
           "id": "Masuk ke sudut pandang Audiens dan Pemangku Kepentingan Anda.",
-          "en": "We step into your audience and stakeholders’ shoes."
+          "en": "We step into your Audience and Stakeholders’ shoes."
         }
       },
       {
@@ -371,7 +371,7 @@
         },
         "desc": {
           "id": "Merancang dan Memproduksi pengalaman yang melebihi ekspektasi.",
-          "en": "We design and craft an experience beyond expectations."
+          "en": "We Design and Craft an Experience beyond Expectations."
         }
       },
       {
@@ -382,19 +382,19 @@
         },
         "desc": {
           "id": "Mengubah momen menjadi hasil Bisnis yang terukur.",
-          "en": "We turn the moment into measurable business results."
+          "en": "We turn the moment into Measurable Business results."
         }
       }
     ],
     "note": {
       "id": "Satu Metodologi dari Advisory sampai Eksekusi — Itulah benang merah yang membuat setiap Acara menghasilkan Nilai Bisnis yang terukur.",
-      "en": "The same methodology from advisory to execution — the thread that turns every event into measurable business value."
+      "en": "The same Methodology from Advisory to Execution — the thread that turns every Event into Measurable Business Value."
     }
   },
   "why": {
     "eyebrow": {
       "id": "Kenapa Diatoer?",
-      "en": "Why diatoer?"
+      "en": "Why Diatoer?"
     },
     "title": {
       "id": "Perbedaan yang terasa",
@@ -428,7 +428,7 @@
         },
         "text": {
           "id": "Fabrikasi, AV, dan Studio Kreatif milik sendiri — Biaya lebih efisien, Kualitas lebih terkontrol.",
-          "en": "Owned fabrication, AV, and creative studio — better efficiency, tighter quality control."
+          "en": "Owned fabrication, AV, and Creative Studio — better efficiency, tighter quality control."
         }
       },
       {
@@ -439,7 +439,7 @@
         },
         "text": {
           "id": "Relasi G2B dan Stakeholder yang mempersingkat jalan masuk Pasar Indonesia.",
-          "en": "G2B relations and stakeholder access that shorten the road into Indonesia."
+          "en": "G2B Relations and Stakeholder access that shorten the road into Indonesia."
         }
       },
       {
@@ -460,7 +460,7 @@
     },
     "visualAlt": {
       "id": "Workshop Fabrikasi in-House Diatoer — Struktur panggung sedang dibangun.",
-      "en": "Inside the diatoer fabrication workshop — stage structure under construction."
+      "en": "Inside the diatoer Fabrication Workshop — Stage structure under construction."
     }
   },
   "portfolio": {
@@ -486,7 +486,7 @@
       {
         "q": {
           "id": "Berapa biaya untuk menyelenggarakan Event Korporat?",
-          "en": "How much does a corporate event cost?"
+          "en": "How much does a Corporate Event cost?"
         },
         "a": {
           "id": "Tergantung skala, tujuan, dan lokasi. Karena produksi kami in-house, anggaran Anda bekerja penuh untuk acaranya — tanpa rantai perantara. Kirim brief singkat, kami balas dengan estimasi yang transparan.",
@@ -496,7 +496,7 @@
       {
         "q": {
           "id": "Kenapa tidak menyewa Vendor terpisah saja?",
-          "en": "Why not just hire separate vendors?"
+          "en": "Why not just hire separate Vendors?"
         },
         "a": {
           "id": "Tentu bisa — banyak klien memulai seperti itu. Justru dari pengalaman itulah kami membangun tim in-house: koordinasi lebih cepat, jadwal lebih pasti, dan biaya lebih efisien.",
@@ -516,7 +516,7 @@
       {
         "q": {
           "id": "Apakah bisa untuk acara di luar Jakarta atau Acara Hybrid?",
-          "en": "Can you handle events outside Jakarta or hybrid formats?"
+          "en": "Can you handle events outside Jakarta or Hybrid Formats?"
         },
         "a": {
           "id": "Bisa. Kami menangani acara hybrid dengan AV terpadu dan roadshow multi-kota di seluruh Indonesia bersama kru lokal terkurasi.",
@@ -536,7 +536,7 @@
       {
         "q": {
           "id": "Bagaimana kerahasiaan untuk proyek Market Entry?",
-          "en": "How is confidentiality handled for market-entry projects?"
+          "en": "How is confidentiality handled for Market-Entry Projects?"
         },
         "a": {
           "id": "Kami bekerja dengan perjanjian kerahasiaan (NDA) dan protokol komunikasi yang disepakati. Informasi bisnis dan relasi yang sensitif dijaga dengan standar ketat.",
@@ -556,7 +556,7 @@
       {
         "q": {
           "id": "Apa yang terjadi setelah saya mengirim Formulir?",
-          "en": "What happens after I send the form?"
+          "en": "What happens after I send the Form?"
         },
         "a": {
           "id": "Dalam 1 hari kerja Anda dihubungi lewat WhatsApp. Kami mengajukan klarifikasi singkat, lalu mengirim ringkasan pendekatan, struktur tim, dan estimasi — tanpa komitmen di awal.",
@@ -592,7 +592,7 @@
     },
     "lead": {
       "id": "Ceritakan kebutuhan Anda — balasan pertama datang dalam 1 hari kerja, lewat WhatsApp.",
-      "en": "Tell us about your event — the first reply lands within one business day, on WhatsApp."
+      "en": "Tell us about your Event — the first reply lands within one business day, on WhatsApp."
     },
     "media": {
       "slug": "bfn-2026",
