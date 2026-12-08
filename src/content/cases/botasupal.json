@@ -16,11 +16,11 @@
   "client": "Bank Indonesia Kaltara",
   "location": {
     "id": "DoubleTree by Hilton Jakarta Bintaro Jaya",
-    "en": "North Kalimantan"
+    "en": "DoubleTree by Hilton Jakarta Bintaro Jaya"
   },
   "type": {
     "id": "Forum & Penandatanganan Kerja Sama",
-    "en": "Regional forum & partnership signing"
+    "en": "Forum & Partnership Signing"
   },
   "objective": {
     "id": "Menghadirkan satu forum bagi pelaku usaha dan pemangku kepentingan daerah, lalu meresmikan kerja sama lewat penandatanganan di panggung utama.",
@@ -28,7 +28,7 @@
   },
   "metric": {
     "id": "2 Hari · 1 Penandatanganan · 23 - 26 Agustus 2026",
-    "en": "2 days · 1 signing · 23 - 26 August 2026"
+    "en": "2 Days · 1 Signing · 23 - 26 August 2026"
   },
   "video": {
     "youtubeId": "pfy7W2l_kfM",
