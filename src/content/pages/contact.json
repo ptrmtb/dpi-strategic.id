@@ -10,7 +10,7 @@
     },
     "titleMark": {
       "id": "Acara Anda.",
-      "en": "your event."
+      "en": "your Event."
     },
     "lead": {
       "id": "Formulir di sebelah kanan terbuka langsung di WhatsApp — tidak ada akun, tidak ada antrean. Kami balas dalam 1 hari kerja.",
@@ -31,7 +31,7 @@
         },
         "text": {
           "id": "Dalam 1 hari kerja — dari orang yang akan menangani acara Anda.",
-          "en": "Within one business day — from the person who will handle your event."
+          "en": "Within one business day — from the person who will handle your Event."
         }
       },
       {
@@ -42,18 +42,18 @@
         },
         "text": {
           "id": "15–20 menit untuk memahami tujuan, audiens, dan anggaran Anda.",
-          "en": "15–20 minutes to understand your goal, audience, and budget."
+          "en": "15–20 minutes to understand your Goal, Audience, and Budget."
         }
       },
       {
         "icon": "target",
         "name": {
           "id": "Ringkasan Pendekatan & Estimasi",
-          "en": "Approach summary & estimate"
+          "en": "Approach Summary & Estimate"
         },
         "text": {
           "id": "Pendekatan, Struktur tim, dan Estimasi transparan — tanpa komitmen di awal.",
-          "en": "Approach, team structure, and a transparent estimate — no early commitment."
+          "en": "Approach, Team structure, and a Transparent estimate — no early commitment."
         }
       }
     ]
@@ -77,7 +77,7 @@
     },
     "note": {
       "id": "Ceritakan kebutuhan singkat Anda — tim kami siap membantu.",
-      "en": "Tell us briefly what you need — our team is ready to help."
+      "en": "Tell us briefly what you need — Our team is ready to help."
     }
   },
   "seeAlso": {
@@ -95,11 +95,11 @@
     },
     "lead": {
       "id": "Jelajahi karya lintas lini layanan atau kenali Metodologi SEEK yang kami gunakan di setiap Proyek.",
-      "en": "Browse work across our service lines, or get to know the SEEK methodology behind every project."
+      "en": "Browse work across our service lines, or get to know the SEEK Methodology behind every project."
     },
     "workCta": {
       "id": "Lihat Karya Kami",
-      "en": "Browse our work"
+      "en": "Browse our Work"
     },
     "processCta": {
       "id": "Kenali proses SEEK",
