@@ -1,4 +1,5 @@
 {
+  "tipe": "market-entry",
   "key": "Market Entry",
   "url": {
     "id": "market-entry",
@@ -22,7 +23,6 @@
       "key": "speaker"
     }
   },
-  "tipe": "market-entry",
   "brand": {
     "id": "DPI Strategic",
     "en": "DPI Strategic"
@@ -30,7 +30,7 @@
   "meta": {
     "id": {
       "title": "Market Entry Indonesia — DPI Strategic | diatoer.",
-      "description": "DPI Strategic: masuk pasar Indonesia dengan langkah terukur. Intelijen pasar, akses G2B & stakeholder, manajemen misi, dan event strategis dalam satu jalur terencana."
+      "description": "DPI Strategic: Masuk Pasar Indonesia dengan langkah terukur. Intelijen pasar, Akses G2B & Stakeholder, Manajemen Misi, dan Event Strategis dalam satu jalur terencana."
     },
     "en": {
       "title": "Market Entry Indonesia — DPI Strategic | diatoer.",
@@ -39,11 +39,11 @@
   },
   "hero": {
     "badge": {
-      "id": "Layanan ekspansi & market entry",
+      "id": "Layanan Ekspansi & Market Entry",
       "en": "Market entry & expansion"
     },
     "titlePre": {
-      "id": "Masuk pasar Indonesia",
+      "id": "Masuk Pasar Indonesia",
       "en": "Enter Indonesia with"
     },
     "titleMark": {
@@ -51,21 +51,21 @@
       "en": "measured steps."
     },
     "lead": {
-      "id": "Intelijen pasar, akses pemerintah & stakeholder, dan event strategis disatukan menjadi satu jalur masuk yang terencana — dari keputusan ekspansi hingga peluncuran pertama Anda.",
+      "id": "Intelijen Pasar, Akses Pemerintah & Stakeholder, dan Event Strategis disatukan menjadi satu jalur masuk yang terencana — dari keputusan ekspansi hingga peluncuran pertama Anda.",
       "en": "Market intelligence, government & stakeholder access, and strategic events become one planned route in — from your expansion decision to your first launch."
     },
     "chips": [
       {
         "icon": "eye",
         "label": {
-          "id": "Intelijen pasar & regulasi",
+          "id": "Intelijen Pasar & Regulasi",
           "en": "Market & regulatory intelligence"
         }
       },
       {
         "icon": "globe",
         "label": {
-          "id": "Akses G2B & stakeholder",
+          "id": "Akses G2B & Stakeholder",
           "en": "G2B & stakeholder access"
         }
       },
@@ -78,11 +78,11 @@
       }
     ],
     "cta": {
-      "id": "Konsultasi market entry",
+      "id": "Konsultasi Market Entry",
       "en": "Talk to the market-entry team"
     },
     "visualAlt": {
-      "id": "Delegasi perusahaan dalam pertemuan strategis dengan pemangku kepentingan.",
+      "id": "Delegasi Perusahaan dalam pertemuan strategis dengan pemangku kepentingan.",
       "en": "A company delegation in a strategic stakeholder meeting."
     }
   },
@@ -111,40 +111,40 @@
           "en": "Market intelligence"
         },
         "text": {
-          "id": "Peta pasar, regulasi, kompetitor, dan kanal distribusi yang relevan untuk keputusan Anda.",
+          "id": "Peta Pasar, Regulasi, Kompetitor, dan Kanal Distribusi yang relevan untuk keputusan Anda.",
           "en": "A map of the market, regulations, competitors, and channels relevant to your decision."
         }
       },
       {
         "icon": "globe",
         "name": {
-          "id": "Akses G2B & stakeholder",
+          "id": "Akses G2B & Stakeholder",
           "en": "G2B & stakeholder access"
         },
         "text": {
-          "id": "Relasi pemerintah, asosiasi, dan institusi yang membuka pintu — dijaga dengan etika dan kerahasiaan.",
+          "id": "Relasi Pemerintah, Asosiasi, dan Institusi yang membuka pintu — dijaga dengan etika dan kerahasiaan.",
           "en": "Government, association, and institutional relationships that open doors — handled with ethics and confidentiality."
         }
       },
       {
         "icon": "users",
         "name": {
-          "id": "Manajemen misi",
+          "id": "Manajemen Misi",
           "en": "Mission management"
         },
         "text": {
-          "id": "Agenda kunjungan, brief, dan pertemuan stakeholder dikelola seperti produksi — tepat waktu dan siap materi.",
+          "id": "Agenda Kunjungan, Brief, dan Pertemuan Stakeholder dikelola seperti produksi — tepat waktu dan siap materi.",
           "en": "Visit agendas, briefings, and stakeholder meetings run like productions — on time and well prepared."
         }
       },
       {
         "icon": "target",
         "name": {
-          "id": "Desain event strategis",
+          "id": "Desain Event Strategis",
           "en": "Strategic event design"
         },
         "text": {
-          "id": "Launch, aktivasi, dan platform dialog dirancang sebagai titik bukti brand Anda di pasar baru.",
+          "id": "Launch, Aktivasi, dan Platform dialog dirancang sebagai titik bukti brand Anda di pasar baru.",
           "en": "Launches, activations, and dialogue platforms become proof points for your brand in a new market."
         }
       }
@@ -152,7 +152,7 @@
   },
   "scope": {
     "eyebrow": {
-      "id": "Ruang lingkup",
+      "id": "Ruang Lingkup",
       "en": "Scope of work"
     },
     "title": {
@@ -169,14 +169,14 @@
     },
     "items": {
       "id": [
-        "Studi kelayakan & riset pasar Indonesia",
-        "Peta regulasi, perizinan & kepatuhan",
-        "Briefing & engagement pemerintah (G2B)",
-        "Pemetaan asosiasi, distributor & mitra",
-        "Manajemen misi & kunjungan stakeholder",
-        "Event strategis: launch, aktivasi & dialog kebijakan",
-        "Sesi strategi ekspansi bersama tim Anda",
-        "Rekomendasi struktur & rencana go-to-market"
+        "Studi Kelayakan & Riset Pasar Indonesia",
+        "Peta Regulasi, Perizinan & Kepatuhan",
+        "Briefing & Engagement Pemerintah (G2B)",
+        "Pemetaan Asosiasi, Distributor & Mitra",
+        "Manajemen Misi & Kunjungan Stakeholder",
+        "Event Strategis: Launch, Aktivasi & Dialog Kebijakan",
+        "Sesi Strategi Ekspansi Bersama Tim Anda",
+        "Rekomendasi Struktur & Rencana go-to-Market"
       ],
       "en": [
         "Feasibility study & Indonesia market research",
@@ -192,7 +192,7 @@
   },
   "journey": {
     "eyebrow": {
-      "id": "Jalur masuk",
+      "id": "Jalur Masuk",
       "en": "Your route in"
     },
     "title": {
@@ -207,40 +207,40 @@
       {
         "icon": "eye",
         "name": {
-          "id": "Riset & pemetaan",
+          "id": "Riset & Pemetaan",
           "en": "Research & mapping"
         },
         "text": {
-          "id": "Lanskap pasar, regulasi, dan pesaing dipetakan sebelum keputusan besar diambil.",
+          "id": "Lanskap Pasar, Regulasi, dan Pesaing dipetakan sebelum keputusan besar diambil.",
           "en": "The market, regulatory, and competitive landscape is mapped before major decisions."
         }
       },
       {
         "icon": "layers",
         "name": {
-          "id": "Strategi & peta relasi",
+          "id": "Strategi & Peta Relasi",
           "en": "Strategy & stakeholder map"
         },
         "text": {
-          "id": "Roadmap masuk, target stakeholder, dan kalender engagement disusun bersama tim Anda.",
+          "id": "Roadmap masuk, Target Stakeholder, dan Kalender Engagement disusun bersama tim Anda.",
           "en": "Your entry roadmap, target stakeholders, and engagement calendar are built together."
         }
       },
       {
         "icon": "users",
         "name": {
-          "id": "Engagement & akses",
+          "id": "Engagement & Akses",
           "en": "Engagement & access"
         },
         "text": {
-          "id": "Briefing G2B, pertemuan asosiasi, dan mitra dijalankan dengan materi yang siap presentasi.",
+          "id": "Briefing G2B, Pertemuan Asosiasi, dan Mitra dijalankan dengan materi yang siap presentasi.",
           "en": "G2B briefings and association and partner meetings run with presentation-ready material."
         }
       },
       {
         "icon": "spark",
         "name": {
-          "id": "Launch & aktivasi",
+          "id": "Launch & Aktivasi",
           "en": "Launch & activation"
         },
         "text": {
@@ -268,7 +268,7 @@
       "en": "entry to showtime."
     },
     "lead": {
-      "id": "Sebuah studi kasus yang menunjukkan jalur masuk: kejelasan regulasi, visibilitas pemerintah, dan peluncuran.",
+      "id": "Sebuah studi kasus yang menunjukkan jalur masuk: Kejelasan Regulasi, Visibilitas Pemerintah, dan Peluncuran.",
       "en": "A case study that shows the route in: regulatory clarity, government visibility, and a launch."
     },
     "allLabel": {
@@ -278,7 +278,7 @@
   },
   "cta": {
     "eyebrow": {
-      "id": "Mulai konsultasi",
+      "id": "Mulai Konsultasi",
       "en": "Start the conversation"
     },
     "title": {
@@ -294,7 +294,7 @@
       "en": "The first session focuses on your questions — a reply lands within one business day on WhatsApp."
     },
     "primary": {
-      "id": "Konsultasi market entry",
+      "id": "Konsultasi Market Entry",
       "en": "Talk to the market-entry team"
     }
   }
