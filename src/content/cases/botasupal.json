@@ -71,22 +71,19 @@
     }
   },
   "gallery": [
-    "/media/cases/botasupal/01-cover.jpg",
-    "/media/cases/botasupal/02-signing.jpg",
-    "/media/cases/botasupal/03-signing-group.jpg",
     "/media/cases/botasupal/04-signed-raised.jpg",
+    "/media/cases/botasupal/06-plaque-01.jpg",
     "/media/cases/botasupal/05-handshake.jpg",
-    "/media/cases/botasupal/07-plaque-02.jpg",
-    "/media/cases/botasupal/08-plaque-03.jpg",
+    "/media/cases/botasupal/01-cover.jpg",
     "/media/cases/botasupal/09-plaque-04.jpg",
-    "/media/cases/botasupal/10-mc-01.jpg",
-    "/media/cases/botasupal/11-mc-02.jpg",
-    "/media/cases/botasupal/12-mc-03.jpg",
-    "/media/cases/botasupal/13-audience.jpg",
+    "/media/cases/botasupal/02-signing.jpg",
+    "/media/cases/botasupal/07-plaque-02.jpg",
+    "/media/cases/botasupal/03-signing-group.jpg",
+    "/media/cases/botasupal/08-plaque-03.jpg",
     "/media/cases/botasupal/14-group-day1.jpg",
-    "/media/cases/botasupal/15-group-final.jpg",
-    "/media/cases/botasupal/16-buffet.jpg"
+    "/media/cases/botasupal/11-mc-02.jpg",
+    "/media/cases/botasupal/13-audience.jpg"
   ],
   "date": "2026-08-23",
-  "image": "/media/cases/botasupal/06-plaque-01.jpg"
+  "image": "/media/cases/botasupal/15-group-final.jpg"
 }
