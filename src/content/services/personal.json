@@ -52,38 +52,38 @@
     },
     "lead": {
       "id": "Pernikahan dan Perayaan Istimewa ditangani dengan disiplin Acara Korporat — satu tim Merancang, Memproduksi, dan Menjaga hari Anda berjalan mulus, sementara Anda hadir sebagai Tamu.",
-      "en": "Weddings and milestone celebrations handled with corporate-grade discipline — one team designs, produces, and steers the day while you arrive as a guest."
+      "en": "Weddings and Milestone Celebrations handled with Corporate Grade discipline — One team Designs, Produces, and Steers the Day while you arrive as a Guest."
     },
     "chips": [
       {
         "icon": "heart",
         "label": {
           "id": "Pernikahan & Anniversary",
-          "en": "Weddings & anniversaries"
+          "en": "Weddings & Anniversaries"
         }
       },
       {
         "icon": "users",
         "label": {
           "id": "250+ Tamu, Satu Tim",
-          "en": "400+ guests, one team"
+          "en": "250+ Guests, One Team"
         }
       },
       {
         "icon": "spark",
         "label": {
           "id": "Anda hadir sebagai Tamu",
-          "en": "You arrive as a guest"
+          "en": "You arrive as a Guest"
         }
       }
     ],
     "cta": {
       "id": "Wujudkan Acara Impian",
-      "en": "Plan your celebration"
+      "en": "Plan Your Celebration"
     },
     "visualAlt": {
       "id": "Panggung Seremonial Pernikahan dalam cahaya keemasan bersama para Tamu.",
-      "en": "A wedding ceremony stage in golden light among the guests."
+      "en": "A Wedding Ceremony Stage in golden light among the Guests."
     }
   },
   "work": {
@@ -101,40 +101,40 @@
     },
     "lead": {
       "id": "Kami membawa Standar Produksi yang sama dari Panggung Korporat ke Perayaan Keluarga — jadi Anda bisa hadir penuh di momen yang Anda tunggu-tunggu.",
-      "en": "We bring the same production standard from corporate stages to family celebrations — so you can be fully present for the moments you waited for."
+      "en": "We bring the same Production Standard from Corporate Stages to Family Celebrations — so you can be fully present for the moments you waited for."
     },
     "items": [
       {
         "icon": "heart",
         "name": {
           "id": "Desain Emosional",
-          "en": "Emotional design"
+          "en": "Emotional Design"
         },
         "text": {
           "id": "Cerita dan Nilai yang penting bagi Anda menjadi Konsep Ruang, Alur Acara, dan Suasana.",
-          "en": "Your story and values become the spatial concept, the flow, and the atmosphere."
+          "en": "Your Story and Values become the Spatial concept, The flow, and The atmosphere."
         }
       },
       {
         "icon": "cube",
         "name": {
           "id": "Produksi & Styling",
-          "en": "Production & styling"
+          "en": "Production & Styling"
         },
         "text": {
           "id": "Dekorasi, Panggung, AV, dan Detail Styling dari satu Studio — kohesif dari sketsa hingga Hari-H.",
-          "en": "Decor, stage, AV, and styling details from one studio — cohesive from sketch to show day."
+          "en": "Decor, Stage, AV, and Styling details from One Studio — Cohesive from sketch to Show Day."
         }
       },
       {
         "icon": "users",
         "name": {
           "id": "Manajemen Tamu",
-          "en": "Guest management"
+          "en": "Guest Management"
         },
         "text": {
           "id": "Undangan, Seating, dan Koordinasi Keluarga dalam satu Rencana yang jelas.",
-          "en": "Invitations, seating, and family coordination live on one clear plan."
+          "en": "Invitations, Seating, and Family coordination live on one clear plan."
         }
       },
       {
@@ -145,7 +145,7 @@
         },
         "text": {
           "id": "Rundown dan Tim Produksi menjaga jalannya Acara — Anda menikmati, kami mengurus teknis.",
-          "en": "The rundown and production crew keep the day on track — you enjoy, we handle the technical."
+          "en": "The Rundown and Production Crew keep the day on track — you enjoy, we handle the technical."
         }
       }
     ]
@@ -165,7 +165,7 @@
     },
     "lead": {
       "id": "Dari Perayaan Keluarga yang hangat hingga Pesta Berskala Besar — Konsep, Produksi, dan Detail di satu tangan.",
-      "en": "From warm family gatherings to large-scale celebrations — concept, production, and details in one hand."
+      "en": "From warm Family Gatherings to Large Scale Celebrations — Concept, Production, and Details in one hand."
     },
     "items": {
       "id": [
@@ -179,14 +179,14 @@
         "Dokumentasi & Konten Kenangan"
       ],
       "en": [
-        "Weddings & engagements",
-        "Anniversaries & milestone birthdays",
-        "Baby showers & family celebrations",
-        "Concept, decor & styling",
-        "Stage production & AV",
-        "Vendor & show-day management",
-        "Family & VIP coordination",
-        "Documentation & keepsake content"
+        "Weddings & Engagements",
+        "Anniversaries & Milestone Birthdays",
+        "Baby Showers & Family Celebrations",
+        "Concept, Decor & Styling",
+        "Stage Production & AV",
+        "Vendor & Show Day Management",
+        "Family & VIP Coordination",
+        "Documentation & Keepsake Content"
       ]
     }
   },
@@ -208,18 +208,18 @@
         "icon": "eye",
         "name": {
           "id": "Cerita & prioritas",
-          "en": "Story & priorities"
+          "en": "Story & Priorities"
         },
         "text": {
           "id": "Sesi mendengarkan: Visi, Nilai, dan Momen yang wajib hadir di hari Anda.",
-          "en": "A listening session: your vision, values, and the moments that must happen."
+          "en": "A listening session: your Vision, Values, and the moments that must happen."
         }
       },
       {
         "icon": "layers",
         "name": {
           "id": "Konsep & Anggaran",
-          "en": "Concept & budget"
+          "en": "Concept & Budget"
         },
         "text": {
           "id": "Desain dan Estimasi transparan dengan Milestone yang jelas sejak awal.",
@@ -230,11 +230,11 @@
         "icon": "cube",
         "name": {
           "id": "Produksi & detail",
-          "en": "Production & details"
+          "en": "Production & Details"
         },
         "text": {
           "id": "Dekor, Teknis, dan Koordinasi Tamu disiapkan dengan teliti di belakang layar.",
-          "en": "Decor, tech, and guest coordination are prepared meticulously behind the scenes."
+          "en": "Decor, Tech, and Guest Coordination are prepared meticulously behind the scenes."
         }
       },
       {
@@ -269,7 +269,7 @@
     },
     "lead": {
       "id": "Contoh bagaimana satu tim utuh menggantikan koordinasi Multi Vendor — dan membuat Pasangan hadir penuh.",
-      "en": "An example of how one complete team replaces multi-vendor juggling — and lets the couple show up fully."
+      "en": "An example of how one complete team replaces Multi Vendor juggling — and lets the couple show up fully."
     },
     "allLabel": {
       "id": "Lihat semua karya",
