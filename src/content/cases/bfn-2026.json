@@ -59,7 +59,6 @@
       "en": "One month, one industry agenda."
     }
   },
-  "image": "/media/cases/bfn-2026/01-cover.jpg",
   "gallery": [
     "/media/cases/bfn-2026/01-cover.jpg",
     "/media/cases/bfn-2026/02-booth.jpg",
@@ -76,5 +75,6 @@
     "/media/cases/bfn-2026/13.jpg",
     "/media/cases/bfn-2026/14.jpg"
   ],
-  "date": "2026-11-26"
+  "date": "2026-11-26",
+  "image": "/media/cases/bfn-2026/14.jpg"
 }
