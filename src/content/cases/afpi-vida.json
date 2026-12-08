@@ -15,11 +15,11 @@
   "client": "VIDA × AFPI",
   "location": {
     "id": "Jakarta",
-    "en": "Jakarta"
+    "en": "Bali"
   },
   "type": {
     "id": "Lending Day & sesi panel",
-    "en": "Lending Day & panel session"
+    "en": "Lending Day & Panel Session"
   },
   "objective": {
     "id": "Menempatkan brand di tengah percakapan industri fintech lending lewat sesi panel, dengan kehadiran yang terjaga dari banner sampai ruang diskusi.",
@@ -27,12 +27,12 @@
   },
   "metric": {
     "id": "1 hari · 300+ peserta · 1 sesi panel",
-    "en": "1 day · 300+ attendees · 1 panel session"
+    "en": "1 Day · 20 August 2026"
   },
   "detail": {
     "dateLabel": {
       "id": "2026",
-      "en": "2026"
+      "en": "20 August 2026"
     },
     "industry": {
       "id": "Fintech lending & identitas digital",
