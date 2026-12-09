@@ -16,7 +16,7 @@
   "client": "Bank Indonesia Kaltara",
   "location": {
     "id": "DoubleTree by Hilton",
-    "en": "DoubleTree by Hilton Jakarta Bintaro Jaya"
+    "en": "DoubleTree by Hilton"
   },
   "type": {
     "id": "Forum & Penandatanganan Kerja Sama",
@@ -28,7 +28,7 @@
   },
   "metric": {
     "id": "DoubleTree by Hilton · 23 - 26 Agustus 2026",
-    "en": "DoubleTree by Hilton Jakarta Bintaro Jaya · 23 - 26 August 2026"
+    "en": "DoubleTree by Hilton · 23 - 26 August 2026"
   },
   "video": {
     "youtubeId": "pfy7W2l_kfM",
@@ -45,11 +45,11 @@
     },
     "industry": {
       "id": "Perbankan & sektor publik",
-      "en": "Banking & public sector"
+      "en": "Banking & Public Sector"
     },
     "summary": {
       "id": "Forum dua hari yang menggabungkan sesi pleno, penandatanganan kerja sama, dan penyerahan plakat — dikelola sebagai satu alur acara yang utuh.",
-      "en": "A two-day forum combining plenary sessions, a partnership signing, and a plaque handover — run as one continuous event flow."
+      "en": "A 2 days Forum combining Plenary Sessions, a Partnership Signing, and a Plaque Handover — run as one continuous event flow."
     },
     "whatWeDid": {
       "id": [
@@ -59,15 +59,15 @@
         "Dokumentasi Foto & Video, termasuk Highlight Reel"
       ],
       "en": [
-        "Two-day event planning and run-down, from MC to closing",
-        "Main-stage build for the signing and the plaque handover",
-        "Guest protocol, MC, and documentation-moment coordination",
-        "Photo & video coverage, including the highlight reel"
+        "Two-day Event Planning and Rundown, from MC to closing",
+        "Main area coordination for the Signing and the Plaque Handover",
+        "Guest protocol, MC, and Documentation-moment coordination",
+        "Photo & Video Coverage, including the Highlight Reel"
       ]
     },
     "highlight": {
       "id": "Satu panggung untuk Forum, Tanda Tangan, dan Plakat.",
-      "en": "One stage for the forum, the signing, and the plaque."
+      "en": "One stage for the Forum, the Signing, and the Plaque."
     }
   },
   "gallery": [
