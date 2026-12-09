@@ -29,6 +29,9 @@ const { locale, routeKey, altHref } = Astro.props;
 const t = ui[locale];
 const currentPath = Astro.url.pathname;
 
+/** Shell copy is CMS-owned (Pages CMS → Site copy → Accessibility labels). */
+const a11y = (await getSite()).a11y;
+
 /**
  * Menu structure is code: every entry stores a *route key* that resolves
  * through `routes` above, so the CMS can relabel and reorder but can never
@@ -161,7 +164,7 @@ const enHref =
 
     <div class="flex items-center gap-4">
       <nav
-        aria-label={t.langLabel}
+        aria-label={pick(a11y.langLabel, locale)}
         class="hidden items-center gap-1 text-xs font-semibold sm:flex"
       >
         <a
@@ -204,9 +207,9 @@ const enHref =
         class="flex h-10 w-10 items-center justify-center lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        aria-label={t.openMenu}
-        data-open-label={t.openMenu}
-        data-close-label={t.closeMenu}
+        aria-label={pick(a11y.openMenu, locale)}
+        data-open-label={pick(a11y.openMenu, locale)}
+        data-close-label={pick(a11y.closeMenu, locale)}
       >
         <span id="icon-open"
           ><Icon

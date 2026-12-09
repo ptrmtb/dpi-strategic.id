@@ -9,7 +9,7 @@
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
 import { getSite, pick } from "../../lib/content";
-import { formFields, waLink, type Locale } from "../../i18n/ui";
+import { waLink, type Locale } from "../../i18n/ui";
 
 interface Props {
   locale: Locale;
@@ -20,15 +20,57 @@ interface Props {
 }
 
 const { locale, caseName, initialMessage = "" } = Astro.props;
-const f = formFields[locale];
 
 /**
- * Contact details are content, so they cannot be imported by the browser
- * script below — pass the WhatsApp number through a data attribute instead
- * (see the submit handler at the bottom of this file).
+ * All of this form's copy and the contact details are content
+ * (Pages CMS → Site copy → Contact form / Contact details).
+ *
+ * The submit handler at the bottom of this file runs in the browser and
+ * therefore cannot await content: everything it needs is handed over as
+ * `data-*` attributes on the <form> below. Keep it that way.
  */
-const c = (await getSite()).contact;
+const site = await getSite();
+const c = site.contact;
 const waNumber = c.whatsapp.number;
+
+const L = (pair: { id: string; en: string }) => pick(pair, locale);
+const form = site.form;
+/** One localised view of the form copy, so the markup reads as before. */
+const f = {
+  title: L(form.title),
+  subtitle: L(form.subtitle),
+  intro: L(form.intro),
+  introCase: L(form.introCase),
+  name: L(form.name),
+  namePh: L(form.namePh),
+  org: L(form.org),
+  orgPh: L(form.orgPh),
+  eventType: L(form.eventType),
+  eventTypeOptions: form.eventTypeOptions.map((o) => ({
+    value: o.value,
+    label: L(o.label),
+  })),
+  budget: L(form.budget),
+  budgetOptions: form.budgetOptions.map((o) => ({
+    value: o.value,
+    label: L(o.label),
+  })),
+  date: L(form.date),
+  datePh: L(form.datePh),
+  message: L(form.message),
+  messagePh: L(form.messagePh),
+  submit: L(form.submit),
+  hint: L(form.hint),
+  direct: L(form.direct),
+  error: L(form.error),
+};
+const messageLabels = {
+  org: L(form.messageLabels.org),
+  eventType: L(form.messageLabels.eventType),
+  budget: L(form.messageLabels.budget),
+  date: L(form.messageLabels.date),
+  message: L(form.messageLabels.message),
+};
 
 const fieldCls =
   "w-full rounded-card border border-hairline bg-white px-4 py-3 text-navy placeholder:text-slate/60 transition-colors focus:border-blue focus:outline-none focus:ring-4 focus:ring-blue/10";
@@ -46,6 +88,9 @@ const staticMsg = caseName ? fill(f.introCase, caseName) : f.intro;
   novalidate
   data-case-name={caseName ?? ""}
   data-wa-number={waNumber}
+  data-intro={f.intro}
+  data-intro-case={f.introCase}
+  data-message-labels={JSON.stringify(messageLabels)}
 >
   <input
     type="hidden"
@@ -208,23 +253,25 @@ const staticMsg = caseName ? fill(f.introCase, caseName) : f.intro;
 </noscript>
 
 <script>
-  import { formFields } from "../../i18n/ui";
-
-  /** field-prefix labels for the composed message, per locale */
-  const prefix = {
-    org: ["Perusahaan/Organisasi:", "Company/Organization:"],
-    eventType: ["Jenis acara:", "Event type:"],
-    budget: ["Anggaran:", "Budget:"],
-    date: ["Tanggal:", "Date:"],
-    message: ["Pesan:", "Message:"],
-  } as const;
-
+  /**
+   * No content imports here: a client script is bundled separately and cannot
+   * await the content collections. Everything it needs arrives on the <form>
+   * element as data-* attributes (see the frontmatter above).
+   */
   const fill = (tpl: string, caseName: string) =>
     tpl.replace("{case}", caseName);
 
   const form = document.getElementById("wa-form") as HTMLFormElement | null;
   if (form) {
     const err = document.getElementById("cf-error") as HTMLParagraphElement;
+
+    /** Message opening line + line prefixes, localised server-side. */
+    const intro = form.dataset.intro ?? "";
+    const introCase = form.dataset.introCase ?? "";
+    const labels = JSON.parse(form.dataset.messageLabels || "{}") as Record<
+      string,
+      string
+    >;
 
     /** Deep links: /kontak?case=…&tipe=… prefill the greeting + event type */
     const params = new URLSearchParams(window.location.search);
@@ -246,11 +293,6 @@ const staticMsg = caseName ? fill(f.introCase, caseName) : f.intro;
       if (hidden) hidden.value = caseFromUrl;
       form.dataset.caseName = caseFromUrl;
     }
-
-    // the page sets <html lang> per locale (id | en)
-    const lang = document.documentElement.lang === "en" ? "en" : "id";
-    const ff = formFields[lang];
-    const p = (key: keyof typeof prefix) => prefix[key][lang === "en" ? 1 : 0];
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -285,14 +327,14 @@ const staticMsg = caseName ? fill(f.introCase, caseName) : f.intro;
       err.hidden = true;
 
       const lines: string[] = [
-        caseName ? fill(ff.introCase, caseName) : ff.intro,
+        caseName ? fill(introCase, caseName) : intro,
         "",
       ];
-      if (org) lines.push(`${p("org")} ${org}`);
-      if (eventType) lines.push(`${p("eventType")} ${eventType}`);
-      if (budget) lines.push(`${p("budget")} ${budget}`);
-      if (date) lines.push(`${p("date")} ${date}`);
-      lines.push(`${p("message")} ${message}`);
+      if (org) lines.push(`${labels.org ?? ""} ${org}`);
+      if (eventType) lines.push(`${labels.eventType ?? ""} ${eventType}`);
+      if (budget) lines.push(`${labels.budget ?? ""} ${budget}`);
+      if (date) lines.push(`${labels.date ?? ""} ${date}`);
+      lines.push(`${labels.message ?? ""} ${message}`);
 
       const url = `https://wa.me/${form.dataset.waNumber ?? ""}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(url, "_blank", "noopener,noreferrer");

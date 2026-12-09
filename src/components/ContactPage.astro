@@ -10,7 +10,7 @@ import ContactForm from "./common/ContactForm.astro";
 import FaqSection from "./home/FaqSection.astro";
 import { getSite, getPage, pick } from "../lib/content";
 import { photo } from "../data/caseMedia";
-import { waLink, formFields, type Locale } from "../i18n/ui";
+import { waLink, type Locale } from "../i18n/ui";
 
 interface Props {
   locale: Locale;
@@ -21,12 +21,13 @@ const contactPage = await getPage("contact");
 const site = await getPage("editorial");
 const globalCopy = await getSite();
 const cp = contactPage;
-const ff = formFields[locale];
 const image = photo("afpi-vida", "banner");
 
 /** Contact details + the WhatsApp greeting are CMS-owned. */
 const c = globalCopy.contact;
 const waHref = waLink(c.whatsapp.number, pick(c.waGreeting, locale));
+/** The form heading sits on the page, not inside the form component. */
+const formCopy = globalCopy.form;
 
 const channels = [
   {
@@ -115,9 +116,9 @@ const channels = [
 
     <div class="border border-hairline bg-white p-6 md:p-10">
       <h2 class="display-1 text-[clamp(1.5rem,2.6vw,2rem)] text-navy">
-        {ff.title}
+        {pick(formCopy.title, locale)}
       </h2>
-      <p class="mt-3 text-sm leading-relaxed text-slate">{ff.subtitle}</p>
+      <p class="mt-3 text-sm leading-relaxed text-slate">{pick(formCopy.subtitle, locale)}</p>
       <div class="mt-8">
         <ContactForm locale={locale} />
       </div>

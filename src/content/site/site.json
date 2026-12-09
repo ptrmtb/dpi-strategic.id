@@ -1,4 +1,20 @@
 {
+  "brand": {
+    "tagline": {
+      "id": "Strategic Event & Market Activation Partner",
+      "en": "Strategic Event & Market Activation Partner"
+    }
+  },
+  "nav": {
+    "items": [
+      { "route": "home", "label": { "id": "Beranda", "en": "Home" } },
+      { "route": "about", "label": { "id": "Tentang", "en": "About" } },
+      { "route": "services", "label": { "id": "Layanan", "en": "Services" } },
+      { "route": "work", "label": { "id": "Karya", "en": "Work" } },
+      { "route": "contact", "label": { "id": "Kontak", "en": "Contact" } }
+    ],
+    "cta": { "id": "Rencanakan acara Anda", "en": "Let's Connect" }
+  },
   "contact": {
     "email": "bd@dpi-strategic.id",
     "whatsapp": {
@@ -12,22 +28,6 @@
     "waGreeting": {
       "id": "Halo diatoer! Saya ingin bertanya tentang layanan Anda.",
       "en": "Hi diatoer! I would like to ask about your services."
-    }
-  },
-  "nav": {
-    "items": [
-      { "route": "home", "label": { "id": "Beranda", "en": "Home" } },
-      { "route": "about", "label": { "id": "Tentang", "en": "About" } },
-      { "route": "services", "label": { "id": "Layanan", "en": "Services" } },
-      { "route": "work", "label": { "id": "Karya", "en": "Work" } },
-      { "route": "contact", "label": { "id": "Kontak", "en": "Contact" } }
-    ],
-    "cta": { "id": "Rencanakan acara Anda", "en": "Let's Connect" }
-  },
-  "brand": {
-    "tagline": {
-      "id": "Strategic Event & Market Activation Partner",
-      "en": "Strategic Event & Market Activation Partner"
     }
   },
   "footer": {
@@ -51,5 +51,140 @@
       "id": "© {year} Diatoer Project Indonesia. Hak cipta dilindungi.",
       "en": "© {year} Diatoer Project Indonesia. All rights reserved."
     }
+  },
+  "form": {
+    "title": {
+      "id": "Mari kita bicarakan acara Anda",
+      "en": "Let's talk about your event"
+    },
+    "subtitle": {
+      "id": "Ceritakan kebutuhan Anda — tim kami merespons lewat WhatsApp dalam 1 hari kerja.",
+      "en": "Tell us about your needs — our team replies on WhatsApp within one business day."
+    },
+    "intro": {
+      "id": "Halo diatoer! Saya ingin mendiskusikan kebutuhan acara.",
+      "en": "Hi diatoer! I would like to discuss an event."
+    },
+    "introCase": {
+      "id": "Halo diatoer! Saya tertarik dengan studi kasus \"{case}\". Saya ingin mendiskusikan kebutuhan acara serupa.",
+      "en": "Hi diatoer! I am interested in the \"{case}\" case study and would like to discuss a similar event."
+    },
+    "name": { "id": "Nama", "en": "Name" },
+    "namePh": { "id": "Nama Anda", "en": "Your name" },
+    "org": { "id": "Perusahaan / Organisasi", "en": "Company / Organization" },
+    "orgPh": {
+      "id": "Nama perusahaan (opsional)",
+      "en": "Company name (optional)"
+    },
+    "eventType": { "id": "Jenis acara", "en": "Event type" },
+    "eventTypeOptions": [
+      {
+        "value": "corporate",
+        "label": { "id": "Acara korporat", "en": "Corporate event" }
+      },
+      {
+        "value": "product-launch",
+        "label": { "id": "Peluncuran produk", "en": "Product launch" }
+      },
+      {
+        "value": "conference",
+        "label": { "id": "Konferensi / summit", "en": "Conference / summit" }
+      },
+      {
+        "value": "internal",
+        "label": {
+          "id": "Acara internal perusahaan",
+          "en": "Internal company event"
+        }
+      },
+      {
+        "value": "market-entry",
+        "label": { "id": "Market entry & aktivasi", "en": "Market entry & activation" }
+      },
+      {
+        "value": "personal",
+        "label": {
+          "id": "Pernikahan / acara pribadi",
+          "en": "Wedding / private celebration"
+        }
+      },
+      {
+        "value": "production",
+        "label": { "id": "Produksi, AV & konten", "en": "Production, AV & content" }
+      },
+      { "value": "other", "label": { "id": "Lainnya", "en": "Other" } }
+    ],
+    "budget": { "id": "Kisaran anggaran", "en": "Budget range" },
+    "budgetOptions": [
+      {
+        "value": "below-50",
+        "label": { "id": "Di bawah Rp50 juta", "en": "Under Rp50 million" }
+      },
+      {
+        "value": "50-150",
+        "label": { "id": "Rp50–150 juta", "en": "Rp50–150 million" }
+      },
+      {
+        "value": "150-500",
+        "label": { "id": "Rp150–500 juta", "en": "Rp150–500 million" }
+      },
+      {
+        "value": "500-1b",
+        "label": { "id": "Rp500 juta – 1 miliar", "en": "Rp500 million – 1 billion" }
+      },
+      {
+        "value": "above-1b",
+        "label": { "id": "Di atas Rp1 miliar", "en": "Above Rp1 billion" }
+      },
+      {
+        "value": "unsure",
+        "label": {
+          "id": "Belum tahu — butuh rekomendasi",
+          "en": "Not sure yet — I need guidance"
+        }
+      }
+    ],
+    "date": { "id": "Tanggal acara (perkiraan)", "en": "Event date (estimate)" },
+    "datePh": { "id": "cth. April 2026", "en": "e.g. April 2026" },
+    "message": {
+      "id": "Ceritakan singkat tentang acara Anda",
+      "en": "Tell us briefly about your event"
+    },
+    "messagePh": {
+      "id": "Tujuan acara, jumlah tamu, lokasi…",
+      "en": "Event goal, guest count, location…"
+    },
+    "submit": { "id": "Kirim lewat WhatsApp", "en": "Send via WhatsApp" },
+    "hint": {
+      "id": "Pesan Anda akan terbuka di WhatsApp — tidak perlu akun atau biaya tambahan.",
+      "en": "Your message opens in WhatsApp — no extra account or fees."
+    },
+    "direct": { "id": "Lebih suka langsung?", "en": "Prefer to reach out directly?" },
+    "error": {
+      "id": "Ada yang belum lengkap. Mohon periksa kembali.",
+      "en": "Some fields are missing. Please check again."
+    },
+    "messageLabels": {
+      "org": { "id": "Perusahaan/Organisasi:", "en": "Company/Organization:" },
+      "eventType": { "id": "Jenis acara:", "en": "Event type:" },
+      "budget": { "id": "Anggaran:", "en": "Budget:" },
+      "date": { "id": "Tanggal:", "en": "Date:" },
+      "message": { "id": "Pesan:", "en": "Message:" }
+    }
+  },
+  "a11y": {
+    "langLabel": { "id": "Bahasa", "en": "Language" },
+    "skipToContent": { "id": "Langsung ke konten", "en": "Skip to content" },
+    "openMenu": { "id": "Buka menu", "en": "Open menu" },
+    "closeMenu": { "id": "Tutup menu", "en": "Close menu" },
+    "heroRegion": { "id": "Galeri hero", "en": "Hero gallery" },
+    "heroPause": { "id": "Jeda slideshow", "en": "Pause slideshow" },
+    "heroPlay": { "id": "Putar slideshow", "en": "Play slideshow" },
+    "heroGoto": { "id": "Ke slide", "en": "Go to slide" },
+    "galleryView": { "id": "Lihat foto", "en": "View photo" },
+    "galleryPrev": { "id": "Foto sebelumnya", "en": "Previous photo" },
+    "galleryNext": { "id": "Foto berikutnya", "en": "Next photo" },
+    "galleryClose": { "id": "Tutup", "en": "Close" },
+    "playVideo": { "id": "Putar video", "en": "Play video" }
   }
 }

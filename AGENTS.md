@@ -28,9 +28,13 @@ under `src/content/`, and are edited by clients through **Pages CMS**:
 
 - CMS config: `.pages.yml` (media, `i18n`, collections).
 - Schema + loaders: `src/content.config.ts` (Zod; build fails loudly on bad data).
-- Accessors: `src/lib/content.ts` (`getPage`, `getService`, `getServiceNav`,
+- Accessors: `src/lib/content.ts` (`getSite`, `getPage`, `getService`, `getServiceNav`,
   `resolveService`, `getCases`, `getRealCases`, `pick`) — components are
   `async` and `await` these.
+- Copy that renders on **every** page — footer, header menu, contact details,
+  contact-form wording, accessibility labels — lives in
+  `src/content/site/site.json` (`getSite()`), never back in `src/i18n/ui.ts`.
+  Menu entries store a *route key*, not a URL.
 - Bilingual values are always `{ id, en }` objects (edit both sides together).
   `.pages.yml` expresses them as native localisation — root `i18n` block +
   `localized: true` per field — so editors get a language switcher.

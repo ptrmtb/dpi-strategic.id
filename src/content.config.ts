@@ -126,6 +126,62 @@ const site = defineCollection({
       /** Opening line of the WhatsApp message, per language. */
       waGreeting: bi,
     }),
+    /**
+     * Contact-form copy (`ContactForm.astro` + the contact page heading).
+     * Option `value`s are internal: a service page deep-links
+     * `/kontak?tipe=<value>` to pre-select a type, so labels are free text
+     * but values are slugs. `messageLabels` are the prefixes put in front of
+     * each line of the WhatsApp message the form composes.
+     */
+    form: z.object({
+      title: bi,
+      subtitle: bi,
+      intro: bi,
+      introCase: bi,
+      name: bi,
+      namePh: bi,
+      org: bi,
+      orgPh: bi,
+      eventType: bi,
+      eventTypeOptions: z.array(z.object({ value: z.string(), label: bi })),
+      budget: bi,
+      budgetOptions: z.array(z.object({ value: z.string(), label: bi })),
+      date: bi,
+      datePh: bi,
+      message: bi,
+      messagePh: bi,
+      submit: bi,
+      hint: bi,
+      direct: bi,
+      error: bi,
+      messageLabels: z.object({
+        org: bi,
+        eventType: bi,
+        budget: bi,
+        date: bi,
+        message: bi,
+      }),
+    }),
+    /**
+     * Screen-reader labels. `skipToContent` / `openMenu` / `closeMenu` /
+     * `langLabel` drive the site shell; the rest are the accessible names of
+     * the carousel, the gallery lightbox and the video buttons.
+     */
+    a11y: z.object({
+      langLabel: bi,
+      skipToContent: bi,
+      openMenu: bi,
+      closeMenu: bi,
+      heroRegion: bi,
+      heroPause: bi,
+      heroPlay: bi,
+      heroGoto: bi,
+      galleryView: bi,
+      galleryPrev: bi,
+      galleryNext: bi,
+      galleryClose: bi,
+      playVideo: bi,
+    }),
   }),
 });
 

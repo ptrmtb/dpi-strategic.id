@@ -13,6 +13,7 @@ import {
   type PortfolioCase,
 } from "../../data/portfolio";
 import { routes, type Locale } from "../../i18n/ui";
+import { getSite, pick } from "../../lib/content";
 import Icon from "../common/Icon.astro";
 import FilmBand from "../media/FilmBand.astro";
 import MediaHero from "../media/MediaHero.astro";
@@ -27,6 +28,8 @@ interface Props {
 
 const { locale, c } = Astro.props;
 const d = c.detail;
+/** Screen-reader label — Pages CMS → Site copy → Accessibility labels. */
+const playVideoLabel = pick((await getSite()).a11y.playVideo, locale);
 const t = {
   id: {
     back: "Kembali ke karya",
@@ -162,7 +165,7 @@ const meta = [c.type[locale], c.location[locale], d?.dateLabel[locale]]
       eyebrow={t.gallery}
       title={c.video.label[locale]}
       videoTitle={c.title?.[locale] ?? c.client}
-      label={{ id: "Putar video", en: "Play video" }[locale]}
+      label={playVideoLabel}
     />
   )
 }

@@ -58,7 +58,7 @@ Notes:
 
 | Sidebar section                        | What it controls                                                       |
 | -------------------------------------- | ---------------------------------------------------------------------- |
-| **Site copy**                          | Footer copy, header menu, contact details                              |
+| **Site copy**                          | Everything on every page: footer, header menu, contact details, the contact form's wording and the screen-reader labels |
 | **Portfolio**                          | Case studies — add, edit, reorder, add photos                          |
 | **Service pages**                      | The sub-brand pages (one file per service page)                        |
 | **Page copy → Home page**              | Home: hero, hero slides, about, services cards, SEEK, FAQ, closing CTA |
@@ -67,8 +67,8 @@ Notes:
 | **Page copy → Work page**              | Work listing page: hero, filters, footnote                            |
 | **Case photos**                        | Where uploaded images live (`src/media/cases/…`)                       |
 
-Not editable here (ask your developer): the logo, the site's URLs (menu items
-link to fixed pages), and the contact form's labels.
+Not editable here (ask your developer): the logo and the site's URLs (menu items
+link to fixed pages).
 
 **Site copy → Contact details** feeds the footer, the contact page and every
 service page from one place. Two fields matter more than they look:
@@ -89,6 +89,23 @@ Two things in **Site copy → Footer** are not free text:
   is replaced with the current year every time the site is built.
 - The **Explore** column reuses the top menu (without *Services*), so changing a
   menu label or order changes both places at once.
+
+**Site copy → Contact form** is the enquiry form's wording — field labels,
+placeholders, the dropdown choices, the button, the error message. Three things
+to know:
+
+- **WhatsApp opener** is the first line of the message the visitor sends you.
+  The *from a case* variant contains `{case}` — keep it, it is replaced with the
+  case study's name.
+- **Internal value** on each choice (e.g. `corporate`) is not shown to visitors.
+  A service page uses it to pre-select the matching type; leave it alone. Labels
+  are yours to rewrite, and you can add or reorder choices.
+- **WhatsApp message labels** are the little words in front of each answer in the
+  message you receive (`Company/Organization: …`). Say “Company:” instead if you
+  prefer — that is what it is for.
+
+**Site copy → Accessibility labels** are read aloud by screen readers. They are
+not visible on the page, so leave them unless a translation is clearly wrong.
 
 ## 5. Editing existing text (the most common task)
 
@@ -242,6 +259,8 @@ key** against the actual file name in the photo library.
 | Change footer text or copyright     | Site copy → Footer                                          |
 | Rename or reorder the top menu      | Site copy → Header menu                                     |
 | Change email / phone / Instagram    | Site copy → Contact details                                 |
+| Reword the contact form             | Site copy → Contact form                                    |
+| Change the WhatsApp message wording | Site copy → Contact form (opener + message labels)          |
 | Add / edit a case study             | Portfolio                                                   |
 | Add a new service page              | Service pages → Add a service page                          |
 | Reorder the service menu            | Service pages → _page_ → Navigation → Sort order            |
@@ -300,9 +319,27 @@ chrome that appears on every route should fail the build. `site` therefore has a
 strict Zod schema — **add a field there and in `.pages.yml`, never in a
 component.**
 
-Sub-objects map to a sidebar group: `brand`, `footer`, then `nav`, `contact`,
-`form`, `a11y`. Strings that are not translated (email address, WhatsApp number,
-option values) sit next to their labels so a change is one edit, not five.
+Sub-objects map to a sidebar group, in sidebar order: `brand`, `nav`, `footer`,
+`contact`, `form`, `a11y`. Strings that are not translated (email address,
+WhatsApp number, option values) sit next to their labels so a change is one edit,
+not five.
+
+### What is still hard-coded (deliberately)
+
+`brand.name` (`"diatoer."`) is the logo wordmark — the logo image spells it, so
+editing it would disagree with the picture. The **route map** (`src/i18n/ui.ts`)
+is code: it is what makes `/karya` ↔ `/en/work` swap work, and `isActive()` and
+the language switcher depend on it.
+
+Two blocks of *page* copy are still literal objects in components and are the
+obvious next candidates, if you get the request:
+
+- `CaseDetailPage.astro` — the case-page headings (`Overview`, `What we did`,
+  `Result`, its CTA) are one `const t = { id: …, en: … }[locale]` object.
+- `AboutPage.astro` — the About eyebrow and closing CTA title are inline
+  bilingual literals.
+
+Put those in `pages/*.json` (they belong to a page), not in `site.json`.
 
 ### Service identity (do not "simplify" this)
 
@@ -344,6 +381,19 @@ Rules of thumb:
 Docs: <https://pagescms.org/docs/configuration/localization/> ·
 <https://pagescms.org/docs/configuration/fields/reference/>
 
+### Two interpolation tokens
+
+Content contains `{token}` placeholders that the build replaces — an editor can
+reorder the words around them but must not delete the token:
+
+| Token   | Where              | Replaced with                      |
+| ------- | ------------------ | ---------------------------------- |
+| `{year}` | `site.footer.copyright` | the build year (`Footer.astro`) |
+| `{case}` | `site.form.introCase`   | the case study's name (`ContactForm.astro`) |
+
+Both use `String.replace`/`replaceAll`, so a missing token silently drops the
+value instead of failing. Keep `description` hints on those fields.
+
 ### Editing `.pages.yml`
 
 - `.pages.yml` can be edited in the CMS (Configuration) with autocompletion.
@@ -364,25 +414,38 @@ them. Bring them back only together with the markup that uses them.
 `src/i18n/ui.ts` lost `footer.*` and `brand.tagline` to `site.json` (they were
 never rendered from there once the footer became CMS-driven), then `nav` and
 `navCta` (the header menu), then the `contact` constant (now
-`site.contact`). `footer.privacy`, `footer.subBrands` and the whole `labels`
-block (`all`, `readMore`, `close`) were **deleted without a
-replacement** — grep found no consumer. `brand.name` stays in code on purpose: it
-is the logo wordmark, and changing it silently breaks the wordmark, the
-`og:site_name` tag and the logo's accessible name.
+`site.contact`), and finally `langLabel` / `skipToContent` / `openMenu` /
+`closeMenu` and the whole `formFields` object (now `site.a11y` and `site.form`).
+`formFields.required` was never rendered and is gone. `footer.privacy`,
+`footer.subBrands` and the whole `labels` block (`all`, `readMore`, `close`) were
+**deleted without a replacement** — grep found no consumer. `brand.name` stays in
+code on purpose: it is the logo wordmark, and changing it silently breaks the
+wordmark, the `og:site_name` tag and the logo's accessible name.
 
-### Contact details are content — but the browser cannot `await` them
+`src/i18n/ui.ts` is now down to the locale/route scaffolding plus `brand.name` and
+the `NavItem` view model. Anything copy-shaped added to it is a regression.
+
+### Content the browser needs cannot be `await`ed
 
 `contact` used to be a `const` in `src/i18n/ui.ts`; it now lives in `site.json`
-(`getSite().contact`). Server-rendered consumers just `await getSite()`. The one
-exception is the WhatsApp form's submit handler ([ContactForm.astro](src/components/common/ContactForm.astro)):
-a client `<script>` is bundled separately and cannot await content, so the number
-is handed over as `data-wa-number` on the `<form>` and read from
-`form.dataset.waNumber`. Do the same for any further content a browser script
-needs — never import content into a client script and never re-hard-code it.
+(`getSite().contact`), and the form's copy moved the same way. Server-rendered
+consumers just `await getSite()`. The one exception is the WhatsApp form's submit
+handler ([ContactForm.astro](src/components/common/ContactForm.astro)): a client
+`<script>` is bundled separately and cannot await content. Everything it needs is
+handed over as `data-*` attributes on the `<form>` — `data-wa-number`,
+`data-intro`, `data-intro-case` and `data-message-labels` (a JSON blob, because
+the five line prefixes are a map) — and read from `form.dataset`. Do the same for
+any further content a browser script needs: never import content into a client
+script, and never re-hard-code it there.
 
 `waLink(number, message)` therefore takes the number explicitly. Its numeric
 input is `^\d{8,15}$` in `.pages.yml` because a typo there silently redirects
 every lead.
+
+`site.form.eventTypeOptions[].value` is a slug (`market-entry`) because service
+pages deep-link `/kontak?tipe=<value>` to pre-select a type; the failure mode of
+renaming one is mild (the dropdown simply is not pre-filled), which is why the
+values are free text with a pattern rather than a locked enum.
 
 ### Menu links stay route-keyed
 

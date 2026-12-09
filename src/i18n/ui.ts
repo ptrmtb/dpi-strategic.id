@@ -73,7 +73,12 @@ export function waLink(number: string, message: string): string {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
-/* ---- Shared UI copy ---- */
+/* ---- Shared UI copy ----------------------------------------
+   Only what still belongs to the code: the brand wordmark. Everything
+   else — footer, header menu, contact details, contact-form copy and
+   accessibility labels — is content, edited in Pages CMS via
+   src/content/site/site.json.
+   ------------------------------------------------------------ */
 export interface NavItem {
   label: string;
   href?: string;
@@ -83,147 +88,11 @@ export interface NavItem {
 }
 
 export type Ui = {
-  langLabel: string;
-  skipToContent: string;
-  openMenu: string;
-  closeMenu: string;
-  /** `name` only: it is the logo wordmark. Brand copy lives in
-   *  src/content/site/site.json (Pages CMS → Site copy). */
-  brand: {
-    name: string;
-  };
+  /** The logo wordmark. Not editable: the logo image spells it. */
+  brand: { name: string };
 };
 
 export const ui: Record<Locale, Ui> = {
-  id: {
-    langLabel: "Bahasa",
-    skipToContent: "Langsung ke konten",
-    openMenu: "Buka menu",
-    closeMenu: "Tutup menu",
-    brand: {
-      name: "diatoer.",
-    },
-  },
-  en: {
-    langLabel: "Language",
-    skipToContent: "Skip to content",
-    openMenu: "Open menu",
-    closeMenu: "Close menu",
-    brand: {
-      name: "diatoer.",
-    },
-  },
-};
-
-/* ---- Contact form (shared by landing + /kontak) ---- */
-export const formFields: Record<
-  Locale,
-  {
-    title: string;
-    subtitle: string;
-    /** greeting used as the opening line of the WhatsApp message */
-    intro: string;
-    /** greeting when arriving from a specific case card (contains {case}) */
-    introCase: string;
-    name: string;
-    namePh: string;
-    org: string;
-    orgPh: string;
-    eventType: string;
-    eventTypeOptions: { value: string; label: string }[];
-    budget: string;
-    budgetOptions: { value: string; label: string }[];
-    date: string;
-    datePh: string;
-    message: string;
-    messagePh: string;
-    submit: string;
-    hint: string;
-    direct: string;
-    required: string;
-    error: string;
-  }
-> = {
-  id: {
-    title: "Mari kita bicarakan acara Anda",
-    subtitle:
-      "Ceritakan kebutuhan Anda — tim kami merespons lewat WhatsApp dalam 1 hari kerja.",
-    intro: "Halo diatoer! Saya ingin mendiskusikan kebutuhan acara.",
-    introCase:
-      'Halo diatoer! Saya tertarik dengan studi kasus "{case}". Saya ingin mendiskusikan kebutuhan acara serupa.',
-    name: "Nama",
-    namePh: "Nama Anda",
-    org: "Perusahaan / Organisasi",
-    orgPh: "Nama perusahaan (opsional)",
-    eventType: "Jenis acara",
-    eventTypeOptions: [
-      { value: "corporate", label: "Acara korporat" },
-      { value: "product-launch", label: "Peluncuran produk" },
-      { value: "conference", label: "Konferensi / summit" },
-      { value: "internal", label: "Acara internal perusahaan" },
-      { value: "market-entry", label: "Market entry & aktivasi" },
-      { value: "personal", label: "Pernikahan / acara pribadi" },
-      { value: "production", label: "Produksi, AV & konten" },
-      { value: "other", label: "Lainnya" },
-    ],
-    budget: "Kisaran anggaran",
-    budgetOptions: [
-      { value: "below-50", label: "Di bawah Rp50 juta" },
-      { value: "50-150", label: "Rp50–150 juta" },
-      { value: "150-500", label: "Rp150–500 juta" },
-      { value: "500-1b", label: "Rp500 juta – 1 miliar" },
-      { value: "above-1b", label: "Di atas Rp1 miliar" },
-      { value: "unsure", label: "Belum tahu — butuh rekomendasi" },
-    ],
-    date: "Tanggal acara (perkiraan)",
-    datePh: "cth. April 2026",
-    message: "Ceritakan singkat tentang acara Anda",
-    messagePh: "Tujuan acara, jumlah tamu, lokasi…",
-    submit: "Kirim lewat WhatsApp",
-    hint: "Pesan Anda akan terbuka di WhatsApp — tidak perlu akun atau biaya tambahan.",
-    direct: "Lebih suka langsung?",
-    required: "Lengkapi nama, jenis acara, dan pesan.",
-    error: "Ada yang belum lengkap. Mohon periksa kembali.",
-  },
-  en: {
-    title: "Let's talk about your event",
-    subtitle:
-      "Tell us about your needs — our team replies on WhatsApp within one business day.",
-    intro: "Hi diatoer! I would like to discuss an event.",
-    introCase:
-      'Hi diatoer! I am interested in the "{case}" case study and would like to discuss a similar event.',
-    name: "Name",
-    namePh: "Your name",
-    org: "Company / Organization",
-    orgPh: "Company name (optional)",
-    eventType: "Event type",
-    eventTypeOptions: [
-      { value: "corporate", label: "Corporate event" },
-      { value: "product-launch", label: "Product launch" },
-      { value: "conference", label: "Conference / summit" },
-      { value: "internal", label: "Internal company event" },
-      { value: "market-entry", label: "Market entry & activation" },
-      { value: "personal", label: "Wedding / private celebration" },
-      { value: "production", label: "Production, AV & content" },
-      { value: "other", label: "Other" },
-    ],
-    budget: "Budget range",
-    budgetOptions: [
-      { value: "below-50", label: "Under Rp50 million" },
-      { value: "50-150", label: "Rp50–150 million" },
-      { value: "150-500", label: "Rp150–500 million" },
-      { value: "500-1b", label: "Rp500 million – 1 billion" },
-      { value: "above-1b", label: "Above Rp1 billion" },
-      { value: "unsure", label: "Not sure yet — I need guidance" },
-    ],
-    date: "Event date (estimate)",
-    datePh: "e.g. April 2026",
-    message: "Tell us briefly about your event",
-    messagePh: "Event goal, guest count, location…",
-    submit: "Send via WhatsApp",
-    hint: "Your message opens in WhatsApp — no extra account or fees.",
-    direct: "Prefer to reach out directly?",
-    required: "Please fill in name, event type, and a short message.",
-    error: "Some fields are missing. Please check again.",
-  },
+  id: { brand: { name: "diatoer." } },
+  en: { brand: { name: "diatoer." } },
 };

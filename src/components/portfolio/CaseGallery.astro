@@ -7,6 +7,8 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import Icon from "../common/Icon.astro";
+import { getSite, pick } from "../../lib/content";
+import type { Locale } from "../../i18n/ui";
 
 interface Props {
   images: ImageMetadata[];
@@ -17,11 +19,13 @@ interface Props {
 
 const { images, alt = "", skip = 0 } = Astro.props;
 const items = images.slice(skip);
-const viewLabel = { id: "Lihat foto", en: "View photo" };
-const prevLabel = { id: "Foto sebelumnya", en: "Previous photo" };
-const nextLabel = { id: "Foto berikutnya", en: "Next photo" };
-const closeLabel = { id: "Tutup", en: "Close" };
-const locale = Astro.url.pathname.startsWith("/en") ? "en" : "id";
+const locale: Locale = Astro.url.pathname.startsWith("/en") ? "en" : "id";
+/* Accessible names — Pages CMS → Site copy → Accessibility labels. */
+const a11y = (await getSite()).a11y;
+const viewLabel = pick(a11y.galleryView, locale);
+const prevLabel = pick(a11y.galleryPrev, locale);
+const nextLabel = pick(a11y.galleryNext, locale);
+const closeLabel = pick(a11y.galleryClose, locale);
 ---
 
 <div
@@ -35,7 +39,7 @@ const locale = Astro.url.pathname.startsWith("/en") ? "en" : "id";
         class="group relative mb-4 block w-full overflow-hidden border border-hairline"
         data-gallery-index={i}
         data-full={img.src}
-        aria-label={viewLabel[locale]}
+        aria-label={viewLabel}
       >
         <Image
           src={img}
@@ -74,7 +78,7 @@ const locale = Astro.url.pathname.startsWith("/en") ? "en" : "id";
         type="button"
         id="case-lightbox-prev"
         class="flex h-10 w-10 items-center justify-center border border-white/30 text-white transition-colors hover:bg-white/10"
-        aria-label={prevLabel[locale]}
+        aria-label={prevLabel}
       >
         <Icon
           name="chevron-right"
@@ -86,7 +90,7 @@ const locale = Astro.url.pathname.startsWith("/en") ? "en" : "id";
         type="button"
         id="case-lightbox-next"
         class="flex h-10 w-10 items-center justify-center border border-white/30 text-white transition-colors hover:bg-white/10"
-        aria-label={nextLabel[locale]}
+        aria-label={nextLabel}
       >
         <Icon
           name="chevron-right"
@@ -97,7 +101,7 @@ const locale = Astro.url.pathname.startsWith("/en") ? "en" : "id";
         type="button"
         id="case-lightbox-close"
         class="flex h-10 w-10 items-center justify-center border border-white/30 text-white transition-colors hover:bg-white/10"
-        aria-label={closeLabel[locale]}
+        aria-label={closeLabel}
       >
         <Icon
           name="close"
