@@ -1,7 +1,6 @@
 ---
 /** FAQ — restrained accordion beside a short prompt. */
 import FaqAccordion from "../common/FaqAccordion.astro";
-import Kicker from "../ui/Kicker.astro";
 import { getPage } from "../../lib/content";
 import { routes, type Locale } from "../../i18n/ui";
 
@@ -17,8 +16,7 @@ const f = home.faq;
 <section class="bg-white">
   <div class="shell band grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
     <div>
-      <Kicker text={f.eyebrow[locale]} />
-      <h2 class="display-1 mt-6 text-[clamp(1.6rem,3vw,2.4rem)] text-navy text-balance">
+      <h2 class="display-1 text-[clamp(1.6rem,3vw,2.4rem)] text-navy text-balance">
         {f.title[locale]}
         {" "}
         <span class="mark">{f.mark[locale]}</span>

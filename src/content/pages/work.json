@@ -1,9 +1,5 @@
 {
   "hero": {
-    "eyebrow": {
-      "id": "Karya",
-      "en": "Work"
-    },
     "titlePre": {
       "id": "Karya diatoer,",
       "en": "diatoer’s work,"

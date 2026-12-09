@@ -222,15 +222,12 @@ const channels = [
   related.length > 0 && (
     <section class="bg-cream">
       <div class="shell band">
-        <div class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
-          <Kicker text={pick(s.cases.eyebrow, locale)} />
-          <div>
-            <h2 class="display-1 text-[clamp(1.6rem,3vw,2.4rem)] text-navy text-balance">
-              {pick(s.cases.title, locale)}{" "}
-              <span class="mark">{pick(s.cases.mark, locale)}</span>
-            </h2>
-            <p class="prose-body mt-6">{pick(s.cases.lead, locale)}</p>
-          </div>
+        <div>
+          <h2 class="display-1 text-[clamp(1.6rem,3vw,2.4rem)] text-navy text-balance">
+            {pick(s.cases.title, locale)}{" "}
+            <span class="mark">{pick(s.cases.mark, locale)}</span>
+          </h2>
+          <p class="prose-body mt-6">{pick(s.cases.lead, locale)}</p>
         </div>
         <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((c) => (

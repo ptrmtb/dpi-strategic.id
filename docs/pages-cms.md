@@ -404,6 +404,28 @@ value instead of failing. Keep `description` hints on those fields.
 - New content field → add it to `src/content.config.ts` **and** `.pages.yml`;
   components never hard-code copy.
 
+### Eyebrows were pruned on purpose (do not re-add blindly)
+
+Nine eyebrow fields plus one hardcoded label were **deleted**, because they only
+restated the heading right below them — `FAQ` over “Pertanyaan yang sering
+diajukan”, `Karya` over “Karya yang berbicara lewat gambar”, `Layanan`,
+`Kontak`, `Film`, `Tentang`, and `cases.eyebrow` on all four service pages. A
+tracked uppercase micro-label above *every* section is uniform decoration: it
+stops signalling hierarchy and starts reading as a template.
+
+The rule now: **an eyebrow must add information the heading cannot** — sequence
+(`01`), place, date, count, or a category the heading doesn't name. Never a label
+that repeats the heading or the menu item. At most one per viewport band.
+
+Surviving eyebrows and why they earn their place: `seek` (the SEEK framework
+name), `why` (poses the question the copy answers), `statement` (orients an
+otherwise abstract band), the service-page sections (real document structure) and
+the case-detail landmarks.
+
+The sections that lost their eyebrow had their two-column heading grid collapsed
+to full width — see `ServicesSection`, `WorkSection`, `AboutPage`,
+`ServicePage` (related work).
+
 ### Fields that were removed
 
 `services.hero.{ctaSub,tileGlyph,tileIndex,tileIcon,tileTone}`,

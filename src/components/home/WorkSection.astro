@@ -2,7 +2,6 @@
 /** Work — real cases as large full-bleed photographic chapters. */
 import { Image } from "astro:assets";
 import Icon from "../common/Icon.astro";
-import Kicker from "../ui/Kicker.astro";
 import { getPage, getRealCases } from "../../lib/content";
 import { caseHref, caseBadge } from "../../data/portfolio";
 import { resolveImage } from "../../data/caseMedia";
@@ -21,17 +20,11 @@ const chapters = await getRealCases();
 
 <section id="karya" class="bg-navy text-white">
   <div class="shell pt-24 md:pt-32 lg:pt-40">
-    <div
-      class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-20"
-      data-aos="fade-up"
-    >
-      <Kicker text={w.eyebrow[locale]} tone="dark" />
-      <div>
-        <h2 class="display-1 text-[clamp(1.8rem,3.8vw,3.1rem)] text-balance">
-          {w.title[locale]}
-        </h2>
-        <p class="mt-6 measure text-white/70">{w.lead[locale]}</p>
-      </div>
+    <div data-aos="fade-up">
+      <h2 class="display-1 text-[clamp(1.8rem,3.8vw,3.1rem)] text-balance">
+        {w.title[locale]}
+      </h2>
+      <p class="mt-6 measure text-white/70">{w.lead[locale]}</p>
     </div>
   </div>
 

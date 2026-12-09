@@ -538,7 +538,6 @@ content:
         label: Related cases heading
         type: object
         fields:
-          - { name: eyebrow, label: Eyebrow, type: string, localized: true }
           - { name: title, label: Title, type: string, localized: true }
           - { name: mark, label: Title highlight, type: string, localized: true }
           - { name: lead, label: Lead, type: text, localized: true }
@@ -611,7 +610,6 @@ content:
             label: About
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
               - { name: title, label: Title, type: string, localized: true }
               - { name: mark, label: Title highlight, type: string, localized: true }
               - { name: lead, label: Lead, type: text, localized: true }
@@ -628,7 +626,6 @@ content:
             label: Services
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
               - { name: title, label: Title, type: string, localized: true }
               - { name: mark, label: Title highlight, type: string, localized: true }
               - { name: lead, label: Lead, type: text, localized: true }
@@ -707,7 +704,6 @@ content:
             label: FAQ
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
               - { name: title, label: Title, type: string, localized: true }
               - { name: mark, label: Title highlight, type: string, localized: true }
               - name: items
@@ -724,7 +720,6 @@ content:
             label: Final CTA
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
               - { name: title, label: Title, type: string, localized: true }
               - { name: mark, label: Title highlight, type: string, localized: true }
               - { name: lead, label: Lead, type: text, localized: true }
@@ -777,7 +772,6 @@ content:
             label: Film
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
               - { name: title, label: Title, type: string, localized: true }
               - { name: lead, label: Lead, type: text, localized: true }
           - name: strip
@@ -789,7 +783,6 @@ content:
             label: Work section
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
               - { name: title, label: Title, type: string, localized: true }
               - { name: lead, label: Lead, type: text, localized: true }
               - { name: moreTitle, label: "Examples title (only if format-example cases exist)", type: string, localized: true }
@@ -800,7 +793,6 @@ content:
             label: Contact band
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
               - { name: title, label: Title, type: string, localized: true }
               - { name: lead, label: Lead, type: text, localized: true }
       - name: page-contact
@@ -861,7 +853,6 @@ content:
             label: Hero
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
               - { name: titlePre, label: Title (start), type: string, localized: true }
               - { name: titleMark, label: Title (highlight), type: string, localized: true }
               - { name: lead, label: Lead, type: text, localized: true }

@@ -247,7 +247,6 @@ const services = defineCollection({
       note: bi,
     }),
     cases: z.object({
-      eyebrow: bi,
       title: bi,
       mark: bi,
       lead: bi,

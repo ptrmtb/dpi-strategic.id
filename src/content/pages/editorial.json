@@ -24,10 +24,6 @@
     }
   },
   "film": {
-    "eyebrow": {
-      "id": "Film",
-      "en": "Film"
-    },
     "title": {
       "id": "Satu menit di balik panggung.",
       "en": "A minute behind the scenes."
@@ -44,10 +40,6 @@
     }
   },
   "work": {
-    "eyebrow": {
-      "id": "Karya",
-      "en": "Work"
-    },
     "title": {
       "id": "Karya yang berbicara lewat gambar.",
       "en": "Work that speaks through images."
@@ -74,10 +66,6 @@
     }
   },
   "contact": {
-    "eyebrow": {
-      "id": "Kontak",
-      "en": "Contact"
-    },
     "title": {
       "id": "Mari Bicara.",
       "en": "Let’s Talk."

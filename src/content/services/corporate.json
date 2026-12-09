@@ -255,10 +255,6 @@
     }
   },
   "cases": {
-    "eyebrow": {
-      "id": "Karya",
-      "en": "Work"
-    },
     "title": {
       "id": "Kasus terkait",
       "en": "Related cases"

@@ -10,7 +10,6 @@ import {
   resolveService,
 } from "../../lib/content";
 import Icon from "../common/Icon.astro";
-import Kicker from "../ui/Kicker.astro";
 
 interface Props {
   locale: Locale;
@@ -51,21 +50,13 @@ const imageFor = (card: { service: string; media?: { slug?: string; key?: string
   class="bg-cream"
 >
   <div class="shell band">
-    <div
-      class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-20"
-      data-aos="fade-up"
-    >
-      <Kicker text={s.eyebrow[locale]} />
-      <div>
-        <h2
-          class="display-1 text-[clamp(1.8rem,3.8vw,3.1rem)] text-navy text-balance"
-        >
-          {s.title[locale]}
-          {" "}
-          <span class="mark">{s.mark[locale]}</span>
-        </h2>
-        <p class="prose-body measure mt-6">{s.lead[locale]}</p>
-      </div>
+    <div data-aos="fade-up">
+      <h2 class="display-1 text-[clamp(1.8rem,3.8vw,3.1rem)] text-navy text-balance">
+        {s.title[locale]}
+        {" "}
+        <span class="mark">{s.mark[locale]}</span>
+      </h2>
+      <p class="prose-body measure mt-6">{s.lead[locale]}</p>
     </div>
 
     <div class="mt-20 space-y-20 md:space-y-28">

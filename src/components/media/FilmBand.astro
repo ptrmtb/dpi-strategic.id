@@ -8,7 +8,8 @@ import YouTubeLite from "./YouTubeLite.astro";
 interface Props {
   videoId: string;
   poster?: string;
-  eyebrow: string;
+  /** Optional — omit when the title speaks for itself. */
+  eyebrow?: string;
   title: string;
   lead?: string;
   /** descriptive title for the embed (accessibility) */
@@ -26,13 +27,23 @@ const { videoId, poster, eyebrow, title, lead, videoTitle, label } =
       class="mx-auto max-w-3xl text-center"
       data-aos="fade-up"
     >
-      <p class="eyebrow flex items-center justify-center gap-3 text-gold-soft">
-        <span
-          class="h-px w-8 bg-gold-soft/70"
-          aria-hidden="true"></span>
-        {eyebrow}
-      </p>
-      <h2 class="display-1 mt-5 text-[clamp(2rem,4.4vw,3.3rem)] text-balance">
+      {
+        eyebrow && (
+          <p class="eyebrow flex items-center justify-center gap-3 text-gold-soft">
+            <span
+              class="h-px w-8 bg-gold-soft/70"
+              aria-hidden="true"
+            />
+            {eyebrow}
+          </p>
+        )
+      }
+      <h2
+        class:list={[
+          "display-1 text-[clamp(2rem,4.4vw,3.3rem)] text-balance",
+          eyebrow && "mt-5",
+        ]}
+      >
         {title}
       </h2>
       {lead && <p class="mt-5 text-white/70">{lead}</p>}

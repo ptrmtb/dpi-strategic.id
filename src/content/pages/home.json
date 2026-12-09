@@ -119,10 +119,6 @@
     ]
   },
   "about": {
-    "eyebrow": {
-      "id": "Tentang",
-      "en": "About"
-    },
     "title": {
       "id": "Satu grup, tiga kemampuan,",
       "en": "One group, three capabilities,"
@@ -176,10 +172,6 @@
     }
   },
   "services": {
-    "eyebrow": {
-      "id": "Layanan",
-      "en": "Services"
-    },
     "title": {
       "id": "Empat lini,",
       "en": "Four service lines,"
@@ -470,10 +462,6 @@
     }
   },
   "faq": {
-    "eyebrow": {
-      "id": "FAQ",
-      "en": "FAQ"
-    },
     "title": {
       "id": "Pertanyaan yang sering",
       "en": "Questions we hear"
@@ -578,10 +566,6 @@
     }
   },
   "final": {
-    "eyebrow": {
-      "id": "Kontak",
-      "en": "Contact"
-    },
     "title": {
       "id": "Mari Kita wujudkan",
       "en": "Let’s make it"

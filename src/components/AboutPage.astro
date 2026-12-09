@@ -21,7 +21,6 @@ const a = home.about;
 const seek = home.seek;
 const why = home.why;
 const trust = home.trust;
-const eyebrow = { id: "Tentang", en: "About" }[locale];
 const ctaTitle = {
   id: "Mari bangun acara berikutnya bersama kami.",
   en: "Let’s build your next event together.",
@@ -32,8 +31,7 @@ const breakImg = photo("afpi-vida", "speaker");
 
 <MediaHero src={heroImg!} alt={a.visualAlt[locale]}>
   <div class="max-w-4xl" data-enter>
-    <p class="eyebrow text-gold-soft">{eyebrow}</p>
-    <h1 class="display-1 mt-5 text-[clamp(2.2rem,5.5vw,4rem)] text-balance">
+    <h1 class="display-1 text-[clamp(2.2rem,5.5vw,4rem)] text-balance">
       {a.title[locale]}
       {" "}
       <span class="mark">{a.mark[locale]}</span>
@@ -45,8 +43,7 @@ const breakImg = photo("afpi-vida", "speaker");
 </MediaHero>
 
 <section class="bg-cream">
-  <div class="shell band grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
-    <Kicker text={a.eyebrow[locale]} />
+  <div class="shell band">
     <ol class="space-y-10">
       {
         a.steps.map((s, i) => (
