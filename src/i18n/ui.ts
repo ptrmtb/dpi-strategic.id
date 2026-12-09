@@ -96,8 +96,6 @@ export type Ui = {
   brand: {
     name: string;
   };
-  nav: NavItem[];
-  navCta: string;
 };
 
 export const ui: Record<Locale, Ui> = {
@@ -109,14 +107,6 @@ export const ui: Record<Locale, Ui> = {
     brand: {
       name: "diatoer.",
     },
-    nav: [
-      { label: "Beranda", href: "/" },
-      { label: "Tentang", href: "/tentang" },
-      { label: "Layanan", dynamic: "services" },
-      { label: "Karya", href: "/karya" },
-      { label: "Kontak", href: "/kontak" },
-    ],
-    navCta: "Rencanakan acara Anda",
   },
   en: {
     langLabel: "Language",
@@ -126,14 +116,6 @@ export const ui: Record<Locale, Ui> = {
     brand: {
       name: "diatoer.",
     },
-    nav: [
-      { label: "Home", href: "/en/" },
-      { label: "About", href: "/en/about" },
-      { label: "Services", dynamic: "services" },
-      { label: "Work", href: "/en/work" },
-      { label: "Contact", href: "/en/contact" },
-    ],
-    navCta: "Let's Connect",
   },
 };
 

@@ -33,9 +33,11 @@ const copyright = copy(footer.copyright).replaceAll("{year}", String(year));
  * which has its own column below) — one source of truth, so a menu label
  * or order change never leaves the footer behind.
  */
-const explore = t.nav
-  .filter((item) => item.dynamic !== "services" && item.href)
-  .map((item) => ({ label: item.label, href: item.href! }));
+const explore = site.nav.items.flatMap((item) =>
+  item.route === "services"
+    ? []
+    : [{ label: pick(item.label, locale), href: routes[locale][item.route] }],
+);
 
 /** Service links come from the collection, so a new page appears here. */
 const services = (await getServiceNav()).map((s) => ({

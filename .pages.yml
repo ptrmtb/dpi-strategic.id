@@ -110,6 +110,33 @@ content:
     format: json
     i18n: { scheme: fields }
     fields:
+      - name: nav
+        label: Header menu
+        type: object
+        fields:
+          - name: items
+            label: Menu items
+            type: object
+            list: true
+            description: "Reorder to reorder the menu. Each item's link is fixed — only the label is yours. Keep the item linked to the Services dropdown."
+            fields:
+              - name: route
+                label: Link (fixed — do not change)
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: home, label: Home page }
+                    - { value: about, label: About page }
+                    - { value: services, label: Services dropdown }
+                    - { value: work, label: Work page }
+                    - { value: contact, label: Contact page }
+              - { name: label, label: Menu label, type: string, localized: true }
+          - name: cta
+            label: Header button (opens the contact page)
+            type: string
+            localized: true
+            description: Keep it short — it sits in the top bar on every page.
       - name: brand
         label: Brand
         type: object

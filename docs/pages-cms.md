@@ -58,7 +58,7 @@ Notes:
 
 | Sidebar section                        | What it controls                                                       |
 | -------------------------------------- | ---------------------------------------------------------------------- |
-| **Site copy**                          | The footer: about text, column headings, copyright line, tagline        |
+| **Site copy**                          | Footer copy, the header menu labels/order and its button               |
 | **Portfolio**                          | Case studies — add, edit, reorder, add photos                          |
 | **Service pages**                      | The sub-brand pages (one file per service page)                        |
 | **Page copy → Home page**              | Home: hero, hero slides, about, services cards, SEEK, FAQ, closing CTA |
@@ -67,8 +67,14 @@ Notes:
 | **Page copy → Work page**              | Work listing page: hero, filters, footnote                            |
 | **Case photos**                        | Where uploaded images live (`src/media/cases/…`)                       |
 
-Not editable here (ask your developer): the top-level menu items, the logo,
-contact details (email / WhatsApp / Instagram), and the contact form's labels.
+Not editable here (ask your developer): the logo, the site's URLs (menu items
+link to fixed pages), contact details (email / WhatsApp / Instagram), and the
+contact form's labels.
+
+**Site copy → Header menu** lets you rename and reorder the top menu. Each item
+keeps a fixed link — you choose *which* page it points at from a list, never type
+a URL — so a menu edit cannot 404. The **Services** entry is the dropdown: its
+contents come from **Service pages**, so do not delete that item.
 
 Two things in **Site copy → Footer** are not free text:
 
@@ -227,6 +233,7 @@ key** against the actual file name in the photo library.
 | ----------------------------------- | ----------------------------------------------------------- |
 | Change a headline or paragraph      | Page copy → _(the page)_                                    |
 | Change footer text or copyright     | Site copy → Footer                                          |
+| Rename or reorder the top menu      | Site copy → Header menu                                     |
 | Add / edit a case study             | Portfolio                                                   |
 | Add a new service page              | Service pages → Add a service page                          |
 | Reorder the service menu            | Service pages → _page_ → Navigation → Sort order            |
@@ -347,11 +354,21 @@ Docs: <https://pagescms.org/docs/configuration/localization/> ·
 them. Bring them back only together with the markup that uses them.
 
 `src/i18n/ui.ts` lost `footer.*` and `brand.tagline` to `site.json` (they were
-never rendered from there once the footer became CMS-driven). `footer.privacy`,
-`footer.subBrands` and the whole `labels` block (`all`, `readMore`, `close`) were
-**deleted without a replacement** — grep found no consumer. `brand.name` stays in
-code on purpose: it is the logo wordmark, and changing it silently breaks the
-wordmark, the `og:site_name` tag and the logo's accessible name.
+never rendered from there once the footer became CMS-driven), then `nav` and
+`navCta` (the header menu). `footer.privacy`, `footer.subBrands` and the whole
+`labels` block (`all`, `readMore`, `close`) were **deleted without a
+replacement** — grep found no consumer. `brand.name` stays in code on purpose: it
+is the logo wordmark, and changing it silently breaks the wordmark, the
+`og:site_name` tag and the logo's accessible name.
+
+### Menu links stay route-keyed
+
+`site.nav.items[].route` is an **enum** (`home | about | services | work |
+contact`), never a URL. The href is `routes[locale][route]`. That is what keeps
+three things in sync when an editor reorders or renames the menu: the header, the
+footer's Explore column (same list, minus the Services dropdown), and the
+language switcher. Never expose a free-text href for site navigation — it would
+let the CMS produce `/en/` links on the Indonesian site and break `isActive()`.
 
 ### Other entry points
 

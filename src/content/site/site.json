@@ -1,4 +1,14 @@
 {
+  "nav": {
+    "items": [
+      { "route": "home", "label": { "id": "Beranda", "en": "Home" } },
+      { "route": "about", "label": { "id": "Tentang", "en": "About" } },
+      { "route": "services", "label": { "id": "Layanan", "en": "Services" } },
+      { "route": "work", "label": { "id": "Karya", "en": "Work" } },
+      { "route": "contact", "label": { "id": "Kontak", "en": "Contact" } }
+    ],
+    "cta": { "id": "Rencanakan acara Anda", "en": "Let's Connect" }
+  },
   "brand": {
     "tagline": {
       "id": "Strategic Event & Market Activation Partner",

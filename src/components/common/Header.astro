@@ -15,7 +15,7 @@ import {
   type NavItem,
   type RouteKey,
 } from "../../i18n/ui";
-import { getServiceNav } from "../../lib/content";
+import { getServiceNav, getSite, pick } from "../../lib/content";
 
 interface Props {
   locale: Locale;
@@ -29,18 +29,26 @@ const { locale, routeKey, altHref } = Astro.props;
 const t = ui[locale];
 const currentPath = Astro.url.pathname;
 
-/** Service links come from the collection, so a new page appears here. */
+/**
+ * Menu structure is code: every entry stores a *route key* that resolves
+ * through `routes` above, so the CMS can relabel and reorder but can never
+ * produce a broken or cross-language link. Only labels + order are content.
+ * The `services` entry is the dropdown — filled from the services collection
+ * so a new service page appears here without a code change.
+ */
+const site = await getSite();
 const services = await getServiceNav();
-const nav: NavItem[] = t.nav.map((item) =>
-  item.dynamic === "services"
+const nav: NavItem[] = site.nav.items.map((item) =>
+  item.route === "services"
     ? {
-        ...item,
+        label: pick(item.label, locale),
+        dynamic: "services",
         children: services.map((s) => ({
           label: s.nav.label[locale],
           href: serviceHref(locale, s.url),
         })),
       }
-    : item,
+    : { label: pick(item.label, locale), href: routes[locale][item.route] },
 );
 
 const isActive = (href?: string) => {
@@ -187,7 +195,7 @@ const enHref =
         href={routes[locale].contact}
         class="hidden border border-current px-5 py-2.5 text-sm font-medium transition-colors hover:bg-navy hover:text-white sm:inline-block"
       >
-        {t.navCta}
+        {pick(site.nav.cta, locale)}
       </a>
 
       <button
@@ -268,7 +276,7 @@ const enHref =
         href={routes[locale].contact}
         class="block w-full border border-white/40 px-6 py-4 text-center font-medium transition-colors hover:bg-white/10"
       >
-        {t.navCta}
+        {pick(site.nav.cta, locale)}
       </a>
     </div>
   </nav>

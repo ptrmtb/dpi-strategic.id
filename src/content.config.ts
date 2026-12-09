@@ -98,6 +98,21 @@ const site = defineCollection({
     /** Brand copy. `name` stays in code: it is the logo wordmark. */
     brand: z.object({ tagline: bi }),
     footer: footerShape,
+    /**
+     * Header menu. Only the label + order are editorial; the *link* is a
+     * route key resolved through src/i18n/ui.ts, so a menu edit can never
+     * point at a URL that does not exist. `services` is the dropdown and is
+     * filled from the services collection at render time.
+     */
+    nav: z.object({
+      items: z.array(
+        z.object({
+          route: z.enum(["home", "about", "services", "work", "contact"]),
+          label: bi,
+        }),
+      ),
+      cta: bi,
+    }),
   }),
 });
 
