@@ -91,27 +91,13 @@ export type Ui = {
   skipToContent: string;
   openMenu: string;
   closeMenu: string;
+  /** `name` only: it is the logo wordmark. Brand copy lives in
+   *  src/content/site/site.json (Pages CMS → Site copy). */
   brand: {
     name: string;
-    tagline: string;
   };
   nav: NavItem[];
   navCta: string;
-  footer: {
-    about: string;
-    exploreTitle: string;
-    servicesTitle: string;
-    contactTitle: string;
-    subBrands: string;
-    copyright: (year: number) => string;
-    privacy: string;
-  };
-  labels: {
-    // common form + a11y labels
-    all: string;
-    readMore: string;
-    close: string;
-  };
 };
 
 export const ui: Record<Locale, Ui> = {
@@ -122,7 +108,6 @@ export const ui: Record<Locale, Ui> = {
     closeMenu: "Tutup menu",
     brand: {
       name: "diatoer.",
-      tagline: "Strategic Event & Market Activation Partner",
     },
     nav: [
       { label: "Beranda", href: "/" },
@@ -132,22 +117,6 @@ export const ui: Record<Locale, Ui> = {
       { label: "Kontak", href: "/kontak" },
     ],
     navCta: "Rencanakan acara Anda",
-    footer: {
-      about:
-        "Diatoer Project Indonesia adalah partner strategis untuk event korporat dan market entry — strategi, produksi in-house, dan eksekusi dalam satu tim yang akuntabel.",
-      exploreTitle: "Jelajahi",
-      servicesTitle: "Layanan",
-      contactTitle: "Kontak",
-      subBrands: "Sub-brand kami",
-      copyright: (year) =>
-        `© ${year} Diatoer Project Indonesia. Hak cipta dilindungi.`,
-      privacy: "Kebijakan Privasi",
-    },
-    labels: {
-      all: "Semua",
-      readMore: "Selengkapnya",
-      close: "Tutup",
-    },
   },
   en: {
     langLabel: "Language",
@@ -156,7 +125,6 @@ export const ui: Record<Locale, Ui> = {
     closeMenu: "Close menu",
     brand: {
       name: "diatoer.",
-      tagline: "Strategic Event & Market Activation Partner",
     },
     nav: [
       { label: "Home", href: "/en/" },
@@ -166,22 +134,6 @@ export const ui: Record<Locale, Ui> = {
       { label: "Contact", href: "/en/contact" },
     ],
     navCta: "Let's Connect",
-    footer: {
-      about:
-        "Diatoer Project Indonesia is a strategic partner for corporate events and market entry — strategy, in-house production, and flawless execution under one accountable team.",
-      exploreTitle: "Explore",
-      servicesTitle: "Services",
-      contactTitle: "Contact",
-      subBrands: "Our sub-brands",
-      copyright: (year) =>
-        `© ${year} Diatoer Project Indonesia. All rights reserved.`,
-      privacy: "Privacy Policy",
-    },
-    labels: {
-      all: "All",
-      readMore: "Learn more",
-      close: "Close",
-    },
   },
 };
 

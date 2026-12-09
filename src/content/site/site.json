@@ -1,0 +1,30 @@
+{
+  "brand": {
+    "tagline": {
+      "id": "Strategic Event & Market Activation Partner",
+      "en": "Strategic Event & Market Activation Partner"
+    }
+  },
+  "footer": {
+    "about": {
+      "id": "Diatoer Project Indonesia adalah partner strategis untuk event korporat dan market entry — strategi, produksi in-house, dan eksekusi dalam satu tim yang akuntabel.",
+      "en": "Diatoer Project Indonesia is a strategic partner for corporate events and market entry — strategy, in-house production, and flawless execution under one accountable team."
+    },
+    "exploreTitle": {
+      "id": "Jelajahi",
+      "en": "Explore"
+    },
+    "servicesTitle": {
+      "id": "Layanan",
+      "en": "Services"
+    },
+    "contactTitle": {
+      "id": "Kontak",
+      "en": "Contact"
+    },
+    "copyright": {
+      "id": "© {year} Diatoer Project Indonesia. Hak cipta dilindungi.",
+      "en": "© {year} Diatoer Project Indonesia. All rights reserved."
+    }
+  }
+}

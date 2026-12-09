@@ -3,6 +3,7 @@
 #  Edit this site's copy, cases and images without touching code.
 #
 #  How it maps to the project:
+#    • src/content/site/site.json   → copy shared by every page (site group)
 #    • src/content/pages/*.json     → the page copy (pages group)
 #    • src/content/services/*.json  → the 4 sub-brand pages
 #    • src/content/cases/*.json     → the portfolio (add/remove cases)
@@ -97,6 +98,41 @@ components:
         ]
 
 content:
+  # ----------------------------------------------------------
+  #  Site copy — the copy that appears on every page, so it
+  #  belongs to no single page file. The footer today; the header
+  #  menu, contact details and form labels follow below.
+  # ----------------------------------------------------------
+  - name: site
+    label: Site copy
+    type: file
+    path: src/content/site/site.json
+    format: json
+    i18n: { scheme: fields }
+    fields:
+      - name: brand
+        label: Brand
+        type: object
+        fields:
+          - { name: tagline, label: Tagline, type: string, localized: true }
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - name: about
+            label: About text (under the logo)
+            type: text
+            localized: true
+            description: Two or three lines — the column is narrow.
+          - { name: exploreTitle, label: Heading — Explore column, type: string, localized: true }
+          - { name: servicesTitle, label: Heading — Services column, type: string, localized: true }
+          - { name: contactTitle, label: Heading — Contact column, type: string, localized: true }
+          - name: copyright
+            label: Copyright line
+            type: string
+            localized: true
+            description: "Keep {year} where the year goes — it is filled in automatically."
+
   # ----------------------------------------------------------
   #  Portfolio — add, edit, reorder and illustrate case studies.
   # ----------------------------------------------------------

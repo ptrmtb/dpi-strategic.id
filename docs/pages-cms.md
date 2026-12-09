@@ -58,6 +58,7 @@ Notes:
 
 | Sidebar section                        | What it controls                                                       |
 | -------------------------------------- | ---------------------------------------------------------------------- |
+| **Site copy**                          | The footer: about text, column headings, copyright line, tagline        |
 | **Portfolio**                          | Case studies — add, edit, reorder, add photos                          |
 | **Service pages**                      | The sub-brand pages (one file per service page)                        |
 | **Page copy → Home page**              | Home: hero, hero slides, about, services cards, SEEK, FAQ, closing CTA |
@@ -68,6 +69,13 @@ Notes:
 
 Not editable here (ask your developer): the top-level menu items, the logo,
 contact details (email / WhatsApp / Instagram), and the contact form's labels.
+
+Two things in **Site copy → Footer** are not free text:
+
+- **Copyright line** — keep the `{year}` placeholder where the year belongs; it
+  is replaced with the current year every time the site is built.
+- The **Explore** column reuses the top menu (without *Services*), so changing a
+  menu label or order changes both places at once.
 
 ## 5. Editing existing text (the most common task)
 
@@ -218,6 +226,7 @@ key** against the actual file name in the photo library.
 | I want to…                          | Go to                                                       |
 | ----------------------------------- | ----------------------------------------------------------- |
 | Change a headline or paragraph      | Page copy → _(the page)_                                    |
+| Change footer text or copyright     | Site copy → Footer                                          |
 | Add / edit a case study             | Portfolio                                                   |
 | Add a new service page              | Service pages → Add a service page                          |
 | Reorder the service menu            | Service pages → _page_ → Navigation → Sort order            |
@@ -260,10 +269,25 @@ to edit those same files.
 
 - Schema + loaders: [`../src/content.config.ts`](../src/content.config.ts)
 - Accessors: [`../src/lib/content.ts`](../src/lib/content.ts) —
-  `getPage`, `getServices`, `getServiceNav`, `getService`, `getServiceByKey`,
-  `getServiceByUrl`, `resolveService`, `getCases`, `getRealCases`, `pick`
+  `getSite`, `getPage`, `getServices`, `getServiceNav`, `getService`,
+  `getServiceByKey`, `getServiceByUrl`, `resolveService`, `getCases`,
+  `getRealCases`, `pick`
 - CMS media path → optimised image: `resolveImage()` in
   [`../src/data/caseMedia.ts`](../src/data/caseMedia.ts)
+
+### Site copy (`src/content/site/site.json`)
+
+The copy that renders on **every** route — footer, header menu, contact details,
+form labels — is a single file, not a page. It is a separate `site` collection
+rather than a fifth `pages/*.json` because the `pages` collection is `z.any()`:
+a section deleted from a loosely-typed page file renders blank silently, whereas
+chrome that appears on every route should fail the build. `site` therefore has a
+strict Zod schema — **add a field there and in `.pages.yml`, never in a
+component.**
+
+Sub-objects map to a sidebar group: `brand`, `footer`, then `nav`, `contact`,
+`form`, `a11y`. Strings that are not translated (email address, WhatsApp number,
+option values) sit next to their labels so a change is one edit, not five.
 
 ### Service identity (do not "simplify" this)
 
@@ -321,6 +345,13 @@ Docs: <https://pagescms.org/docs/configuration/localization/> ·
 `home.portfolio.metricKicker`, `home.segmented`, `home.final.expect*`,
 `home.services.cards[].{icon,badge}` were deleted because no component rendered
 them. Bring them back only together with the markup that uses them.
+
+`src/i18n/ui.ts` lost `footer.*` and `brand.tagline` to `site.json` (they were
+never rendered from there once the footer became CMS-driven). `footer.privacy`,
+`footer.subBrands` and the whole `labels` block (`all`, `readMore`, `close`) were
+**deleted without a replacement** — grep found no consumer. `brand.name` stays in
+code on purpose: it is the logo wordmark, and changing it silently breaks the
+wordmark, the `og:site_name` tag and the logo's accessible name.
 
 ### Other entry points
 

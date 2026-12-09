@@ -25,6 +25,20 @@ export async function getPage(id: PageId) {
   return entry.data;
 }
 
+/** Copy shared by every page (footer, brand, …). */
+export type SiteContent = CollectionEntry<"site">["data"];
+
+/**
+ * The site-wide copy — the footer today, more chrome later.
+ * One file (`src/content/site/site.json`), edited via Pages CMS.
+ */
+export async function getSite(): Promise<SiteContent> {
+  const entry = await getEntry("site", "site");
+  if (!entry)
+    throw new Error("[content] missing site copy: src/content/site/site.json");
+  return entry.data;
+}
+
 /** A service page's copy (the entry `data`). */
 export type ServiceContent = CollectionEntry<"services">["data"];
 

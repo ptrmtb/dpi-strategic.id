@@ -75,6 +75,32 @@ const pages = defineCollection({
   schema: z.any(),
 });
 
+/* ---- site --------------------------------------------------
+   The copy that appears on every page (footer, header, contact
+   details, form labels) and therefore belongs to no single page.
+   One file: src/content/site/site.json, edited via Pages CMS →
+   “Site copy”. Typed strictly on purpose: this renders on every
+   route, so a missing section must fail the build rather than
+   quietly render blank.
+   ------------------------------------------------------------ */
+const footerShape = z.object({
+  about: bi,
+  exploreTitle: bi,
+  servicesTitle: bi,
+  contactTitle: bi,
+  /** Template — `{year}` is replaced with the build year. */
+  copyright: bi,
+});
+
+const site = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/site" }),
+  schema: z.object({
+    /** Brand copy. `name` stays in code: it is the logo wordmark. */
+    brand: z.object({ tagline: bi }),
+    footer: footerShape,
+  }),
+});
+
 /* ---- services ---------------------------------------------
    One file per sub-brand page. Add a file (via Pages CMS) and the
    page — plus its header/footer nav entry — appears in both locales.
@@ -205,4 +231,4 @@ const cases = defineCollection({
   }),
 });
 
-export const collections = { pages, services, cases };
+export const collections = { pages, services, cases, site };
