@@ -8,7 +8,8 @@
  */
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
-import { formFields, contact, waLink, type Locale } from "../../i18n/ui";
+import { getSite, pick } from "../../lib/content";
+import { formFields, waLink, type Locale } from "../../i18n/ui";
 
 interface Props {
   locale: Locale;
@@ -20,6 +21,14 @@ interface Props {
 
 const { locale, caseName, initialMessage = "" } = Astro.props;
 const f = formFields[locale];
+
+/**
+ * Contact details are content, so they cannot be imported by the browser
+ * script below — pass the WhatsApp number through a data attribute instead
+ * (see the submit handler at the bottom of this file).
+ */
+const c = (await getSite()).contact;
+const waNumber = c.whatsapp.number;
 
 const fieldCls =
   "w-full rounded-card border border-hairline bg-white px-4 py-3 text-navy placeholder:text-slate/60 transition-colors focus:border-blue focus:outline-none focus:ring-4 focus:ring-blue/10";
@@ -36,6 +45,7 @@ const staticMsg = caseName ? fill(f.introCase, caseName) : f.intro;
   class="flex flex-col gap-4"
   novalidate
   data-case-name={caseName ?? ""}
+  data-wa-number={waNumber}
 >
   <input
     type="hidden"
@@ -187,18 +197,18 @@ const staticMsg = caseName ? fill(f.introCase, caseName) : f.intro;
   <div class="mt-2 rounded-card bg-sky p-4 text-sm text-navy">
     {f.direct}{" "}
     <a
-      href={waLink(staticMsg)}
+      href={waLink(waNumber, staticMsg)}
       class="font-semibold text-blue underline"
       target="_blank"
       rel="noopener"
     >
-      {contact.waDisplay}
+      {c.whatsapp.display}
     </a>
   </div>
 </noscript>
 
 <script>
-  import { waLink as buildWa, formFields } from "../../i18n/ui";
+  import { formFields } from "../../i18n/ui";
 
   /** field-prefix labels for the composed message, per locale */
   const prefix = {
@@ -284,7 +294,7 @@ const staticMsg = caseName ? fill(f.introCase, caseName) : f.intro;
       if (date) lines.push(`${p("date")} ${date}`);
       lines.push(`${p("message")} ${message}`);
 
-      const url = buildWa(lines.join("\n"));
+      const url = `https://wa.me/${form.dataset.waNumber ?? ""}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(url, "_blank", "noopener,noreferrer");
     });
   }

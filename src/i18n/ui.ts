@@ -63,18 +63,14 @@ export function localizedHref(routeKey: RouteKey, locale: Locale): string {
   return routes[locale][routeKey];
 }
 
-/* ---- Contact constants (real, from SITE_PLAN answers) ---- */
-export const contact = {
-  email: "bd@dpi-strategic.id",
-  waDisplay: "+62 812-1896-6916",
-  waIntl: "6281218966916",
-  instagram: "@diatoerproject.id",
-  instagramUrl: "https://instagram.com/diatoerproject.id",
-} as const;
+/* ---- WhatsApp deep links ---- */
 
-/** WhatsApp deep link builder — v1 form destination. */
-export function waLink(message: string): string {
-  return `https://wa.me/${contact.waIntl}?text=${encodeURIComponent(message)}`;
+/**
+ * v1 form destination. The number is passed in because it is content
+ * (Pages CMS → Site copy → Contact) — pass `site.contact.whatsapp.number`.
+ */
+export function waLink(number: string, message: string): string {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
 /* ---- Shared UI copy ---- */

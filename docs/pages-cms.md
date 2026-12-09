@@ -58,7 +58,7 @@ Notes:
 
 | Sidebar section                        | What it controls                                                       |
 | -------------------------------------- | ---------------------------------------------------------------------- |
-| **Site copy**                          | Footer copy, the header menu labels/order and its button               |
+| **Site copy**                          | Footer copy, header menu, contact details                              |
 | **Portfolio**                          | Case studies — add, edit, reorder, add photos                          |
 | **Service pages**                      | The sub-brand pages (one file per service page)                        |
 | **Page copy → Home page**              | Home: hero, hero slides, about, services cards, SEEK, FAQ, closing CTA |
@@ -68,8 +68,15 @@ Notes:
 | **Case photos**                        | Where uploaded images live (`src/media/cases/…`)                       |
 
 Not editable here (ask your developer): the logo, the site's URLs (menu items
-link to fixed pages), contact details (email / WhatsApp / Instagram), and the
-contact form's labels.
+link to fixed pages), and the contact form's labels.
+
+**Site copy → Contact details** feeds the footer, the contact page and every
+service page from one place. Two fields matter more than they look:
+
+- **WhatsApp → Number used in links** — digits only, country code first
+  (`6281218966916`). This builds every “send on WhatsApp” link; a typo sends all
+  enquiries to a stranger. **Displayed number** is the human-readable version.
+- **Profile URL** must be the full `https://…` link, not the `@handle`.
 
 **Site copy → Header menu** lets you rename and reorder the top menu. Each item
 keeps a fixed link — you choose *which* page it points at from a list, never type
@@ -234,6 +241,7 @@ key** against the actual file name in the photo library.
 | Change a headline or paragraph      | Page copy → _(the page)_                                    |
 | Change footer text or copyright     | Site copy → Footer                                          |
 | Rename or reorder the top menu      | Site copy → Header menu                                     |
+| Change email / phone / Instagram    | Site copy → Contact details                                 |
 | Add / edit a case study             | Portfolio                                                   |
 | Add a new service page              | Service pages → Add a service page                          |
 | Reorder the service menu            | Service pages → _page_ → Navigation → Sort order            |
@@ -355,11 +363,26 @@ them. Bring them back only together with the markup that uses them.
 
 `src/i18n/ui.ts` lost `footer.*` and `brand.tagline` to `site.json` (they were
 never rendered from there once the footer became CMS-driven), then `nav` and
-`navCta` (the header menu). `footer.privacy`, `footer.subBrands` and the whole
-`labels` block (`all`, `readMore`, `close`) were **deleted without a
+`navCta` (the header menu), then the `contact` constant (now
+`site.contact`). `footer.privacy`, `footer.subBrands` and the whole `labels`
+block (`all`, `readMore`, `close`) were **deleted without a
 replacement** — grep found no consumer. `brand.name` stays in code on purpose: it
 is the logo wordmark, and changing it silently breaks the wordmark, the
 `og:site_name` tag and the logo's accessible name.
+
+### Contact details are content — but the browser cannot `await` them
+
+`contact` used to be a `const` in `src/i18n/ui.ts`; it now lives in `site.json`
+(`getSite().contact`). Server-rendered consumers just `await getSite()`. The one
+exception is the WhatsApp form's submit handler ([ContactForm.astro](src/components/common/ContactForm.astro)):
+a client `<script>` is bundled separately and cannot await content, so the number
+is handed over as `data-wa-number` on the `<form>` and read from
+`form.dataset.waNumber`. Do the same for any further content a browser script
+needs — never import content into a client script and never re-hard-code it.
+
+`waLink(number, message)` therefore takes the number explicitly. Its numeric
+input is `^\d{8,15}$` in `.pages.yml` because a typo there silently redirects
+every lead.
 
 ### Menu links stay route-keyed
 

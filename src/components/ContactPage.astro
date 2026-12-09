@@ -8,9 +8,9 @@ import Kicker from "./ui/Kicker.astro";
 import Icon from "./common/Icon.astro";
 import ContactForm from "./common/ContactForm.astro";
 import FaqSection from "./home/FaqSection.astro";
-import { getPage, pick } from "../lib/content";
+import { getSite, getPage, pick } from "../lib/content";
 import { photo } from "../data/caseMedia";
-import { contact, waLink, formFields, type Locale } from "../i18n/ui";
+import { waLink, formFields, type Locale } from "../i18n/ui";
 
 interface Props {
   locale: Locale;
@@ -19,28 +19,33 @@ interface Props {
 const { locale } = Astro.props;
 const contactPage = await getPage("contact");
 const site = await getPage("editorial");
+const globalCopy = await getSite();
 const cp = contactPage;
 const ff = formFields[locale];
 const image = photo("afpi-vida", "banner");
+
+/** Contact details + the WhatsApp greeting are CMS-owned. */
+const c = globalCopy.contact;
+const waHref = waLink(c.whatsapp.number, pick(c.waGreeting, locale));
 
 const channels = [
   {
     icon: "message" as const,
     label: "WhatsApp",
-    value: contact.waDisplay,
-    href: waLink("Halo diatoer! Saya ingin bertanya tentang layanan Anda."),
+    value: c.whatsapp.display,
+    href: waHref,
   },
   {
     icon: "mail" as const,
     label: "Email",
-    value: contact.email,
-    href: `mailto:${contact.email}`,
+    value: c.email,
+    href: `mailto:${c.email}`,
   },
   {
     icon: "instagram" as const,
     label: "Instagram",
-    value: contact.instagram,
-    href: contact.instagramUrl,
+    value: c.instagram.handle,
+    href: c.instagram.url,
   },
 ];
 ---

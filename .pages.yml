@@ -110,6 +110,52 @@ content:
     format: json
     i18n: { scheme: fields }
     fields:
+      - name: contact
+        label: Contact details
+        type: object
+        description: Shown in the footer, on the contact page and on every service page — changing them here changes them everywhere.
+        fields:
+          - name: email
+            label: Email address
+            type: string
+            pattern:
+              regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+              message: Looks like this is not an email address.
+          - name: whatsapp
+            label: WhatsApp
+            type: object
+            fields:
+              - name: display
+                label: Displayed number
+                type: string
+                description: "How it reads on the page, e.g. +62 812-1896-6916."
+              - name: number
+                label: Number used in links (digits only)
+                type: string
+                required: true
+                description: "Country code first, no + or spaces, e.g. 6281218966916. A typo here sends every enquiry to the wrong place."
+                pattern:
+                  regex: '^\d{8,15}$'
+                  message: Digits only, country code first (e.g. 6281218966916).
+          - name: instagram
+            label: Instagram
+            type: object
+            fields:
+              - name: handle
+                label: Displayed handle
+                type: string
+                description: "Including the @, e.g. @diatoerproject.id."
+              - name: url
+                label: Profile URL
+                type: string
+                pattern:
+                  regex: '^https://'
+                  message: Must start with https://
+          - name: waGreeting
+            label: WhatsApp message opener
+            type: text
+            localized: true
+            description: The first line of the message a visitor sends you.
       - name: nav
         label: Header menu
         type: object

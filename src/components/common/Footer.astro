@@ -2,7 +2,6 @@
 /** Footer — full-bleed navy footer with the big wordmark. */
 import logoWhite from "../../assets/diatoer-logo-white.png";
 import {
-  contact,
   routes,
   serviceHref,
   ui,
@@ -24,6 +23,10 @@ const year = new Date().getFullYear();
 /** Footer copy is CMS-owned (Pages CMS → Site copy → Footer). */
 const footer = site.footer;
 const copy = (pair: { id: string; en: string }) => pick(pair, locale);
+
+/** Contact details are CMS-owned too (Pages CMS → Site copy → Contact). */
+const c = site.contact;
+const waHref = waLink(c.whatsapp.number, copy(c.waGreeting));
 
 /** Bottom row — a `{year}` token in the content, filled in at build time. */
 const copyright = copy(footer.copyright).replaceAll("{year}", String(year));
@@ -48,15 +51,15 @@ const services = (await getServiceNav()).map((s) => ({
 const socials = [
   {
     label: "Instagram",
-    href: contact.instagramUrl,
+    href: c.instagram.url,
     icon: "instagram" as const,
   },
   {
     label: "WhatsApp",
-    href: waLink("Halo diatoer! Saya ingin bertanya tentang layanan Anda."),
+    href: waHref,
     icon: "message" as const,
   },
-  { label: "Email", href: `mailto:${contact.email}`, icon: "mail" as const },
+  { label: "Email", href: `mailto:${c.email}`, icon: "mail" as const },
 ];
 ---
 
@@ -147,32 +150,30 @@ const socials = [
         <ul class="mt-6 space-y-3.5 text-sm text-white/70">
           <li>
             <a
-              href={`mailto:${contact.email}`}
+              href={`mailto:${c.email}`}
               class="transition-colors hover:text-yellow"
             >
-              {contact.email}
+              {c.email}
             </a>
           </li>
           <li>
             <a
-              href={waLink(
-                "Halo diatoer! Saya ingin bertanya tentang layanan Anda.",
-              )}
+              href={waHref}
               target="_blank"
               rel="noopener noreferrer"
               class="transition-colors hover:text-yellow"
             >
-              {contact.waDisplay}
+              {c.whatsapp.display}
             </a>
           </li>
           <li>
             <a
-              href={contact.instagramUrl}
+              href={c.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
               class="transition-colors hover:text-yellow"
             >
-              {contact.instagram}
+              {c.instagram.handle}
             </a>
           </li>
         </ul>

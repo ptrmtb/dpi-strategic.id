@@ -1,4 +1,19 @@
 {
+  "contact": {
+    "email": "bd@dpi-strategic.id",
+    "whatsapp": {
+      "display": "+62 812-1896-6916",
+      "number": "6281218966916"
+    },
+    "instagram": {
+      "handle": "@diatoerproject.id",
+      "url": "https://instagram.com/diatoerproject.id"
+    },
+    "waGreeting": {
+      "id": "Halo diatoer! Saya ingin bertanya tentang layanan Anda.",
+      "en": "Hi diatoer! I would like to ask about your services."
+    }
+  },
   "nav": {
     "items": [
       { "route": "home", "label": { "id": "Beranda", "en": "Home" } },

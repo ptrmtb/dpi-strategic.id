@@ -7,8 +7,8 @@
  */
 import { photo, resolveImage } from "../../data/caseMedia";
 import { caseHref } from "../../data/portfolio";
-import { contact, routes, waLink, type Locale } from "../../i18n/ui";
-import { getCases, pick, type ServiceContent } from "../../lib/content";
+import { routes, waLink, type Locale } from "../../i18n/ui";
+import { getCases, getSite, pick, type ServiceContent } from "../../lib/content";
 import Icon from "../common/Icon.astro";
 import MediaHero from "../media/MediaHero.astro";
 import ParallaxImage from "../media/ParallaxImage.astro";
@@ -34,21 +34,24 @@ const related = tag
 const image = photo(s.media.hero.slug, s.media.hero.key);
 const breakImage = photo(s.media.break.slug, s.media.break.key);
 
+/** Contact details are CMS-owned (Pages CMS → Site copy → Contact). */
+const c = (await getSite()).contact;
+
 const channels = [
   {
     icon: "mail" as const,
-    label: contact.email,
-    href: `mailto:${contact.email}`,
+    label: c.email,
+    href: `mailto:${c.email}`,
   },
   {
     icon: "message" as const,
-    label: contact.waDisplay,
-    href: waLink("Halo diatoer!"),
+    label: c.whatsapp.display,
+    href: waLink(c.whatsapp.number, pick(c.waGreeting, locale)),
   },
   {
     icon: "instagram" as const,
-    label: contact.instagram,
-    href: contact.instagramUrl,
+    label: c.instagram.handle,
+    href: c.instagram.url,
   },
 ];
 ---

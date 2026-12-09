@@ -113,6 +113,19 @@ const site = defineCollection({
       ),
       cta: bi,
     }),
+    /**
+     * Real contact details. Not bilingual (an address is an address), so the
+     * values sit next to the labels they feed and a change is a single edit.
+     * `whatsapp.number` is the international form used to build wa.me links —
+     * validated in .pages.yml because a typo there silently kills every lead.
+     */
+    contact: z.object({
+      email: z.string(),
+      whatsapp: z.object({ display: z.string(), number: z.string() }),
+      instagram: z.object({ handle: z.string(), url: z.string() }),
+      /** Opening line of the WhatsApp message, per language. */
+      waGreeting: bi,
+    }),
   }),
 });
 
