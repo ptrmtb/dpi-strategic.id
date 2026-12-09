@@ -5,8 +5,7 @@
   "copy": "mock",
   "glyph": "BFN",
   "tags": [
-    "kerja",
-    "production"
+    "dpi_strategic_and_production"
   ],
   "title": {
     "id": "Bulan Fintech Nasional (BFN) 2026",
@@ -14,7 +13,7 @@
   },
   "client": "Bulan Fintech Nasional 2026",
   "location": {
-    "id": "Jakarta",
+    "id": "Balai Kartini Jakarta",
     "en": "Jakarta"
   },
   "type": {
