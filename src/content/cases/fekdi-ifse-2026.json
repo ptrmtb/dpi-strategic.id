@@ -6,8 +6,7 @@
   "copy": "mock",
   "glyph": "FEKDI × IFSE",
   "tags": [
-    "kerja",
-    "production"
+    "dpi_strategic_and_production"
   ],
   "title": {
     "id": "FEKDI × IFSE 2026",
@@ -15,7 +14,7 @@
   },
   "client": "FEKDI × IFSE 2026",
   "location": {
-    "id": "Jakarta",
+    "id": "JICC, Jakarta",
     "en": "Jakarta"
   },
   "type": {
