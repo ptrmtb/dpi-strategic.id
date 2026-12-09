@@ -22,7 +22,7 @@
     "en": "Lending Day & Panel Session"
   },
   "objective": {
-    "id": "Menempatkan brand di tengah percakapan industri fintech lending lewat sesi panel, dengan kehadiran yang terjaga dari banner sampai ruang diskusi.",
+    "id": "Menempatkan brand di tengah percakapan Industri Fintech Lending melalui Sesi Panel, dengan kehadiran yang terjaga dari Banner hingga Ruang Diskusi.",
     "en": "Put the brand inside the fintech-lending conversation through a panel session, with a presence that carries from the banner to the discussion room."
   },
   "metric": {
@@ -59,17 +59,15 @@
       "en": "Not just a sponsor — part of the conversation."
     }
   },
-  "image": "/media/cases/afpi-vida/01-cover.jpg",
   "gallery": [
+    "/media/cases/afpi-vida/04-talkshow-wide.jpg",
+    "/media/cases/afpi-vida/07-moderator-02.jpg",
+    "/media/cases/afpi-vida/09-audience-portrait.jpg",
+    "/media/cases/afpi-vida/06-moderator-01.jpg",
     "/media/cases/afpi-vida/01-cover.jpg",
     "/media/cases/afpi-vida/02-banner.jpg",
-    "/media/cases/afpi-vida/03-banner-close.jpg",
-    "/media/cases/afpi-vida/04-talkshow-wide.jpg",
-    "/media/cases/afpi-vida/05-speaker.jpg",
-    "/media/cases/afpi-vida/06-moderator-01.jpg",
-    "/media/cases/afpi-vida/07-moderator-02.jpg",
-    "/media/cases/afpi-vida/08-audience-landscape.jpg",
-    "/media/cases/afpi-vida/09-audience-portrait.jpg"
+    "/media/cases/afpi-vida/08-audience-landscape.jpg"
   ],
-  "date": "2026-08-20"
+  "date": "2026-08-20",
+  "image": "/media/cases/afpi-vida/05-speaker.jpg"
 }
