@@ -801,19 +801,10 @@ content:
         format: json
         i18n: { scheme: fields }
         fields:
-          - name: hero
-            label: Hero
-            type: object
-            fields:
-              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
-              - { name: titlePre, label: Title (start), type: string, localized: true }
-              - { name: titleMark, label: Title (highlight), type: string, localized: true }
-              - { name: lead, label: Lead, type: text, localized: true }
           - name: steps
             label: What happens next
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
               - name: items
                 label: Steps
                 type: object
@@ -827,20 +818,6 @@ content:
             type: object
             fields:
               - { name: title, label: Title, type: string, localized: true }
-              - { name: wa, label: WhatsApp label, type: string, localized: true }
-              - { name: email, label: Email label, type: string, localized: true }
-              - { name: ig, label: Instagram label, type: string, localized: true }
-              - { name: note, label: Note, type: text, localized: true }
-          - name: seeAlso
-            label: See also
-            type: object
-            fields:
-              - { name: eyebrow, label: Eyebrow, type: string, localized: true }
-              - { name: title, label: Title, type: string, localized: true }
-              - { name: mark, label: Title highlight, type: string, localized: true }
-              - { name: lead, label: Lead, type: text, localized: true }
-              - { name: workCta, label: Work button, type: string, localized: true }
-              - { name: processCta, label: Process button, type: string, localized: true }
       - name: page-work
         label: Work page
         type: file

@@ -445,6 +445,14 @@ Reordering or adding a section on a service page means re-checking those indices
 
 ### Fields that were removed
 
+`contact.json` lost everything nothing rendered: the whole `hero` group (the
+contact hero has always read from `editorial.contact`), the whole `seeAlso` group,
+`steps.eyebrow`, and `channels.{wa,email,ig,note}` (the channel labels are brand
+names, built in the component). What survives is `steps.items` and
+`channels.title` — that's all `ContactPage.astro` ever read, so fifteen editable
+fields that went nowhere are gone. If the "See also" band is ever wanted, it needs
+markup first, then fields.
+
 `home.hero.eyebrow` was folded into `brand.tagline` (`Site copy → Brand`): it held
 the same sentence, in two different CMS screens. The hero now renders the tagline,
 so the promise above the H1 and the footer line are one field. (It had also

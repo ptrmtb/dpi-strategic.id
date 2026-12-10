@@ -1,27 +1,5 @@
 {
-  "hero": {
-    "eyebrow": {
-      "id": "Kontak",
-      "en": "Contact"
-    },
-    "titlePre": {
-      "id": "Ceritakan Kebutuhan",
-      "en": "Tell us about"
-    },
-    "titleMark": {
-      "id": "Acara Anda.",
-      "en": "your Event."
-    },
-    "lead": {
-      "id": "Formulir di sebelah kanan terbuka langsung di WhatsApp — tidak ada akun, tidak ada antrean. Kami balas dalam 1 hari kerja.",
-      "en": "The form opens straight into WhatsApp — no accounts, no waiting in line. We reply within one business day."
-    }
-  },
   "steps": {
-    "eyebrow": {
-      "id": "Setelah Anda mengirim",
-      "en": "Right after you send"
-    },
     "items": [
       {
         "icon": "message",
@@ -62,48 +40,6 @@
     "title": {
       "id": "Lebih suka langsung?",
       "en": "Prefer to reach out directly?"
-    },
-    "wa": {
-      "id": "WhatsApp",
-      "en": "WhatsApp"
-    },
-    "email": {
-      "id": "Email",
-      "en": "Email"
-    },
-    "ig": {
-      "id": "Instagram",
-      "en": "Instagram"
-    },
-    "note": {
-      "id": "Ceritakan kebutuhan singkat Anda — tim kami siap membantu.",
-      "en": "Tell us briefly what you need — Our team is ready to help."
-    }
-  },
-  "seeAlso": {
-    "eyebrow": {
-      "id": "Butuh konteks dulu?",
-      "en": "Want context first?"
-    },
-    "title": {
-      "id": "Lihat bagaimana",
-      "en": "See how We"
-    },
-    "mark": {
-      "id": "Kami bekerja.",
-      "en": "work."
-    },
-    "lead": {
-      "id": "Jelajahi karya lintas lini layanan atau kenali Metodologi SEEK yang kami gunakan di setiap Proyek.",
-      "en": "Browse work across our service lines, or get to know the SEEK Methodology behind every project."
-    },
-    "workCta": {
-      "id": "Lihat Karya Kami",
-      "en": "Browse our Work"
-    },
-    "processCta": {
-      "id": "Kenali proses SEEK",
-      "en": "Explore the SEEK process"
     }
   }
 }
