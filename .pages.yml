@@ -570,7 +570,6 @@ content:
             label: Hero
             type: object
             fields:
-              - { name: eyebrow, label: Eyebrow, type: string }
               - { name: titlePre, label: Title (start), type: string, localized: true }
               - { name: titleMark, label: Title (highlight), type: string, localized: true }
               - { name: lead, label: Lead, type: text, localized: true }

@@ -445,6 +445,12 @@ Reordering or adding a section on a service page means re-checking those indices
 
 ### Fields that were removed
 
+`home.hero.eyebrow` was folded into `brand.tagline` (`Site copy → Brand`): it held
+the same sentence, in two different CMS screens. The hero now renders the tagline,
+so the promise above the H1 and the footer line are one field. (It had also
+drifted to a plain string in the file, because the CMS field was declared without
+`localized` — the tagline is a proper `{ id, en }` pair.)
+
 `services.hero.{ctaSub,tileGlyph,tileIndex,tileIcon,tileTone}`,
 `home.portfolio.metricKicker`, `home.segmented`, `home.final.expect*`,
 `home.services.cards[].{icon,badge}` were deleted because no component rendered

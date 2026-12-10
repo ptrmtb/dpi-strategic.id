@@ -3,7 +3,7 @@
 import MediaHero, { type HeroSlide } from "../media/MediaHero.astro";
 import Icon from "../common/Icon.astro";
 import type { ImageMetadata } from "astro";
-import { getPage, getRealCases } from "../../lib/content";
+import { getPage, getRealCases, getSite, pick } from "../../lib/content";
 import { allCaseImages, getCaseCover, resolveImage } from "../../data/caseMedia";
 import { routes, type Locale } from "../../i18n/ui";
 
@@ -14,6 +14,9 @@ interface Props {
 const { locale } = Astro.props;
 const home = await getPage("home");
 const hero = home.hero;
+/** The promise line above the H1 is the brand tagline — one field, one place
+ *  (Pages CMS → Site copy → Brand), so it cannot drift from the footer. */
+const tagline = (await getSite()).brand.tagline;
 
 /* Each frame's photo, alt text and caption come from `hero.slides` (CMS).
    Where the block is empty or shorter, the remaining frames use the newest
@@ -48,7 +51,7 @@ const still = resolveImage(cmsSlides[0]?.image) ?? fallbacks[0]!;
   locale={locale}
 >
   <div class="max-w-4xl" data-enter>
-    <p class="eyebrow text-gold-soft">{hero.eyebrow}</p>
+    <p class="eyebrow text-gold-soft">{pick(tagline, locale)}</p>
     <h1 class="display-1 hero-title mt-6 text-[clamp(2.5rem,min(7vw,11svh),5.4rem)] text-balance">
       {hero.titlePre[locale]}
       {" "}
