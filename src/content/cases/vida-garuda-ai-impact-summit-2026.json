@@ -63,15 +63,15 @@
     }
   },
   "gallery": [
-    "/media/cases/vida-garuda-ai-summit/01-cover.jpg",
-    "/media/cases/vida-garuda-ai-summit/04-panel-wide.jpg",
-    "/media/cases/vida-garuda-ai-summit/08-panel-stage.jpg",
     "/media/cases/vida-garuda-ai-summit/02-keynote.jpg",
+    "/media/cases/vida-garuda-ai-summit/08-panel-stage.jpg",
     "/media/cases/vida-garuda-ai-summit/03-policy-launch.jpg",
+    "/media/cases/vida-garuda-ai-summit/01-cover.jpg",
     "/media/cases/vida-garuda-ai-summit/09-appreciation.jpg",
+    "/media/cases/vida-garuda-ai-summit/04-panel-wide.jpg",
     "/media/cases/vida-garuda-ai-summit/06-panel.jpg",
     "/media/cases/vida-garuda-ai-summit/07-panel-close.jpg",
     "/media/cases/vida-garuda-ai-summit/05-ballroom.jpg"
   ],
-  "image": "/media/cases/vida-garuda-ai-summit/01-cover.jpg"
+  "image": "/media/cases/vida-garuda-ai-summit/05-ballroom.jpg"
 }
