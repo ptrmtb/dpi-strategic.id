@@ -74,5 +74,11 @@
     "/media/cases/bfn-2026/12.jpg"
   ],
   "date": "2026-11-26",
-  "image": "/media/cases/bfn-2026/11.jpg"
+  "image": "/media/cases/bfn-2026/11.jpg",
+  "video": {
+    "label": {
+      "id": "BFN Highlight Recap"
+    },
+    "src": "https://drive.google.com/file/d/1ZrXHhcbO3KacUDfWT282fGwBWM1XxxFK/view?usp=drive_link"
+  }
 }
