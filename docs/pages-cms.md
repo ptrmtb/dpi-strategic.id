@@ -426,6 +426,23 @@ The sections that lost their eyebrow had their two-column heading grid collapsed
 to full width — see `ServicesSection`, `WorkSection`, `AboutPage`,
 `ServicePage` (related work).
 
+### The Kicker has two forms
+
+`src/components/ui/Kicker.astro` sets the label in the display serif, sentence
+case, at reading size — **not** the tracked uppercase micro-label. `.eyebrow`
+still exists for badges, footer column headings and small data labels, so the two
+registers stay distinct; do not use `.eyebrow` to open a section.
+
+- **Label** (`<Kicker text={…} />`) — the default. Use where the label adds
+  orientation: `statement` ("Siapa Kami"), `seek` ("Core Value"), `why`
+  ("Kenapa Diatoer?"), the case-detail landmarks, the closing CTA.
+- **Sequence** (`<Kicker index={n} text={…} />`) — renders `01 — Proses`. Only on
+  the service pages, where the sections are genuinely ordered. Indices live in
+  `ServicePage.astro` in render order; the CTA is deliberately unnumbered, and
+  the related-work band has no label at all.
+
+Reordering or adding a section on a service page means re-checking those indices.
+
 ### Fields that were removed
 
 `services.hero.{ctaSub,tileGlyph,tileIndex,tileIcon,tileTone}`,
