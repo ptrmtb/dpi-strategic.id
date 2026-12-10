@@ -77,7 +77,8 @@
   "image": "/media/cases/bfn-2026/11.jpg",
   "video": {
     "label": {
-      "id": "BFN Highlight Recap"
+      "id": "BFN Highlight Recap",
+      "en": "BFN Highlight Recap"
     },
     "src": "https://drive.google.com/file/d/1ZrXHhcbO3KacUDfWT282fGwBWM1XxxFK/view?usp=drive_link"
   }
