@@ -51,15 +51,15 @@
   "contact": {
     "email": "bd@dpi-strategic.id",
     "whatsapp": {
-      "display": "+62 812-1896-6916",
-      "number": "6281218966916"
+      "display": "",
+      "number": ""
     },
     "instagram": {
       "handle": "@diatoerproject.id",
       "url": "https://instagram.com/diatoerproject.id"
     },
     "waGreeting": {
-      "id": "Halo diatoer! Saya ingin bertanya tentang layanan Anda.",
+      "id": "",
       "en": "Hi diatoer! I would like to ask about your services."
     }
   },
@@ -91,11 +91,11 @@
       "en": "Let's talk about your event"
     },
     "subtitle": {
-      "id": "Ceritakan kebutuhan Anda — tim kami merespons lewat WhatsApp dalam 1 hari kerja.",
+      "id": "Ceritakan kebutuhan Anda — tim kami merespons lewat Email dalam 1 hari kerja.",
       "en": "Tell us about your needs — our team replies on WhatsApp within one business day."
     },
     "intro": {
-      "id": "Halo diatoer! Saya ingin mendiskusikan kebutuhan acara.",
+      "id": "",
       "en": "Hi diatoer! I would like to discuss an event."
     },
     "introCase": {
@@ -115,60 +115,60 @@
       "en": "Company / Organization"
     },
     "orgPh": {
-      "id": "Nama perusahaan (opsional)",
+      "id": "Nama Perusahaan (opsional)",
       "en": "Company name (optional)"
     },
     "eventType": {
-      "id": "Jenis acara",
+      "id": "Jenis Acara",
       "en": "Event type"
     },
     "eventTypeOptions": [
       {
         "value": "corporate",
         "label": {
-          "id": "Acara korporat",
+          "id": "Acara Korporat",
           "en": "Corporate event"
         }
       },
       {
         "value": "product-launch",
         "label": {
-          "id": "Peluncuran produk",
+          "id": "Peluncuran Produk",
           "en": "Product launch"
         }
       },
       {
         "value": "conference",
         "label": {
-          "id": "Konferensi / summit",
+          "id": "Konferensi / Summit",
           "en": "Conference / summit"
         }
       },
       {
         "value": "internal",
         "label": {
-          "id": "Acara internal perusahaan",
+          "id": "Acara Internal Perusahaan",
           "en": "Internal company event"
         }
       },
       {
         "value": "market-entry",
         "label": {
-          "id": "Market entry & aktivasi",
+          "id": "Market Entry & Aktivasi",
           "en": "Market entry & activation"
         }
       },
       {
         "value": "personal",
         "label": {
-          "id": "Pernikahan / acara pribadi",
+          "id": "Pernikahan / Acara Pribadi",
           "en": "Wedding / private celebration"
         }
       },
       {
         "value": "production",
         "label": {
-          "id": "Produksi, AV & konten",
+          "id": "Produksi, AV & Konten",
           "en": "Production, AV & content"
         }
       },
@@ -245,11 +245,11 @@
       "en": "Event goal, guest count, location…"
     },
     "submit": {
-      "id": "Kirim lewat WhatsApp",
+      "id": "Kirim lewat Email",
       "en": "Send via WhatsApp"
     },
     "hint": {
-      "id": "Pesan Anda akan terbuka di WhatsApp — tidak perlu akun atau biaya tambahan.",
+      "id": "Pesan Anda akan terbuka di Email — tidak perlu akun atau biaya tambahan.",
       "en": "Your message opens in WhatsApp — no extra account or fees."
     },
     "direct": {
